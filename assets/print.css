@@ -1,0 +1,105 @@
+/* Living Uganda — print
+   One stylesheet for every species record. Removes the interface, keeps the
+   record, and ends with the citation block: stable URL, version, access date. */
+
+.print-only { display: none; }
+
+@media print {
+  @page { margin: 16mm 18mm; }
+
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* interface out */
+  header, .rail, .progress, .skip, .scroll-cue, .pill, .entry-next,
+  .hero-scrim, .hero-photo, .group-art, .group-detail, .hero-foot .scroll-cue,
+  #hero-flag, .img-flag--hero { display: none !important; }
+
+  /* every band becomes paper */
+  .sec, .sec--paper, .sec--paper2, .sec--night, .sec--gold, .sec--alert, .hero {
+    background: #fff !important;
+    color: #000 !important;
+    min-height: 0 !important;
+    padding: 0 0 10mm !important;
+    border: 0 !important;
+  }
+
+  .sec-head { border-top: 1px solid #000 !important; padding-top: 4mm !important; }
+
+  h1, h2, h3, .d1, .d2, .d3, .lead, .body, .fine, .k, p, li, dt, dd, td, th,
+  .qa-word, .qa-gloss, .qa-text, .qa-empty-word, .qa-big, .qa-meta, .iucn-code,
+  .iucn-word, .wall-tag, .wall-credit, .kin, .kin-links, .completeness,
+  .global-context, .entry-name-row .name, .entry-name-row .lang, .entry-name-row .src {
+    color: #000 !important;
+  }
+
+  .hero-title { font-size: 34pt !important; line-height: 1 !important; }
+  .sec { padding-top: 6mm !important; }
+  .sec + .sec { page-break-before: auto; }
+  h2.d2, .sec-head + h2 { page-break-after: avoid; }
+  .qa, .entry-facts > div, .entry-rows > div, .entry-name-row { page-break-inside: avoid; }
+
+  a { color: #000 !important; text-decoration: underline; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; }
+
+  /* images keep their honesty labels */
+  img { max-width: 100% !important; height: auto !important; }
+  .img-flag {
+    position: static !important;
+    display: inline-block !important;
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px solid #000 !important;
+    margin: 0 0 2mm !important;
+    max-width: none !important;
+  }
+  .entry-portrait, .wall-item, .map-inset { page-break-inside: avoid; }
+  .wall-item { margin: 0 0 6mm !important; transform: none !important; }
+
+  /* the citation block */
+  .print-only {
+    display: block !important;
+    margin-top: 10mm;
+    padding-top: 4mm;
+    border-top: 1px solid #000;
+    font-size: 9pt;
+    line-height: 1.6;
+  }
+  .print-only .print-brand { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .print-only p { margin: 0 0 1mm; }
+}
+
+/* reveal animations must not hide content on paper */
+[data-reveal], .hero-title, .sec-head, .qa, .entry-story, .wall-item {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* the name must print, in ink */
+.hero-title, .hero .lead, .hero-scientific { color: #000 !important; }
+.hero { padding: 0 0 6mm !important; }
+footer, .site-footer { display: none !important; }
+.hero-foot { border-top: 1px solid #000 !important; }
+
+/* the printed sheet carries its own title, whatever the screen hero does */
+.print-only .print-title {
+  font-family: "Chakra Petch", system-ui, sans-serif;
+  font-size: 30pt !important;
+  line-height: 1 !important;
+  margin: 2mm 0 1mm !important;
+  color: #000 !important;
+}
+.print-only .print-sci {
+  font-size: 12pt !important;
+  color: #333 !important;
+  margin: 0 0 4mm !important;
+}

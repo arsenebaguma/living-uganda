@@ -1,0 +1,520 @@
+{
+ "assets/images/atlas-ankole-dance.jpg": [
+  {
+   "src": "assets/images/webp/atlas-ankole-dance-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/atlas-bird-plate.jpg": [
+  {
+   "src": "assets/images/webp/atlas-bird-plate-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/atlas-butterfly.jpg": [
+  {
+   "src": "assets/images/webp/atlas-butterfly-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/atlas-cuckoo.jpg": [
+  {
+   "src": "assets/images/webp/atlas-cuckoo-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-cuckoo-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-fern-plate.jpg": [
+  {
+   "src": "assets/images/webp/atlas-fern-plate-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/atlas-fish-drawing.jpg": [
+  {
+   "src": "assets/images/webp/atlas-fish-drawing-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-fish-drawing-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-flower-plate.jpg": [
+  {
+   "src": "assets/images/webp/atlas-flower-plate-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/atlas-flycatcher.jpg": [
+  {
+   "src": "assets/images/webp/atlas-flycatcher-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-flycatcher-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-forest.jpg": [
+  {
+   "src": "assets/images/webp/atlas-forest-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-forest-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-gorilla.jpg": [
+  {
+   "src": "assets/images/webp/atlas-gorilla-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-gorilla-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-grass-blue.jpg": [
+  {
+   "src": "assets/images/webp/atlas-grass-blue-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-grass-blue-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-kob.jpg": [
+  {
+   "src": "assets/images/webp/atlas-kob-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-kob-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-lake-boat.jpg": [
+  {
+   "src": "assets/images/webp/atlas-lake-boat-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/atlas-lark-plate.jpg": [
+  {
+   "src": "assets/images/webp/atlas-lark-plate-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-lark-plate-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-leaves.jpg": [
+  {
+   "src": "assets/images/webp/atlas-leaves-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-leaves-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-mammal-plate.jpg": [
+  {
+   "src": "assets/images/webp/atlas-mammal-plate-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/atlas-orchid-plate.jpg": [
+  {
+   "src": "assets/images/webp/atlas-orchid-plate-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/atlas-rhino-engraving.png": [
+  {
+   "src": "assets/images/webp/atlas-rhino-engraving-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-rhino-engraving-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-sunbird.jpg": [
+  {
+   "src": "assets/images/webp/atlas-sunbird-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-sunbird-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-waterbuck.jpg": [
+  {
+   "src": "assets/images/webp/atlas-waterbuck-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-waterbuck-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-weaver.jpg": [
+  {
+   "src": "assets/images/webp/atlas-weaver-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-weaver-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/atlas-wetland.jpg": [
+  {
+   "src": "assets/images/webp/atlas-wetland-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/atlas-wetland-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/barkcloth-making.jpg": [
+  {
+   "src": "assets/images/webp/barkcloth-making-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/barkcloth-making-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/barkcloth.jpg": [
+  {
+   "src": "assets/images/webp/barkcloth-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/barkcloth-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/butterflies.jpg": [
+  {
+   "src": "assets/images/webp/butterflies-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/bwindi-gorilla.jpg": [
+  {
+   "src": "assets/images/webp/bwindi-gorilla-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/coffee-harvest.jpg": [
+  {
+   "src": "assets/images/webp/coffee-harvest-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/coffee-harvest-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/collection-botanical-art.jpg": [
+  {
+   "src": "assets/images/webp/collection-botanical-art-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/collection-botanical-art-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/collection-chameleon.jpg": [
+  {
+   "src": "assets/images/webp/collection-chameleon-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/collection-chameleon-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/collection-fish-drawing.jpg": [
+  {
+   "src": "assets/images/webp/collection-fish-drawing-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/collection-fish-drawing-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/collection-forest-edge.jpg": [
+  {
+   "src": "assets/images/webp/collection-forest-edge-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/collection-forest-edge-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/collection-forest-path.jpg": [
+  {
+   "src": "assets/images/webp/collection-forest-path-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/collection-forest-path-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/collection-frog-reference.jpg": [
+  {
+   "src": "assets/images/webp/collection-frog-reference-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/collection-frog-reference-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/collection-mabamba.jpg": [
+  {
+   "src": "assets/images/webp/collection-mabamba-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/collection-mabamba-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/collection-montane-bog.jpg": [
+  {
+   "src": "assets/images/webp/collection-montane-bog-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/collection-montane-bog-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/collection-montane-plants.jpg": [
+  {
+   "src": "assets/images/webp/collection-montane-plants-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/collection-montane-plants-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/collection-ranger-briefing.jpg": [
+  {
+   "src": "assets/images/webp/collection-ranger-briefing-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/collection-ranger-briefing-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/collection-savanna-community.jpg": [
+  {
+   "src": "assets/images/webp/collection-savanna-community-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/collection-savanna-community-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/collection-savanna-light.jpg": [
+  {
+   "src": "assets/images/webp/collection-savanna-light-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/collection-savanna-light-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/flower.jpg": [
+  {
+   "src": "assets/images/webp/flower-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/flower-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/fungi.jpg": [
+  {
+   "src": "assets/images/webp/fungi-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/fungi-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/habitat-mosaic-concept-01.png": [
+  {
+   "src": "assets/images/webp/habitat-mosaic-concept-01-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/habitat-mosaic-concept-01-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/ishasha-lions.jpg": [
+  {
+   "src": "assets/images/webp/ishasha-lions-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/ishasha-lions-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/kidepo-buffaloes.jpg": [
+  {
+   "src": "assets/images/webp/kidepo-buffaloes-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/kidepo-buffaloes-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/kidepo-giraffe.jpg": [
+  {
+   "src": "assets/images/webp/kidepo-giraffe-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/kidepo-giraffe-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/kidepo-lion-portrait.jpg": [
+  {
+   "src": "assets/images/webp/kidepo-lion-portrait-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/kidepo-lion-portrait-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/lion/field-duotone.jpg": [
+  {
+   "src": "assets/images/webp/field-duotone-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/field-duotone-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/lion/habitat-savannah.jpg": [
+  {
+   "src": "assets/images/webp/habitat-savannah-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/habitat-savannah-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/lion/plate-lioness.jpg": [
+  {
+   "src": "assets/images/webp/plate-lioness-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/plate-lioness-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/lion/specimen-skull.jpg": [
+  {
+   "src": "assets/images/webp/specimen-skull-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/pian-upe.jpg": [
+  {
+   "src": "assets/images/webp/pian-upe-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/pian-upe-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/shoebill-portrait.jpg": [
+  {
+   "src": "assets/images/webp/shoebill-portrait-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/shoebill-portrait-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/social-card.jpg": [
+  {
+   "src": "assets/images/webp/social-card-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/uganda-crane.jpg": [
+  {
+   "src": "assets/images/webp/uganda-crane-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/uganda-crane-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/uganda-savannah.jpg": [
+  {
+   "src": "assets/images/webp/uganda-savannah-760.webp",
+   "w": 760
+  }
+ ],
+ "assets/images/wetland-mabamba-lilies.jpg": [
+  {
+   "src": "assets/images/webp/wetland-mabamba-lilies-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/wetland-mabamba-lilies-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/ziwa-white-rhino.jpg": [
+  {
+   "src": "assets/images/webp/ziwa-white-rhino-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/ziwa-white-rhino-1520.webp",
+   "w": 1520
+  }
+ ]
+}

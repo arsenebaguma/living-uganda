@@ -1,0 +1,1187 @@
+/* ==========================================================================
+   Living Uganda · species-entry.css
+   The full record of one species, in the house idiom set by the homepage:
+   three registers, a hairline instrument grid, hard section identities and
+   imagery that ignores the margin. Everything is scoped to body.entry-page and
+   builds on the tokens in story.css.
+   ========================================================================== */
+
+body.entry-page [hidden] { display: none !important; }
+body.entry-page .hero-title { font-size: clamp(64px, 13vw, 270px); }
+body.entry-page .hero-title.is-long { font-size: clamp(40px, 6.6vw, 128px); line-height: .9; }
+body.entry-page .hero .hero-photo { object-position: 50% 54%; }
+body.entry-page .hero.no-photo { background: radial-gradient(ellipse at 20% 20%, #2a2416, #0b0c09 70%); }
+body.entry-page .hero.no-photo .hero-photo { display: none; }
+body.entry-page .hero-notes .purpose { max-width: 30ch; }
+
+/* ------------------------------------------------------------ 01 · record */
+body.entry-page .entry-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  gap: clamp(30px, 6vw, 96px);
+  align-items: center;
+}
+
+body.entry-page .entry-copy h2 { margin: 0 0 clamp(20px, 2.6vw, 34px); }
+body.entry-page .entry-copy .lead { max-width: 30ch; margin-bottom: clamp(16px, 2vw, 24px); }
+body.entry-page .entry-copy .fine { margin-bottom: clamp(22px, 2.6vw, 32px); }
+
+body.entry-page .entry-facts {
+  display: grid;
+  margin: 0 0 clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--rule);
+}
+body.entry-page .entry-facts div {
+  display: grid;
+  grid-template-columns: minmax(96px, .52fr) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 26px);
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+}
+body.entry-page .entry-facts dt {
+  font: 400 9px/1.6 var(--label-font);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  opacity: .6;
+}
+body.entry-page .entry-facts dd { margin: 0; font-size: 14px; line-height: 1.55; }
+
+body.entry-page .entry-portrait { margin-right: calc(var(--pad) * -1); }
+body.entry-page .entry-portrait img {
+  display: block;
+  width: 100%;
+  height: clamp(380px, 52vw, 720px);
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+body.entry-page .entry-portrait figcaption,
+body.entry-page .entry-inline figcaption {
+  margin-top: 12px;
+  font: 400 10px/1.65 var(--label-font);
+  letter-spacing: .06em;
+  opacity: .62;
+}
+body.entry-page .entry-portrait figcaption a,
+body.entry-page .entry-inline figcaption a { text-underline-offset: 3px; }
+
+/* ----------------------------------------------------------- 02 · numbers */
+body.entry-page .ledger-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+body.entry-page .ledger-grid dd .count { font-variant-numeric: tabular-nums; }
+body.entry-page .entry-target {
+  margin-top: clamp(34px, 4vw, 58px);
+  border-top: 1px solid var(--rule-lt);
+  padding-top: clamp(22px, 3vw, 34px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(20px, 4vw, 60px);
+  align-items: baseline;
+}
+body.entry-page .entry-target .d3 { color: var(--gold); margin: 0; }
+body.entry-page .entry-target p { margin: 0; font-size: 14.5px; line-height: 1.6; color: rgba(241, 236, 224, .7); max-width: 40ch; }
+
+/* ----------------------------------------------------------- 03 · stories */
+body.entry-page .entry-stories-head { max-width: 18ch; margin-bottom: clamp(28px, 4vw, 52px); }
+body.entry-page .entry-story {
+  display: grid;
+  grid-template-columns: clamp(52px, 6vw, 96px) minmax(0, 1fr);
+  gap: clamp(14px, 2.4vw, 34px);
+  padding: clamp(26px, 3.4vw, 46px) 0;
+  border-top: 1px solid var(--rule);
+}
+body.entry-page .entry-story-no {
+  font: 400 10px/1.6 var(--label-font);
+  letter-spacing: .18em;
+  color: var(--gold-deep);
+}
+body.entry-page .entry-story h3 { margin: 0 0 14px; font: 300 clamp(26px, 3vw, 40px)/1.06 var(--display-font); letter-spacing: -.03em; }
+body.entry-page .entry-story p { margin: 0 0 14px; font-size: 16.5px; line-height: 1.68; max-width: 62ch; }
+body.entry-page .entry-story p:last-child { margin-bottom: 0; }
+body.entry-page .entry-story .src { font: 400 10px/1.7 var(--label-font); letter-spacing: .05em; opacity: .6; }
+body.entry-page .entry-inline {
+  margin: clamp(20px, 3vw, 34px) calc(var(--pad) * -1);
+  padding-left: 0;
+}
+body.entry-page .entry-inline img {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 34vw, 520px);
+  object-fit: cover;
+  object-position: 50% 34%;
+}
+body.entry-page .entry-inline figcaption { margin-top: 12px; }
+
+/* ------------------------------------------------------------- 04 · names */
+body.entry-page .entry-names-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(30px, 4vw, 56px);
+}
+body.entry-page .entry-names-head .lead { max-width: 32ch; }
+body.entry-page .entry-names { display: grid; border-top: 1px solid var(--rule); }
+body.entry-page .entry-name-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .55fr) minmax(0, .85fr);
+  gap: clamp(14px, 2vw, 30px);
+  align-items: baseline;
+  padding: clamp(16px, 2vw, 24px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+body.entry-page .entry-name-row .name { font: 300 clamp(26px, 3vw, 44px)/1 var(--display-font); letter-spacing: -.03em; }
+body.entry-page .entry-name-row .lang { font: 400 10px/1.6 var(--label-font); letter-spacing: .18em; text-transform: uppercase; }
+body.entry-page .entry-name-row .src { font: 400 10px/1.7 var(--label-font); letter-spacing: .05em; opacity: .66; text-align: right; }
+body.entry-page .entry-name-row.pending .name { opacity: .55; font-size: clamp(18px, 1.6vw, 24px); }
+body.entry-page .entry-names-note { max-width: 60ch; margin-top: clamp(22px, 3vw, 34px); }
+body.entry-page .sec--gold .entry-names-note { opacity: .75; }
+
+/* ----------------------------------------------------------- 05 · sources */
+body.entry-page .entry-sources-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(30px, 5vw, 90px);
+  align-items: start;
+}
+body.entry-page .entry-sources-grid .d2 { max-width: 14ch; margin-bottom: clamp(18px, 2.4vw, 26px); }
+body.entry-page .entry-sources-grid .body { margin-bottom: clamp(20px, 2.6vw, 30px); color: rgba(241, 236, 224, .72); }
+body.entry-page .entry-sources-list { list-style: none; margin: 0; padding: 0; display: grid; }
+body.entry-page .entry-sources-list li {
+  display: grid;
+  gap: 3px;
+  padding: 15px 0;
+  border-top: 1px solid var(--rule-lt);
+  font-size: 14px;
+  line-height: 1.6;
+}
+body.entry-page .entry-sources-list .note { font: 400 10px/1.6 var(--label-font); letter-spacing: .05em; opacity: .58; }
+
+body.entry-page .entry-rows { display: grid; margin: clamp(14px, 2vw, 22px) 0 0; }
+body.entry-page .entry-rows div {
+  display: grid;
+  grid-template-columns: minmax(96px, .46fr) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+  padding: 12px 0;
+  border-top: 1px solid var(--rule-lt);
+}
+body.entry-page .entry-rows dt { font: 400 9px/1.6 var(--label-font); letter-spacing: .18em; text-transform: uppercase; opacity: .6; }
+body.entry-page .entry-rows dd { margin: 0; font-size: 13px; line-height: 1.6; }
+
+body.entry-page .entry-next { margin-top: clamp(36px, 4.6vw, 64px); border-top: 1px solid var(--rule-lt); padding-top: clamp(24px, 3vw, 36px); }
+
+/* --------------------------------------------------------------- registers */
+body.entry-page .d3 { font-size: clamp(24px, 3vw, 44px); line-height: 1.05; letter-spacing: -.03em; }
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width: 1000px) {
+  body.entry-page .entry-split,
+  body.entry-page .entry-names-head,
+  body.entry-page .entry-sources-grid,
+  body.entry-page .entry-target { grid-template-columns: 1fr; }
+  body.entry-page .entry-portrait { margin: 40px 0 0; }
+  body.entry-page .entry-inline { margin-left: 0; margin-right: 0; }
+}
+@media (max-width: 700px) {
+  body.entry-page .entry-story { grid-template-columns: 1fr; gap: 8px; }
+  body.entry-page .entry-name-row { grid-template-columns: minmax(0, 1fr) auto; }
+  body.entry-page .entry-name-row .src { grid-column: 1 / -1; text-align: left; }
+  body.entry-page .entry-facts div,
+  body.entry-page .entry-rows div { grid-template-columns: 1fr; gap: 4px; }
+  body.entry-page .hero-title { font-size: clamp(48px, 15vw, 90px); }
+  body.entry-page .hero-title.is-long { font-size: clamp(32px, 9.4vw, 56px); }
+}
+
+/* ============================================================ collage objects
+   The images are objects in the page, not photographs in a box: a specimen
+   pinned over the field, a plate that runs off the margin, a map inset that
+   sits on top of the portrait, a pull-quote set as a solid bar. */
+
+body.entry-page .hero { isolation: isolate; }
+
+body.entry-page .collage-specimen {
+  position: absolute;
+  z-index: 4;
+  right: clamp(24px, 7vw, 140px);
+  top: clamp(150px, 21vh, 240px);
+  width: clamp(112px, 13vw, 196px);
+  margin: 0;
+  transform: rotate(1.6deg);
+}
+body.entry-page .collage-specimen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(245, 196, 0, .5);
+}
+body.entry-page .collage-specimen figcaption { display: grid; gap: 4px; margin-top: 0; padding: 9px 10px 10px; background: rgba(11, 12, 9, .88); }
+body.entry-page .tag {
+  display: inline-block;
+  justify-self: start;
+  background: #0b0c09;
+  color: #f1ece0;
+  font: 400 9px/1.55 var(--label-font);
+  letter-spacing: .18em;
+  padding: 5px 8px;
+}
+body.entry-page .collage-specimen .credit {
+  font: 400 9px/1.5 var(--label-font);
+  letter-spacing: .04em;
+  color: rgba(241, 236, 224, .62);
+}
+
+/* the map inset on the paper section */
+body.entry-page .entry-split { position: relative; }
+body.entry-page .map-inset {
+  position: absolute;
+  z-index: 3;
+  left: 44%;
+  bottom: -46px;
+  width: clamp(190px, 18vw, 300px);
+  margin: 0;
+  padding: 9px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 44px rgba(21, 20, 15, .16);
+  transform: rotate(-1.4deg);
+}
+body.entry-page .map-inset img { display: block; width: 100%; height: auto; }
+body.entry-page .map-inset figcaption {
+  margin-top: 7px;
+  font: 400 8.5px/1.5 var(--label-font);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(21, 20, 15, .55);
+}
+
+/* the archive plate and the pull-quote on the stories section */
+body.entry-page .stories-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: center;
+  margin-bottom: clamp(34px, 5vw, 62px);
+}
+body.entry-page .archive-plate {
+  margin: 0 0 0 calc(var(--pad) * -1);
+  transform: rotate(-1.5deg);
+}
+body.entry-page .archive-plate img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 60vh;
+  height: auto;
+  border: 7px solid #e8e1d2;
+  box-shadow: 0 26px 60px rgba(21, 20, 15, .3);
+}
+body.entry-page .archive-plate figcaption { display: grid; gap: 7px; margin-top: 12px; }
+body.entry-page .archive-plate .credit {
+  font: 400 9px/1.5 var(--label-font);
+  letter-spacing: .05em;
+  color: rgba(21, 20, 15, .6);
+}
+body.entry-page .pull { margin: 0; }
+body.entry-page .pull p {
+  display: inline;
+  background: #15140f;
+  color: var(--paper);
+  padding: 0 .16em .06em;
+  font: 300 clamp(24px, 2.9vw, 44px)/1.3 var(--display-font);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+body.entry-page .pull cite {
+  display: block;
+  margin-top: 20px;
+  font: 400 9px/1.6 var(--label-font);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(21, 20, 15, .62);
+}
+
+@media (max-width: 1000px) {
+  body.entry-page .collage-specimen { right: 6vw; top: 120px; width: 84px; }
+  body.entry-page .stories-open { grid-template-columns: 1fr; align-items: start; }
+  body.entry-page .archive-plate { margin-left: 0; transform: none; }
+  body.entry-page .map-inset { position: static; width: min(64%, 320px); margin: 28px 0 0; transform: none; }
+}
+@media (max-width: 700px) {
+  body.entry-page .collage-specimen { width: 68px; top: 96px; }
+  body.entry-page .collage-specimen .credit { display: none; }
+}
+
+/* the specimen beside the count */
+body.entry-page .numbers-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr);
+  gap: clamp(30px, 5vw, 84px);
+  align-items: center;
+}
+body.entry-page .numbers-split .ledger { grid-template-columns: 1fr; gap: clamp(18px, 3vw, 34px); margin-top: clamp(24px, 3vw, 40px); }
+body.entry-page .numbers-main .entry-target { grid-template-columns: 1fr; gap: 14px; }
+body.entry-page .specimen-plate { margin: 0; transform: rotate(1.4deg); }
+body.entry-page .specimen-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(245, 196, 0, .35);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .55);
+}
+body.entry-page .specimen-plate figcaption { display: grid; gap: 5px; margin-top: 12px; }
+body.entry-page .specimen-plate .credit {
+  font: 400 9px/1.55 var(--label-font);
+  letter-spacing: .04em;
+  color: rgba(241, 236, 224, .62);
+}
+@media (max-width: 1000px) {
+  body.entry-page .numbers-split { grid-template-columns: 1fr; }
+  body.entry-page .specimen-plate { max-width: 320px; }
+}
+
+/* the taxonomy strip, borrowed from the plate pages */
+body.entry-page .taxon-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 30px);
+  margin: 0 0 clamp(30px, 4vw, 54px);
+  padding: clamp(12px, 1.6vw, 18px) 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+body.entry-page .taxon-strip > div { display: grid; grid-template-columns: 1fr; gap: 6px; }
+body.entry-page .taxon-strip dt {
+  font: 400 9px/1.5 var(--label-font);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: .55;
+}
+body.entry-page .taxon-strip dd {
+  margin: 0;
+  font: 300 clamp(20px, 2.2vw, 30px)/1.1 var(--display-font);
+  letter-spacing: -.02em;
+}
+@media (max-width: 700px) {
+  body.entry-page .taxon-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ============================================================ record mode
+   Most species will have no photograph and no account. Those pages change
+   register: not a dark field with a missing picture, but a printed catalogue
+   sheet — paper, ink, rules, and a label column of what is known. */
+
+body.record-mode .taxon-strip { display: none; }
+
+body.record-mode .hero {
+  background: var(--paper);
+  color: var(--ink);
+}
+body.record-mode .hero-photo,
+body.record-mode .hero-scrim { display: none; }
+body.record-mode .hero-title { color: var(--ink); }
+body.record-mode .hero-top,
+body.record-mode .hero-place { color: rgba(21, 20, 15, .62); }
+body.record-mode .hero .mark { color: rgba(21, 20, 15, .28); }
+body.record-mode .hero-notes { border-left-color: rgba(21, 20, 15, .22); }
+body.record-mode .hero-notes .lead { color: rgba(21, 20, 15, .8); }
+body.record-mode .hero-foot { border-top-color: rgba(21, 20, 15, .22); }
+body.record-mode .hero-stats dt { color: rgba(21, 20, 15, .55); }
+body.record-mode .hero-stats dd { color: var(--ink); }
+body.record-mode .credit { color: rgba(21, 20, 15, .55); }
+body.record-mode .scroll-cue { color: rgba(21, 20, 15, .62); }
+body.record-mode .hero .pill { color: var(--ink); border-color: rgba(21, 20, 15, .35); }
+
+body.record-mode .hero-body { align-items: end; }
+body.record-mode .hero-notes { padding-bottom: 0; }
+
+body.record-mode .hero-labels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid rgba(21, 20, 15, .22);
+}
+body.record-mode .hero-labels > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(21, 20, 15, .14);
+}
+body.record-mode .hero-labels dt {
+  font: 400 9px/1.6 var(--label-font);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(21, 20, 15, .5);
+}
+body.record-mode .hero-labels dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* the paper opening hands over to a paper-2 body, then the night count */
+body.record-mode #record { background: var(--paper-2); }
+@media (max-width: 700px) {
+  body.record-mode .hero-labels > div { grid-template-columns: 74px minmax(0, 1fr); }
+}
+
+body.record-mode header { color: var(--ink); }
+body.record-mode header .indexbutton { color: var(--ink); border-color: rgba(21, 20, 15, .45); }
+body.record-mode header nav a { color: rgba(21, 20, 15, .78); }
+body.record-mode header nav a[aria-current="page"] { color: var(--ink); }
+body.record-mode header.affix { background: rgba(241, 236, 224, .95); border-bottom-color: rgba(21, 20, 15, .14); backdrop-filter: blur(12px); }
+body.record-mode header .brand { color: var(--ink); }
+body.record-mode .hero { min-height: clamp(520px, 78svh, 820px); }
+
+/* ======================================================== group-art opening
+   A record with no photograph of its own leads with its group's material: a
+   plate or a group image, captioned as such, with a detail inset. */
+body.entry-page .group-art {
+  position: absolute;
+  z-index: 1;
+  right: -6vw;
+  top: 9vh;
+  width: min(46vw, 720px);
+  margin: 0;
+  transform: rotate(-2deg);
+}
+body.entry-page .group-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 10px solid #e8e1d2;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, .66);
+  filter: brightness(.94) contrast(1.04) saturate(.9);
+}
+body.entry-page .group-art figcaption { display: grid; gap: 5px; margin-top: 12px; }
+body.entry-page .group-art .credit {
+  font: 400 9px/1.5 var(--label-font);
+  letter-spacing: .04em;
+  color: rgba(241, 236, 224, .62);
+}
+body.entry-page .group-detail {
+  position: absolute;
+  z-index: 2;
+  left: 51vw;
+  bottom: 24vh;
+  width: min(14vw, 200px);
+  margin: 0;
+  transform: rotate(3deg);
+  border: 1px solid rgba(245, 196, 0, .5);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .6);
+  background: #0b0c09;
+}
+body.entry-page .group-detail img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  filter: saturate(.68) contrast(1.12);
+}
+body.entry-page .group-detail figcaption {
+  font: 400 8.5px/1.5 var(--label-font);
+  letter-spacing: .16em;
+  color: rgba(241, 236, 224, .8);
+  padding: 6px 8px;
+}
+
+body.group-art .hero { position: relative; background: var(--night); color: var(--paper); }
+body.group-art .hero-body { position: relative; z-index: 3; grid-template-columns: minmax(0, 1fr); align-items: end; padding-right: min(38vw, 640px); }
+body.group-art .hero-notes { border-left: 0; padding-left: 0; max-width: 460px; }
+
+body.group-art .hero-labels {
+  display: grid;
+  margin: 6px 0 0;
+  border-top: 1px solid rgba(241, 236, 224, .25);
+}
+body.group-art .hero-labels > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(241, 236, 224, .14);
+}
+body.group-art .hero-labels dt { font: 400 9px/1.6 var(--label-font); letter-spacing: .16em; text-transform: uppercase; color: rgba(241, 236, 224, .55); }
+body.group-art .hero-labels dd { margin: 0; font-size: 13px; line-height: 1.5; color: var(--paper); }
+
+@media (max-width: 1100px) {
+  body.group-art .hero-body { padding-right: 0; }
+  body.entry-page .group-art { width: 62vw; right: -18vw; top: 8vh; opacity: .55; }
+  body.entry-page .group-detail { display: none; }
+}
+@media (max-width: 700px) {
+  body.entry-page .group-art { width: 78vw; right: -30vw; top: 6vh; opacity: .38; }
+}
+
+/* the plate wall: three group images where stories would be */
+body.entry-page .plate-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+  align-items: start;
+}
+body.entry-page .wall-item { margin: 0; }
+body.entry-page .wall-item:nth-child(2) { margin-top: clamp(20px, 3vw, 44px); }
+body.entry-page .wall-item:nth-child(3) { margin-top: clamp(6px, 1vw, 14px); }
+body.entry-page .wall-item img {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 26vw, 380px);
+  object-fit: cover;
+  filter: saturate(.92) contrast(1.04);
+}
+body.entry-page .wall-item figcaption { display: grid; gap: 3px; padding-top: 9px; }
+body.entry-page .wall-tag {
+  font: 400 9px/1.5 var(--label-font);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+body.entry-page .wall-credit { font: 400 9px/1.5 var(--label-font); letter-spacing: .04em; color: rgba(21, 20, 15, .58); }
+@media (max-width: 700px) {
+  body.entry-page .plate-wall { grid-template-columns: 1fr; }
+  body.entry-page .wall-item:nth-child(2), body.entry-page .wall-item:nth-child(3) { margin-top: 0; }
+}
+
+/* ============================================================== the plate wall
+   Not a row: a pile. Three images at different sizes, tilted, overlapping, with
+   their captions pinned to the picture as black tags. */
+body.entry-page .plate-wall {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 0;
+  margin: clamp(24px, 3vw, 44px) 0 0;
+  padding-bottom: clamp(50px, 7vw, 96px);
+}
+body.entry-page .wall-item { position: relative; margin: 0; grid-row: 1; }
+body.entry-page .wall-item:nth-child(1) { grid-column: 1 / span 5; z-index: 1; transform: rotate(-3deg) translateY(0); }
+body.entry-page .wall-item:nth-child(2) { grid-column: 5 / span 6; z-index: 3; transform: rotate(2.4deg) translateY(64px); }
+body.entry-page .wall-item:nth-child(3) { grid-column: 9 / span 4; z-index: 4; transform: rotate(-1.8deg) translateY(12px); border: 7px solid #f1ece0; }
+
+body.entry-page .wall-item img {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 26vw, 400px);
+  object-fit: cover;
+  box-shadow: 0 34px 70px rgba(21, 20, 15, .3);
+  filter: saturate(.95) contrast(1.03);
+}
+body.entry-page .wall-item:nth-child(2) img { height: clamp(300px, 30vw, 470px); }
+body.entry-page .wall-item:nth-child(3) img { height: clamp(240px, 22vw, 350px); }
+
+body.entry-page .wall-item figcaption {
+  position: absolute;
+  left: -10px;
+  bottom: 16px;
+  display: grid;
+  gap: 2px;
+  background: #15140f;
+  color: var(--paper);
+  padding: 7px 10px 8px;
+  box-shadow: 0 12px 26px rgba(21, 20, 15, .32);
+}
+body.entry-page .wall-item:nth-child(2) figcaption { left: auto; right: -10px; bottom: 24px; }
+body.entry-page .wall-item:nth-child(3) figcaption { left: auto; right: 8px; top: 10px; bottom: auto; }
+body.entry-page .wall-tag { font: 400 9px/1.5 var(--label-font); letter-spacing: .16em; text-transform: uppercase; color: var(--paper); }
+body.entry-page .wall-credit { font: 400 9px/1.4 var(--label-font); letter-spacing: .04em; color: rgba(241, 236, 224, .72); }
+
+@media (max-width: 900px) {
+  body.entry-page .plate-wall { display: block; }
+  body.entry-page .wall-item { transform: none !important; margin: 0 0 28px !important; }
+  body.entry-page .wall-item img,
+  body.entry-page .wall-item:nth-child(2) img,
+  body.entry-page .wall-item:nth-child(3) img { height: clamp(220px, 54vw, 340px); }
+  body.entry-page .wall-item figcaption {
+    position: static;
+    background: none;
+    color: inherit;
+    padding: 9px 0 0;
+    box-shadow: none;
+  }
+  body.entry-page .wall-tag { color: var(--ink); }
+  body.entry-page .wall-credit { color: rgba(21, 20, 15, .58); }
+}
+
+/* ===================================================== round 1 of the look-and-fix
+   1. a lede with a point of view, built from the record
+   2. a choreographed entrance instead of everything appearing at once
+   3. the plate graded and dissolved into the page instead of sitting on it */
+body.entry-page .hero-lede {
+  margin: 0;
+  max-width: 34ch;
+  font: 300 clamp(19px, 1.7vw, 27px)/1.3 var(--display-font);
+  letter-spacing: -.02em;
+  color: var(--gold);
+}
+body.entry-page .hero-lede[hidden] { display: none; }
+body.record-mode .hero-lede { color: var(--gold-deep); }
+
+body.entry-page .group-art img {
+  filter: brightness(.9) contrast(1.05) saturate(.88);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 13%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 13%);
+}
+
+@keyframes entry-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes entry-settle { from { opacity: 0; transform: rotate(-2deg) scale(1.045); } to { opacity: 1; transform: rotate(-2deg) scale(1); } }
+
+body.entry-page .hero-top { animation: entry-rise .8s cubic-bezier(.16, 1, .3, 1) .04s both; }
+body.entry-page .hero-title { animation: entry-rise .95s cubic-bezier(.16, 1, .3, 1) .1s both; }
+body.entry-page .hero-lede { animation: entry-rise .95s cubic-bezier(.16, 1, .3, 1) .2s both; }
+body.entry-page .hero-labels { animation: entry-rise .95s cubic-bezier(.16, 1, .3, 1) .3s both; }
+body.entry-page .hero-foot { animation: entry-rise .9s cubic-bezier(.16, 1, .3, 1) .4s both; }
+body.entry-page .group-art { animation: entry-settle 1.5s cubic-bezier(.16, 1, .3, 1) .05s both; }
+body.entry-page .group-detail { animation: entry-rise 1s cubic-bezier(.16, 1, .3, 1) .45s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.entry-page .hero-top,
+  body.entry-page .hero-title,
+  body.entry-page .hero-lede,
+  body.entry-page .hero-labels,
+  body.entry-page .hero-foot,
+  body.entry-page .group-art,
+  body.entry-page .group-detail { animation: none !important; }
+}
+
+/* composition: hold the opening shorter and pull the label column closer */
+body.entry-page .hero { min-height: clamp(620px, 92svh, 940px); }
+body.entry-page .hero-labels { margin-top: clamp(18px, 2.4vh, 28px); }
+body.entry-page .hero-body { padding-bottom: clamp(18px, 3vh, 36px); }
+
+/* round 1b: mono labels one step up, display tracking tightened */
+body.entry-page .hero-labels dt { font-size: 10px; letter-spacing: .2em; }
+body.entry-page .hero-title { letter-spacing: -.055em; }
+body.entry-page .hero .k { font-size: 10px; letter-spacing: .22em; }
+
+/* round 1c — mobile: the plate no longer sits behind the words */
+@media (max-width: 700px) {
+  body.entry-page .group-art,
+  body.entry-page .group-detail { display: none; }
+  body.group-art .hero { min-height: auto; height: auto; padding-bottom: clamp(30px, 6vh, 54px); }
+  body.group-art .hero-body { padding-right: 0; }
+}
+
+/* the family line: the one connection every record can honestly show */
+body.entry-page .kin {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  margin: 0 0 clamp(20px, 2.4vw, 30px);
+  display: grid;
+  gap: 6px;
+}
+body.entry-page .kin .k { color: var(--gold-deep); }
+body.entry-page .kin p { margin: 0; font-size: 14px; line-height: 1.6; max-width: 46ch; }
+
+/* the pile, rebalanced: a hand's width of overlap, not half a picture */
+body.entry-page .plate-wall {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-bottom: clamp(40px, 5vw, 70px);
+}
+body.entry-page .wall-item { grid-row: 1; }
+body.entry-page .wall-item:nth-child(1) { grid-column: auto; z-index: 1; transform: rotate(-2.4deg) translateY(0); }
+body.entry-page .wall-item:nth-child(2) { grid-column: auto; z-index: 3; margin-left: -4%; transform: rotate(1.8deg) translateY(34px); }
+body.entry-page .wall-item:nth-child(3) { grid-column: auto; z-index: 4; margin-left: -4%; transform: rotate(-1.5deg) translateY(8px); border-right: 0; }
+body.entry-page .wall-item img,
+body.entry-page .wall-item:nth-child(2) img,
+body.entry-page .wall-item:nth-child(3) img { height: clamp(240px, 24vw, 380px); }
+
+/* ======================================================== the information order
+   01 status, 02 the animal, 03 the group, 04 names, 05 stories, 06 the record */
+body.entry-page .status-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(30px, 5vw, 80px);
+  align-items: start;
+}
+body.entry-page .status-copy .lead { max-width: 34ch; }
+body.entry-page .status-figures { display: grid; margin: 0; border-top: 1px solid var(--rule); }
+body.entry-page .status-figures > div {
+  display: grid;
+  grid-template-columns: minmax(110px, .5fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+body.entry-page .status-figures dt {
+  font: 400 9px/1.6 var(--label-font);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: .6;
+}
+body.entry-page .status-figures dd { margin: 0; display: grid; gap: 4px; }
+body.entry-page .status-figures .figure { font: 300 clamp(22px, 2.4vw, 34px)/1.05 var(--display-font); letter-spacing: -.02em; }
+body.entry-page .status-figures .note { font: 400 9px/1.5 var(--label-font); letter-spacing: .05em; opacity: .55; }
+body.entry-page #status-note { margin-top: clamp(20px, 2.6vw, 30px); max-width: 62ch; }
+
+body.entry-page .empty-slot {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  max-width: 62ch;
+  display: grid;
+  gap: 8px;
+}
+body.entry-page .empty-slot .k { color: var(--gold-deep); }
+body.entry-page .empty-slot p { margin: 0; font-size: 15px; line-height: 1.65; }
+
+body.entry-page #stories-list[hidden], body.entry-page .empty-slot[hidden] { display: none !important; }
+
+@media (max-width: 900px) {
+  body.entry-page .status-grid { grid-template-columns: 1fr; }
+}
+
+/* ================================================================ the status
+   The extinction scale is the one place the page borrows an outside colour
+   language, because the categories are a standard people already read. */
+body.entry-page .iucn-chip {
+  display: inline-block;
+  padding: 6px 10px;
+  font: 400 11px/1.2 var(--label-font);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #12130e;
+  background: #b9aa79;
+}
+body.entry-page .iucn-chip.iucn-lc { background: #9db38a; }
+body.entry-page .iucn-chip.iucn-nt { background: #d9c46a; }
+body.entry-page .iucn-chip.iucn-vu { background: #e0a03c; }
+body.entry-page .iucn-chip.iucn-en { background: #cf6a3a; color: #fff7ee; }
+body.entry-page .iucn-chip.iucn-cr { background: #a33a32; color: #fff7ee; }
+body.entry-page .iucn-chip.iucn-ew { background: #6c5a7d; color: #fff7ee; }
+body.entry-page .iucn-chip.iucn-ex { background: #23231d; color: #f1ece0; }
+body.entry-page .status-figures .trend { font-variant-numeric: tabular-nums; }
+
+body.entry-page .iucn-scale { margin-top: clamp(26px, 3vw, 42px); }
+body.entry-page .iucn-track {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  border-top: 1px solid var(--rule);
+  padding-top: 3px;
+}
+body.entry-page .iucn-seg {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 9px 6px 10px;
+  background: rgba(21, 20, 15, .05);
+  opacity: .55;
+}
+body.entry-page .iucn-seg.on { opacity: 1; box-shadow: inset 0 3px 0 var(--gold-deep); }
+body.entry-page .iucn-seg::before {
+  content: "";
+  display: block;
+  height: 4px;
+  margin-bottom: 6px;
+  background: currentColor;
+}
+body.entry-page .iucn-seg.iucn-lc::before { color: #9db38a; }
+body.entry-page .iucn-seg.iucn-nt::before { color: #d9c46a; }
+body.entry-page .iucn-seg.iucn-vu::before { color: #e0a03c; }
+body.entry-page .iucn-seg.iucn-en::before { color: #cf6a3a; }
+body.entry-page .iucn-seg.iucn-cr::before { color: #a33a32; }
+body.entry-page .iucn-seg.iucn-ew::before { color: #6c5a7d; }
+body.entry-page .iucn-seg.iucn-ex::before { color: #23231d; }
+body.entry-page .iucn-code { font: 400 11px/1 var(--label-font); letter-spacing: .16em; }
+body.entry-page .iucn-word { font: 400 8.5px/1.3 var(--label-font); letter-spacing: .06em; text-transform: uppercase; opacity: .65; }
+body.entry-page .iucn-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+body.entry-page .iucn-legend .k { font-size: 9px; opacity: .6; }
+body.entry-page .iucn-source { font: 400 9px/1.5 var(--label-font); letter-spacing: .04em; opacity: .55; }
+@media (max-width: 700px) {
+  body.entry-page .iucn-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body.entry-page .iucn-seg { padding: 7px 4px 8px; }
+  body.entry-page .iucn-word { display: none; }
+}
+
+/* the status line stays out of the opening until the design calls for it */
+body.entry-page #hero-status { display: none; }
+
+/* ======================================================== status, when it bites
+   An assessed species gets a field of colour, not a grey table: the way the
+   conservation page of Colossal Biosciences does it. The empty state stays paper,
+   and that contrast is the point. */
+body.entry-page .sec--alert {
+  background: #c8401a;
+  color: #f8f1e4;
+}
+body.entry-page .sec--alert .sec-head,
+body.entry-page .sec--alert .status-figures > div,
+body.entry-page .sec--alert .iucn-track { border-color: rgba(248, 241, 228, .3); }
+body.entry-page .sec--alert .sec-head span,
+body.entry-page .sec--alert .k,
+body.entry-page .sec--alert .fine,
+body.entry-page .sec--alert .status-figures dt { color: rgba(248, 241, 228, .74); }
+body.entry-page .sec--alert .sec-head .sec-num { color: #f8f1e4; }
+body.entry-page .sec--alert .d2 { font-size: clamp(40px, 6.2vw, 104px); color: #fffaf0; }
+body.entry-page .sec--alert .d2 em { color: #ffd9a8; }
+body.entry-page .sec--alert .lead {
+  color: #fff6e8;
+  font-size: clamp(17px, 1.5vw, 23px);
+  max-width: 32ch;
+}
+body.entry-page .sec--alert .status-figures .figure {
+  font-size: clamp(22px, 2.5vw, 38px);
+  color: #fffaf0;
+}
+body.entry-page .sec--alert .iucn-chip {
+  background: transparent;
+  border: 1px solid rgba(248, 241, 228, .7);
+  color: #fffaf0;
+  font-size: 12px;
+  padding: 7px 11px;
+}
+body.entry-page .sec--alert .status-figures .note { color: rgba(248, 241, 228, .6); }
+body.entry-page .sec--alert .iucn-seg { background: rgba(248, 241, 228, .12); }
+body.entry-page .sec--alert .iucn-seg.on { box-shadow: inset 0 3px 0 #f8f1e4; }
+body.entry-page .sec--alert .iucn-code { color: #fffaf0; }
+body.entry-page .sec--alert .iucn-legend .k,
+body.entry-page .sec--alert .iucn-source { color: rgba(248, 241, 228, .6); }
+body.entry-page .sec--alert #status-note { color: rgba(248, 241, 228, .66); }
+
+/* the trend reads as a poster line */
+body.entry-page .sec--alert .trend { font-size: clamp(26px, 3vw, 46px); }
+
+/* the category itself is the poster */
+body.entry-page .sec--alert .iucn-chip {
+  background: #f8f1e4;
+  border: 0;
+  color: #b53a16;
+  font: 500 clamp(16px, 1.9vw, 30px)/1.1 var(--label-font);
+  letter-spacing: .1em;
+  padding: 12px 18px 13px;
+}
+body.entry-page .sec--alert .status-figures > div:first-child { grid-template-columns: minmax(110px, .5fr) minmax(0, 1fr); }
+
+body.entry-page .sec--alert .iucn-chip { white-space: nowrap; font-size: clamp(14px, 1.45vw, 22px); padding: 10px 16px 11px; }
+
+body.entry-page .sec--alert .iucn-seg { background: rgba(0, 0, 0, .16); }
+body.entry-page .sec--alert .iucn-seg::before { opacity: 1; }
+
+/* ============================================== status as four plain questions
+   Big type, ordinary words. A reader who has never heard of an IUCN category
+   should still be able to say what is happening to this animal. */
+body.entry-page .status-lede {
+  max-width: 54ch;
+  margin: 0 0 clamp(24px, 3vw, 44px);
+  font-size: clamp(16px, 1.35vw, 20px);
+}
+body.entry-page .status-qa {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+body.entry-page .status-qa .qa {
+  display: grid;
+  grid-template-columns: minmax(180px, .34fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 54px);
+  align-items: start;
+  padding: clamp(22px, 3vw, 40px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+body.entry-page .qa-q {
+  font: 400 11px/1.5 var(--label-font);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: .55;
+  padding-top: 8px;
+}
+body.entry-page .qa-a { min-width: 0; }
+body.entry-page .qa-word {
+  margin: 0;
+  font: 400 clamp(30px, 4.6vw, 72px)/1 var(--display-font);
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+body.entry-page .qa-word--bad { font-size: clamp(40px, 7vw, 118px); letter-spacing: -.045em; }
+body.entry-page .qa-word--trend { font-size: clamp(28px, 3.6vw, 56px); }
+body.entry-page .qa-gloss {
+  margin: 10px 0 0;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.6;
+  max-width: 52ch;
+  opacity: .72;
+}
+body.entry-page .qa-gloss-year { opacity: .7; }
+body.entry-page .qa-number {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+body.entry-page .qa-big {
+  font: 300 clamp(64px, 9vw, 168px)/.9 var(--display-font);
+  letter-spacing: -.055em;
+}
+body.entry-page .qa-unit {
+  font: 400 12px/1.4 var(--label-font);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: .6;
+}
+body.entry-page .qa-parts {
+  margin: 12px 0 0;
+  font-size: clamp(13px, 1.1vw, 16px);
+  opacity: .8;
+}
+body.entry-page .qa-sep { opacity: .4; }
+body.entry-page .qa-text {
+  margin: 0;
+  font: 300 clamp(20px, 2.2vw, 34px)/1.35 var(--display-font);
+  letter-spacing: -.015em;
+  max-width: 40ch;
+}
+body.entry-page .qa-empty-word {
+  margin: 0;
+  font: 400 clamp(24px, 3vw, 44px)/1.05 var(--display-font);
+  letter-spacing: -.02em;
+  opacity: .5;
+}
+body.entry-page .qa-empty .qa-gloss { margin-top: 8px; }
+
+@media (max-width: 800px) {
+  body.entry-page .status-qa .qa { grid-template-columns: 1fr; gap: 10px; }
+  body.entry-page .qa-q { padding-top: 0; }
+}
+
+body.entry-page .qa-meta {
+  margin: 8px 0 0;
+  font: 400 9.5px/1.4 var(--label-font);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: .5;
+}
+
+/* ===================================================== the image tells the truth
+   A group picture, a historical plate or a habitat shot must never pass for a
+   photograph of the species. The label sits on the image, not in the credit. */
+body.entry-page .img-flag {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 5;
+  max-width: min(62%, 340px);
+  padding: 7px 9px 6px;
+  background: var(--night);
+  color: var(--paper);
+  font: 400 9px/1.35 var(--label-font);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+body.entry-page .wall-item { position: relative; }
+body.entry-page .plain-figure { position: relative; }
+
+/* a sparse record does not need a full screen of empty air */
+body.entry-page.group-art .hero { min-height: clamp(440px, 60svh, 700px); }
+
+/* the narrow page: labels above answers, tables become lists, the rail steps aside */
+@media (max-width: 700px) {
+  body.entry-page .hero { min-height: clamp(360px, 52svh, 520px); }
+  body.entry-page .hero-title { font-size: clamp(38px, 12.5vw, 64px); overflow-wrap: anywhere; }
+  body.entry-page .hero-scientific { font-size: 13px; overflow-wrap: anywhere; }
+  body.entry-page .hero-labels > div,
+  body.entry-page .entry-facts > div,
+  body.entry-page .entry-rows > div,
+  body.entry-page .status-figures > div { grid-template-columns: 1fr; gap: 2px; align-items: start; }
+  body.entry-page .entry-name-row { grid-template-columns: 1fr; gap: 3px; }
+  body.entry-page .entry-name-row .name { font-size: clamp(24px, 8vw, 34px); overflow-wrap: anywhere; }
+  body.entry-page .qa { grid-template-columns: 1fr !important; gap: 8px; }
+  body.entry-page .qa-q { padding-top: 0; }
+  body.entry-page .qa-word, body.entry-page .qa-word--bad { font-size: clamp(34px, 11vw, 56px); overflow-wrap: anywhere; }
+  body.entry-page .qa-big { font-size: clamp(52px, 18vw, 96px); }
+  body.entry-page .qa-number { gap: 10px; }
+  body.entry-page .img-flag { position: static; display: inline-block; max-width: none; margin: 0 0 8px; }
+  body.entry-page .wall-item .img-flag { position: absolute; }
+  body.entry-page .rail { display: none; }
+  body.entry-page .entry-sources-list li { overflow-wrap: anywhere; }
+  body.entry-page .iucn-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body.entry-page .iucn-word { display: none; }
+}
+
+/* sparse opening: the content sets the height, and the spacing does not pad it out */
+body.entry-page.group-art .hero { padding-top: clamp(84px, 9.5vh, 104px); padding-bottom: clamp(12px, 1.6vh, 20px); }
+body.entry-page.group-art .hero-top { padding-top: 0; }
+body.entry-page.group-art .hero-title { font-size: clamp(40px, 7.4vw, 112px); }
+body.entry-page.group-art .hero-body { padding: clamp(10px, 1.6vh, 18px) 0 clamp(10px, 1.6vh, 18px); }
+body.entry-page.group-art .hero-labels { margin-top: clamp(12px, 1.6vh, 18px); }
+body.entry-page.group-art .hero-foot { padding-top: 8px; }
+body.entry-page.group-art .hero-notes { gap: 8px; }
+
+/* the flag and the caption keep to opposite corners */
+body.entry-page .wall-item .img-flag { max-width: 54%; font-size: 8px; line-height: 1.3; padding: 5px 7px; }
+body.entry-page .wall-item:nth-child(3) figcaption { left: auto; right: 6px; top: auto; bottom: 12px; }
+body.entry-page .wall-item:nth-child(3) .img-flag { left: 6px; top: 8px; }
+
+@media (max-width: 700px) {
+  body.entry-page.group-art .hero { min-height: 0; padding-top: 72px; padding-bottom: 10px; }
+  body.entry-page.group-art .hero-body { padding: 6px 0 8px; }
+  body.entry-page.group-art .hero-labels { margin-top: 10px; }
+  body.entry-page.group-art .hero-foot { margin-top: 10px; padding-top: 8px; }
+  body.entry-page .hero-labels > div { padding: 7px 0; }
+}
+
+body.entry-page .entry-portrait { position: relative; }
+body.entry-page .entry-portrait .img-flag { top: 12px; left: 12px; }
+
+/* ================================================ the photograph keeps its colour
+   No duotone, no fade to black: a lighter scrim only where the words sit. */
+body.entry-page .hero-scrim {
+  background:
+    linear-gradient(180deg, rgba(9, 10, 7, .55) 0%, rgba(9, 10, 7, .12) 26%, rgba(9, 10, 7, .06) 52%, rgba(9, 10, 7, .86) 98%),
+    linear-gradient(90deg, rgba(9, 10, 7, .62) 0%, rgba(9, 10, 7, 0) 58%);
+}
+body.entry-page .hero-photo { filter: none; }
+
+/* the group plate shows its own colours too */
+body.entry-page .group-art img {
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* the flag sits inside the plate, clear of its printed title */
+body.entry-page .group-art .img-flag {
+  left: 3.5%;
+  top: auto;
+  bottom: 5%;
+  max-width: 44%;
+}
+
+body.entry-page .group-art .img-flag {
+  left: 3.5%;
+  top: 11.5%;
+  bottom: auto;
+  max-width: 44%;
+}
+
+/* ============================================ the lion's opening, for everyone
+   A full-bleed photograph, the words laid over it, and the flag on the picture
+   when the photograph is of the group rather than the species. */
+body.entry-page.group-photo .hero { min-height: clamp(520px, 86svh, 900px); }
+body.entry-page.group-photo .hero-scrim { display: block; }
+body.entry-page.group-photo .hero-title { color: var(--paper); }
+body.entry-page.group-photo .hero-labels { border-left-color: rgba(241, 236, 224, .22); }
+body.entry-page.group-photo .hero-labels dt { color: rgba(241, 236, 224, .6); }
+body.entry-page.group-photo .hero-labels dd { color: var(--paper); }
+body.entry-page.group-photo .hero-lede { color: var(--gold); }
+body.entry-page.group-photo .hero-scientific { color: rgba(241, 236, 224, .85); }
+body.entry-page .hero-flag { left: clamp(20px, 4vw, 64px); bottom: clamp(74px, 10vh, 120px); top: auto; }
+
+/* ============================================ the lion's opening, for everyone
+   Full-bleed photograph, words over it, and — where the photograph is of the
+   family rather than the species — a flag on the picture itself. */
+body.entry-page.group-photo .hero { min-height: clamp(560px, 92svh, 940px); }
+body.entry-page.group-photo .hero-scrim { display: block; }
+body.entry-page.group-photo .hero-title { color: var(--paper); }
+body.entry-page.group-photo .hero-lede { color: var(--gold); }
+body.entry-page.group-photo .hero-scientific { color: rgba(241, 236, 224, .88); }
+body.entry-page .hero-flag {
+  left: clamp(20px, 6.4vw, 92px);
+  bottom: clamp(96px, 15vh, 168px);
+  top: auto;
+  max-width: min(46%, 360px);
+}
+@media (max-width: 700px) {
+  body.entry-page.group-photo .hero { min-height: clamp(420px, 66svh, 560px); }
+  body.entry-page .hero-flag { left: 16px; bottom: 84px; max-width: 70%; }
+}
+
+@media (max-width: 700px) {
+  body.entry-page.group-photo .hero-scrim {
+    background: linear-gradient(180deg, rgba(9, 10, 7, .5) 0%, rgba(9, 10, 7, .12) 28%, rgba(9, 10, 7, .72) 70%, rgba(9, 10, 7, .94) 100%);
+  }
+  body.entry-page .hero-flag { left: 16px; bottom: 150px; max-width: 68%; }
+}
+
+/* an unassessed record still shows the scale: the frame without the mark */
+body.entry-page .iucn-scale.is-unassessed .iucn-seg { opacity: .28; }
+body.entry-page .iucn-scale.is-unassessed .iucn-seg::before { opacity: .5; }
+body.entry-page .iucn-scale.is-unassessed .iucn-legend .k { opacity: .5; }
+
+/* ================================================== Uganda-first record labels */
+body.entry-page .iucn-legend .k { letter-spacing: .18em; }
+body.entry-page .global-context {
+  margin: 14px 0 0;
+  max-width: 62ch;
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: .72;
+}
+body.entry-page .qa-source {
+  margin: 10px 0 0;
+  font: 400 10px/1.6 var(--label-font);
+  letter-spacing: .06em;
+  opacity: .55;
+}
+body.entry-page .completeness {
+  margin: 0 0 clamp(22px, 3vw, 36px);
+  padding: 14px 0 16px;
+  border-top: 1px solid rgba(241, 236, 224, .24);
+  border-bottom: 1px solid rgba(241, 236, 224, .24);
+  max-width: 64ch;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(241, 236, 224, .8);
+}
+body.entry-page .visual-label { display: block; margin-bottom: 4px; }
+body.entry-page .empty-slot--visual {
+  border-top: 1px solid var(--rule);
+  padding: 18px 0 0;
+  display: grid;
+  gap: 6px;
+  max-width: 34ch;
+}
+body.entry-page .empty-slot--visual[hidden] { display: none; }
+body.entry-page .map-note { margin: 12px 0 0; max-width: 46ch; }
+body.entry-page .kin-links {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 52ch;
+  opacity: .8;
+}
+body.entry-page .kin-links a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+body.entry-page .kin-links a:hover { color: var(--gold-deep); }
+body.entry-page .entry-portrait img[hidden] { display: none; }
+
+/* the map sits in the record, in flow, with its note beneath it */
+body.entry-page .map-inset {
+  position: static;
+  left: auto;
+  bottom: auto;
+  width: min(100%, 300px);
+  margin: clamp(24px, 3vw, 40px) 0 0;
+  box-shadow: 0 18px 44px rgba(21, 20, 15, .16);
+}
+body.entry-page .map-inset figcaption { margin-top: 8px; }
+
+/* the note sits inside the paper map plate, so it must be ink */
+body.entry-page .map-inset .map-note { color: var(--ink); opacity: .78; margin-top: 10px; }
+body.entry-page .map-inset figcaption { color: rgba(21, 20, 15, .6); }
+
+/* the citation block exists for paper, never for the screen */
+body.entry-page .print-only { display: none; }
+
+/* ================================================ a record with no photograph
+   The opening is a clean band: the name, the record, and an honest line. The
+   space waits for the photograph rather than borrowing someone else's. */
+body.entry-page.no-image .hero { min-height: clamp(420px, 62svh, 720px); }
+body.entry-page.no-image .hero-photo { display: none; }
+body.entry-page.no-image .hero-credit { color: rgba(241, 236, 224, .6); }
+body.entry-page.no-image .hero-title { color: var(--paper); }
+body.entry-page.no-image .hero-lede { color: var(--gold); }

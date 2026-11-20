@@ -29,7 +29,7 @@
     for(const node of visible){const p=positions.get(node.key),group=vector('g',{class:'bird-node'+(expanded.has(node.key)?' expanded':'')+(selected?.key===node.key?' selected':''),transform:`translate(${p.x},${p.y})`,tabindex:'0',role:'button','data-key':node.key,'aria-label':node.rank+': '+node.label+(node.children.size?', open or close branch':', read species')});
       if(node.children.size)group.setAttribute('aria-expanded',String(expanded.has(node.key)));
       const title=vector('title');title.textContent=node.label;group.append(title,vector('rect',{class:'node-label-bg',rx:3}),vector('circle',{class:'node-dot'}));
-      const text=vector('text',{class:'node-label'});text.textContent=node.label.length>29?node.label.slice(0,27)+'…':node.label;group.append(text);
+      const text=vector('text',{class:'node-label'});text.textContent=node.label.length>29?node.label.slice(0,27)+'â€¦':node.label;group.append(text);
       const rank=vector('text',{class:'node-rank'});rank.textContent=node.rank;group.append(rank);
       group.addEventListener('click',()=>activate(node));group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activate(node);}else if(event.key==='ArrowRight'&&node.children.size){event.preventDefault();expanded.add(node.key);selected=node;draw();inspect(node);focus(node);}else if(event.key==='ArrowLeft'&&node.children.size){event.preventDefault();expanded.delete(node.key);selected=node;draw();inspect(node);focus(node);}});scene.append(group);
     }transform();
@@ -52,12 +52,12 @@
   function reveal(node){let parent=node.parent;while(parent){expanded.add(parent.key);parent=parent.parent;}selected=node;if(node.children.size)expanded.add(node.key);draw();inspect(node);focus(node);}
   function inspect(node){
     detail.replaceChildren();detail.append(element('span',node.rank.toUpperCase(),'bird-kicker'),element('h2',node.label));
-    const path=[];let ancestor=node.parent;while(ancestor){path.unshift(ancestor.label);ancestor=ancestor.parent;}if(path.length)detail.append(element('p',path.join(' → '),'bird-path'));
+    const path=[];let ancestor=node.parent;while(ancestor){path.unshift(ancestor.label);ancestor=ancestor.parent;}if(path.length)detail.append(element('p',path.join(' â†’ '),'bird-path'));
     if(node.record){const r=node.record;if(r.commonName)detail.append(element('p',r.scientificName,'bird-path'));
       for(const [key,label] of [['description',''],['distribution','Recorded distribution'],['habitat','Habitat'],['feeding','Feeding'],['behaviour','Behaviour'],['breeding','Breeding'],['conservation','Conservation']])if(r[key])detail.append(element('p',(label?label+': ':'')+r[key]));
       if(!r.description)detail.append(element('p','Explore its recorded name and classification in the catalogue.'));
-      for(const name of r.localNames||[])detail.append(element('p',name.name+' · '+name.language+(name.region?' · '+name.region:'')));
-      const link=element('a','Open catalogue entry ↗','bird-detail-link');link.href='species.html?group=Birds&q='+encodeURIComponent(r.scientificName)+'&v=20261004-birds-preview#species-results';detail.append(link);
+      for(const name of r.localNames||[])detail.append(element('p',name.name+' Â· '+name.language+(name.region?' Â· '+name.region:'')));
+      const link=element('a','Open catalogue entry â†—','bird-detail-link');link.href='species.html?group=Birds&q='+encodeURIComponent(r.scientificName)+'&v=20261004-birds-preview#search-form';detail.append(link);
     }else{
       detail.append(element('p','Choose a connected branch below, or open it on the tree.'));
       const list=element('div','','bird-child-list');sorted(node).forEach(child=>{const button=element('button',child.label);button.type='button';if(child.rank==='species'&&child.record.commonName)button.append(element('small',child.record.scientificName));button.addEventListener('click',()=>reveal(child));list.append(button);});detail.append(list);

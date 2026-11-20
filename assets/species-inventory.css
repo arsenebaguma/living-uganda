@@ -1,3 +1,39 @@
 .inventory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.inventory-card{border:1px solid #b9aa7955;padding:26px;min-width:0;background:#ffffff05}.inventory-card h3{font-size:27px;line-height:1.2;margin:20px 0 12px;overflow-wrap:anywhere}.inventory-card p{font-size:15px;line-height:1.6}.inventory-name{font-style:italic}.inventory-review{display:block;font:10px/1.6 var(--label-font);color:#c99d37;margin:18px 0}.inventory-card details{border-top:1px solid #b9aa7955;padding-top:14px}.inventory-card summary{cursor:pointer;font-size:13px}.inventory-card details p{font-size:13px;overflow-wrap:anywhere}.inventory-grid.compact{grid-template-columns:1fr}.inventory-grid.compact .inventory-card{padding:20px}.inventory-downloads{display:flex;gap:25px;flex-wrap:wrap;margin:25px 0}.inventory-downloads a{font-size:13px}.inventory-grid .inventory-card[hidden]{display:none}@media(max-width:1000px){.inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.inventory-grid{grid-template-columns:1fr}}
 .catalogue-page #browse{scroll-margin-top:120px}@media(max-width:750px){.catalogue-page #browse{scroll-margin-top:25px}}
 .inventory-pagination{display:flex;justify-content:center;align-items:center;gap:25px;padding:35px 0;flex-wrap:wrap}.inventory-pagination button{padding:12px 20px;background:transparent;color:inherit;border:1px solid currentColor;cursor:pointer}.inventory-pagination button:disabled{opacity:.35;cursor:default}.inventory-pagination span{font-size:13px}
+
+/* A result is a record summary: name, place in the classification, where it has
+   been recorded in Uganda, and the evidence behind it. The catalogue page puts a
+   margin on every <p> inside the opening, so these rules out-specify it. */
+.catalogue-page .inventory-card p{margin:0 0 10px}
+.catalogue-page .inventory-card .eyebrow{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#c8bfa6}
+.catalogue-page .inventory-card .inventory-name{margin:10px 0 0;font-size:14px}
+.catalogue-page .inventory-card .inventory-path{margin:14px 0 0;font:10px/1.7 var(--label-font);letter-spacing:.04em;color:#c9b98a}
+.catalogue-page .inventory-card .inventory-place{margin:8px 0 0;font-size:13px;line-height:1.55;color:#e6e0d0}
+.catalogue-page .inventory-card .inventory-provenance{margin:8px 0 0;font:10px/1.7 var(--label-font);letter-spacing:.03em;color:#9f9a8a}
+.catalogue-page .inventory-card .inventory-open{display:block;margin-top:16px;padding-top:14px;border-top:1px solid #b9aa7955;font:10px/1.5 var(--label-font);letter-spacing:.12em;text-transform:uppercase;color:#edc844;text-decoration:none}
+.catalogue-page .inventory-card .inventory-open:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+/* One match reads as a record page: full width. */
+.catalogue-page .search-reply-grid .inventory-card:only-child{grid-column:1/-1;padding:24px 26px}
+.catalogue-page .search-reply-grid .inventory-card:only-child h3{font-size:32px;margin:14px 0 10px}
+
+/* The catalogue answers under the search field: matches appear inside the
+   opening, before the browse sections, instead of far down the page. */
+.catalogue-page #search-form{scroll-margin-top:110px}
+.search-reply{display:grid;gap:16px;margin-top:26px;padding:20px 22px 22px;border:1px solid #edc84433;border-top-color:#edc84488;background:linear-gradient(#0c0d0aee,#0c0d0af7);scroll-margin-top:105px}
+.search-reply[hidden]{display:none}
+.search-reply-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px}
+.search-reply-head .eyebrow{flex:0 0 auto;color:#edc844;font-size:10px;letter-spacing:.14em}
+.search-reply-status{flex:1 1 220px;margin:0;font-size:14px;line-height:1.5;color:#e9e3d2}
+.search-reply-clear{margin-left:auto;background:none;border:0;padding:0 0 2px;color:#edc844;font:10px/1.4 var(--label-font);letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.search-reply-clear:hover{color:#fff}
+.search-reply-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.search-reply-grid .inventory-card{padding:18px;background:#ffffff08}
+.search-reply-grid .inventory-card h3{font-size:21px;margin:12px 0 8px}
+.search-reply-grid .inventory-card p{font-size:13px;line-height:1.55}
+.search-reply-empty{border:1px solid #b9aa7955;padding:18px 20px;background:#ffffff05}
+.search-reply-empty p{margin:0 0 8px;font-size:14px;line-height:1.6}
+.search-reply-empty p:last-child{margin-bottom:0;color:#cfc9b8}
+.search-reply .inventory-pagination{padding:0}
+@media(max-width:900px){.search-reply-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.search-reply{padding:16px}.search-reply-status{flex-basis:100%}.search-reply-clear{margin-left:0}}
