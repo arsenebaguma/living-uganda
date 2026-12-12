@@ -1,0 +1,217 @@
+{
+  "id": "gbif-2480347",
+  "updated": "12 December 2026",
+  "standfirst": "When a lungfish comes up for air, a shoebill can turn a long wait into a single, headlong strike.",
+  "description": "Look for a tall grey bird with a bill almost as broad as its head. A shoebill can stand on floating plants for long stretches, watching a small patch of water. To catch a fish it pitches forward, then spreads its wings to recover its balance.",
+  "habitat": "Freshwater swamps with openings among reeds, grasses and papyrus. In Uganda these include Mabamba Bay on Lake Victoria and the Nile wetlands at Murchison Falls.",
+  "ecologySourceId": "aewa",
+  "heads": {
+    "status": "WHERE IT<br><em>STANDS.</em>",
+    "record": "THE <em>SHOEBILL.</em>",
+    "stories": "AT THE <em>WATER’S EDGE.</em>",
+    "names": "WHAT IT<br><em>IS CALLED.</em>",
+    "sources": "WHERE THIS<br><em>COMES FROM.</em>"
+  },
+  "facts": [
+    {
+      "label": "Fishing ground",
+      "value": "Swamp clearings"
+    },
+    {
+      "label": "Prey",
+      "value": "Lungfish and catfish"
+    },
+    {
+      "label": "Uganda · 2016",
+      "value": "Endangered"
+    }
+  ],
+  "status": {
+    "uganda": {
+      "assessment": {
+        "state": "published",
+        "code": "EN",
+        "label": "Endangered",
+        "sourceId": "red",
+        "year": 2016,
+        "reference": "Birds, Table 4, no. 14"
+      },
+      "population": {
+        "state": "published",
+        "survey": {
+          "heading": "An estimated 1,000–1,500 birds in Uganda",
+          "text": "Uganda Wildlife Authority published this range in 2026, drawing on several sources. The report gives no single national count date.",
+          "sourceId": "uwa",
+          "reference": "Table 4, p. 56"
+        },
+        "heading": "What observers saw on Lake Victoria",
+        "estimates": [
+          {
+            "value": 58,
+            "unit": "sightings",
+            "area": "Mabamba wetland",
+            "period": "July 2017 – March 2019",
+            "sourceId": "mirembe",
+            "reference": "Abstract",
+            "scope": ""
+          },
+          {
+            "value": 49,
+            "unit": "sightings",
+            "area": "Makanaga wetland",
+            "period": "July 2017 – March 2019",
+            "sourceId": "mirembe",
+            "reference": "Abstract",
+            "scope": ""
+          }
+        ],
+        "method": "A boat survey visited each wetland once a month. The same bird could be seen on several visits. These figures count encounters and cannot be added to the national estimate.",
+        "summaryLabel": "wetland sighting counts"
+      },
+      "trend": {
+        "state": "published",
+        "direction": "National trend uncertain",
+        "period": "Wetland monitoring · 2022 report",
+        "text": "Records at monitored bird areas held steady or rose. Those visits cover only part of Uganda, so they cannot tell us how the entire population changed.",
+        "sourceId": "wetlands",
+        "reference": "Fig. 7"
+      },
+      "threats": {
+        "state": "published",
+        "text": "Draining swamps removes fishing and nesting places. Fishing boats and visitors can disturb birds, and some shoebills are captured for trade.",
+        "sourceId": "uwa",
+        "reference": "Table 4, p. 56"
+      }
+    },
+    "global": {
+      "assessment": {
+        "state": "published",
+        "code": "VU",
+        "label": "Vulnerable",
+        "sourceId": "uwa"
+      }
+    }
+  },
+  "hero": {
+    "src": "assets/images/shoebill-portrait.jpg",
+    "kind": "species",
+    "place": "",
+    "alt": "Grey shoebill seen close up, showing its broad, hooked bill",
+    "caption": "Shoebill · Uganda · resized",
+    "credit": "Jameswasswa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:The_shoebill_portrait.jpg"
+  },
+  "stories": [
+    {
+      "title": "Where the papyrus opens",
+      "text": "A shoebill needs room to fall forward and open its wings. An unbroken wall of papyrus leaves little space for that manoeuvre. A gap with a mat of plants to stand on gives the bird both a fishing platform and a view into the water.",
+      "sourceId": "aewa",
+      "reference": "Habitat and food",
+      "figureIndex": 1
+    },
+    {
+      "title": "What grows beside a shoebill?",
+      "text": "When Judith Mirembe saw a shoebill from her survey boat, she also recorded the plants around it. Of 107 sightings across two wetlands, 28 were in patches dominated by a tall grass, 25 among ferns and 18 among water lilies. The birds shared a wetland, but the places they chose looked quite different.",
+      "sourceId": "mirembe",
+      "reference": "Mabamba and Makanaga"
+    }
+  ],
+  "sources": [
+    {
+      "id": "red",
+      "label": "Uganda National Red List (2016)",
+      "url": "https://archive.nationalredlist.org/files/2016/03/National-Redlist-for-Uganda.pdf",
+      "note": "Birds, Table 4, entry 14. The Ugandan category is Endangered under criterion D."
+    },
+    {
+      "id": "uwa",
+      "label": "Uganda Wildlife Authority (2026)",
+      "url": "https://ugandawildlife.org/wp-content/uploads/2026/04/State-of-Wildlife-Resources-in-Uganda-2026-Book-final-1-1.pdf",
+      "note": "State of Wildlife Resources in Uganda 2026. Table 4, p. 56, gives the national estimate and pressures. The global category appears in the bird overview."
+    },
+    {
+      "id": "mirembe",
+      "label": "Judith Mirembe · Makerere University (2020)",
+      "url": "https://makir.mak.ac.ug/items/3bef1318-8a25-47a3-9e9c-f4ec18986e9c",
+      "note": "Monthly boat surveys at Mabamba and Makanaga. The dissertation abstract reports sightings, vegetation and fishing boat activity."
+    },
+    {
+      "id": "aewa",
+      "label": "Dodman · AEWA (2013)",
+      "url": "https://www.unep-aewa.org/sites/default/files/publication/ts51_ssap_shoebill_0.pdf",
+      "note": "International Single Species Action Plan for the Conservation of the Shoebill. Fishing and nesting, pp. 8–9. Uganda estimates, pp. 11–12. Names, Annex 4."
+    },
+    {
+      "id": "wetlands",
+      "label": "Ministry of Water and Environment · State of Wetlands in Uganda 2022",
+      "url": "https://mwe.go.ug/publications/247/download",
+      "note": "Figure 7 tracks shoebill records in Important Bird Areas."
+    },
+    {
+      "id": "nbdb",
+      "label": "National Biodiversity Data Bank",
+      "url": "dataset-credits.html",
+      "note": "Ugandan observations from 1970 to 2002. Repeat records may include the same bird."
+    }
+  ],
+  "feeding": "Mainly fish. Lungfish and catfish can give away their position when they surface for air.",
+  "behaviour": "It walks slowly between fishing spots, then waits for movement.",
+  "breeding": "A pair builds a nest in vegetation near water level and usually raises a single chick.",
+  "names": [
+    {
+      "language": "Luganda",
+      "spelling": "Bulwe",
+      "sourceId": "aewa",
+      "reference": "Annex 4, p. 44"
+    },
+    {
+      "language": "Ataeso",
+      "spelling": "Ekudududu",
+      "sourceId": "aewa",
+      "reference": "Annex 4, p. 44"
+    },
+    {
+      "language": "Lusoga",
+      "spelling": "Nkumakinyumo",
+      "sourceId": "aewa",
+      "reference": "Annex 4, p. 44"
+    }
+  ],
+  "namesLead": "The Lusoga name Nkumakinyumo captures the bird’s patience. The shoebill action plan translates it as “waiting for fish”.",
+  "map": {
+    "places": [
+      "Mabamba",
+      "Murchison Falls",
+      "Queen Elizabeth",
+      "Lake Mburo"
+    ],
+    "caption": "Mabamba, Murchison Falls, Queen Elizabeth and Lake Mburo",
+    "note": "Selected wetlands and parks in the action plan and Uganda Red List. Dots show broad areas, with no nesting sites marked."
+  },
+  "figures": [
+    {
+      "src": "assets/images/uganda-shoebill.jpg",
+      "kind": "species",
+      "place": "Murchison Falls",
+      "alt": "Shoebill in wetland vegetation at Murchison Falls",
+      "caption": "Shoebill · Murchison Falls",
+      "credit": "Tom Tarrant",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Shoebil_murchison.jpg"
+    },
+    {
+      "src": "assets/images/collection-mabamba.jpg",
+      "kind": "habitat",
+      "place": "Mabamba Bay",
+      "alt": "Open water and wetland vegetation at Mabamba Bay",
+      "caption": "Mabamba Bay · wetland habitat, resized",
+      "credit": "Z thomas",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Mabamba_Sumpf_20250815_10.jpg"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "gbif-6358688",
+  "updated": "12 December 2026",
+  "standfirst": "In Buganda, the cloth called lubugo begins as a living layer beneath the bark of a fig tree.",
+  "description": "A Mutuba can take root high in another tree. Roots descend from its branches, reach the soil and thicken around the supporting trunk. Others start in the ground. Look up into the crown for small figs growing in pairs beside the leaves.",
+  "habitat": "Forest, thickets and riverbanks. People also grow it around homes and among coffee and banana plants across Uganda.",
+  "ecologySourceId": "trees",
+  "heads": {
+    "status": "WHERE IT<br><em>STANDS.</em>",
+    "record": "THE <em>MUTUBA.</em>",
+    "stories": "FROM BARK<br><em>TO CLOTH.</em>",
+    "names": "WHAT IT<br><em>IS CALLED.</em>",
+    "sources": "WHERE THIS<br><em>COMES FROM.</em>"
+  },
+  "facts": [
+    {
+      "label": "Luganda",
+      "value": "Mutuba"
+    },
+    {
+      "label": "Family",
+      "value": "Moraceae"
+    },
+    {
+      "label": "Look for",
+      "value": "Paired figs"
+    }
+  ],
+  "status": {
+    "uganda": {
+      "population": {
+        "state": "published",
+        "survey": {
+          "heading": "The most frequently recorded tree in a coffee farm survey",
+          "text": "In Bukomansimbi, researchers spoke to 72 coffee-growing households and visited farms. Mutuba came first in the list of trees grown with coffee. The study, published in 2014, describes this farming community. It gives no national count of wild figs.",
+          "sourceId": "farm",
+          "reference": "pp. 10–14, Table 3"
+        }
+      }
+    }
+  },
+  "hero": {
+    "src": "assets/images/mutuba.jpg",
+    "kind": "species",
+    "place": "",
+    "alt": "Oval green leaves on the branches of a young Mutuba tree in Uganda",
+    "caption": "Mutuba · Uganda",
+    "credit": "Nabunje Leticia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Mutuba_Tree.jpg"
+  },
+  "stories": [
+    {
+      "title": "A mallet in place of a loom",
+      "text": "During the wet season, Baganda craftspeople take the soft inner bark of Mutuba. They beat it with wooden mallets cut with different grooves. With each round of beating the fibres spread, until the narrow strip opens into a broad sheet of cloth.",
+      "sourceId": "unesco",
+      "reference": "Barkcloth making in Uganda",
+      "figureIndex": 1
+    },
+    {
+      "title": "What happens to the tree?",
+      "text": "Once the bark comes away, the exposed trunk is wrapped in banana leaves. The tree stays standing. With time the same trunk can supply bark for another cloth.",
+      "sourceId": "trees",
+      "reference": "p. 316"
+    }
+  ],
+  "sources": [
+    {
+      "id": "trees",
+      "label": "Katende, Birnie & Tengnäs (1995)",
+      "url": "https://apps.worldagroforestry.org/usefultrees/pdflib/Ficus_natalensis_UGA.pdf",
+      "note": "Useful Trees and Shrubs for Uganda, pp. 316–317. Identification, ecology, local names and uses."
+    },
+    {
+      "id": "farm",
+      "label": "Kalanzi & Nansereko (2014)",
+      "url": "https://www.landusesustainabilityjournal.org/uploads/1/1/6/6/11664733/kalanzi_%26_nansereko_2014.pdf",
+      "note": "Tree selection on coffee farms in Bukomansimbi. Methods, p. 10, and frequency of use, Table 3, p. 14."
+    },
+    {
+      "id": "unesco",
+      "label": "UNESCO · Barkcloth making in Uganda",
+      "url": "https://ich.unesco.org/en/RL/barkcloth-making-in-uganda-00139",
+      "note": "The Baganda craft, the wet-season harvest and the use of grooved mallets."
+    },
+    {
+      "id": "nbdb",
+      "label": "National Biodiversity Data Bank",
+      "url": "dataset-credits.html",
+      "note": "Five historical observations at Budongo and Kisangi forest reserves, 1993–1996."
+    }
+  ],
+  "identification": "Smooth pale grey bark and stiff oval leaves, often widest near the tip. The round figs turn yellow to red as they ripen.",
+  "growthForm": "An evergreen shrub or tree with a dense crown and sometimes a tangle of roots around the trunk.",
+  "reproduction": "The figs hold tiny seeds. Growers also start new trees from large cuttings.",
+  "relationships": "A living fence around a home can also be a shade tree for the crops beneath it.",
+  "names": [
+    {
+      "language": "Luganda",
+      "spelling": "Mutuba",
+      "sourceId": "trees",
+      "reference": "p. 316"
+    },
+    {
+      "language": "Lugwere",
+      "spelling": "Tera",
+      "sourceId": "trees",
+      "reference": "p. 316"
+    },
+    {
+      "language": "Lusoga",
+      "spelling": "Mugaire",
+      "sourceId": "trees",
+      "reference": "p. 316"
+    },
+    {
+      "language": "Lusoga",
+      "spelling": "kiryanyonyi",
+      "sourceId": "trees",
+      "reference": "p. 316"
+    },
+    {
+      "language": "Runyankore",
+      "spelling": "Mutooma",
+      "sourceId": "trees",
+      "reference": "p. 316"
+    },
+    {
+      "language": "Runyankore",
+      "spelling": "ekitooma",
+      "sourceId": "trees",
+      "reference": "p. 316"
+    }
+  ],
+  "namesLead": "Mutuba in Luganda, Mugaire in Lusoga and Mutooma in Runyankore are names for the same fig.",
+  "map": {
+    "places": [
+      "Budongo"
+    ],
+    "caption": "Budongo Forest Reserve · approximate location",
+    "note": "The historical records also name Kisangi Forest Reserve. The single dot shows one documented locality, not the limits of the tree’s range."
+  },
+  "figures": [
+    {
+      "src": "assets/images/barkcloth-making.jpg",
+      "kind": "context",
+      "place": "",
+      "alt": "A wooden mallet softening a sheet of barkcloth",
+      "caption": "Making barkcloth in Uganda · craft photograph, resized",
+      "credit": "Landsberg-Becher",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Herstellung_eines_Rindentuchs._Weichklopfen_des_Rindentuchs_mit_dem_Holzschl%C3%A4gel.jpg"
+    },
+    {
+      "src": "assets/images/barkcloth.jpg",
+      "kind": "context",
+      "place": "",
+      "alt": "Barkcloth worn at a Buganda ceremony",
+      "caption": "Barkcloth at a Buganda ceremony · resized",
+      "credit": "Samson Ssemakadde",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Barkcloth_wear.jpg"
+    }
+  ],
+  "commonNameSourceId": "trees"
+}

@@ -485,6 +485,12 @@
    "w": 760
   }
  ],
+ "assets/images/mutuba.jpg": [
+  {
+   "src": "assets/images/webp/mutuba-720.webp",
+   "w": 720
+  }
+ ],
  "assets/images/pian-upe.jpg": [
   {
    "src": "assets/images/webp/pian-upe-760.webp",

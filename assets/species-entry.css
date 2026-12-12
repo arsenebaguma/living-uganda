@@ -1241,3 +1241,17 @@ body.entry-page .group-single .wall-item {
   width: min(100%, 490px);
   transform: none;
 }
+
+ /* Keep the photographer and licence within reach on small screens. */
+body.entry-page #hero-credit {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  max-width: 60ch;
+  opacity: .88;
+}
+@media (max-width: 1000px) {
+  body.entry-page .hero-foot { grid-template-columns: minmax(0, 1fr) auto; row-gap: 16px; }
+  body.entry-page .hero-stats { grid-column: 1 / -1; overflow-wrap: anywhere; }
+}

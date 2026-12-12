@@ -72,6 +72,7 @@
   const imageFlag = item => {
     if (item.kind === 'species') return '';
     if (item.kind === 'historical') return 'Historical illustration';
+    if (item.kind === 'context') return 'Cultural context';
     if (item.kind === 'habitat') return 'Habitat image';
     return 'Group reference';
   };
@@ -243,7 +244,7 @@
 
     /* ------------------------------------------------------------- opening */
     $('#hero-group').textContent = [r.group, t.family].filter(Boolean).join(' / ');
-    const heroPlace = account?.hero?.place || placesOf(r).find(s => !CODE_LIKE(s));
+    const heroPlace = account?.hero?.place ?? placesOf(r).find(s => !CODE_LIKE(s));
     $('#hero-place').textContent = heroPlace ? 'Uganda · ' + heroPlace : 'Uganda';
     const heroName = $('#hero-name');
     heroName.textContent = name;
@@ -502,7 +503,7 @@
         creditNode(capText, portrait);
       }
       const figEl = img.closest('figure');
-      const label = portrait.kind === 'habitat' || portrait.kind === 'group' ? imageFlag(portrait) : imageLabel(portrait, copy.photo);
+      const label = ['habitat', 'group', 'context'].includes(portrait.kind) ? imageFlag(portrait) : imageLabel(portrait, copy.photo);
       figEl.prepend(el('span', 'img-flag', label));
       visualEmpty.hidden = true;
     } else {
@@ -634,7 +635,8 @@
       return d;
     };
     if (r.commonName && !names.some(n => (n.spelling || n.name || '').toLowerCase() === r.commonName.toLowerCase())) {
-      nameList.append(row(r.commonName, 'English · catalogue', 'GBIF vernacular name'));
+      const citation = sourcesById.get(account?.commonNameSourceId);
+      nameList.append(row(r.commonName, 'English · catalogue', citation ? sourceLink(citation) : 'GBIF vernacular name'));
     }
     /* Local names follow the standard schema: language, spelling, community or
        place, source, uncertainty, notes, permission. Nothing is inferred. */
@@ -681,8 +683,8 @@
     if (habitat) held.push('habitat notes');
     if (account?.stories?.length) held.push(account.stories.length + ' stor' + (account.stories.length === 1 ? 'y' : 'ies'));
     if (ugCode) held.push('a Uganda assessment');
-    if (estimates.length) held.push('Uganda survey estimates');
-    else if (survey) held.push('a local field study');
+    if (estimates.length) held.push(ugPop.summaryLabel || 'Uganda survey estimates');
+    else if (survey) held.push('a survey summary');
     if (plotted.length || surveyMap?.src) held.push('mapped locations');
 
     const missing = [];
@@ -746,11 +748,11 @@
   }
 
   Promise.all([
-    fetch('data/species.json?v=20261211-nsenene').then(r => { if (!r.ok) throw new Error('species'); return r.json(); }),
-    fetch('data/webp.json?v=20261211-groups').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(m => { WEBP = m; }),
-    fetch('data/accounts/index.json?v=20261211-groups').then(r => (r.ok ? r.json() : { accounts: [] })).catch(() => ({ accounts: [] }))
+    fetch('data/species.json?v=20261212-accounts-first').then(r => { if (!r.ok) throw new Error('species'); return r.json(); }),
+    fetch('data/webp.json?v=20261212-accounts-first').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(m => { WEBP = m; }),
+    fetch('data/accounts/index.json?v=20261212-accounts-first').then(r => (r.ok ? r.json() : { accounts: [] })).catch(() => ({ accounts: [] }))
       .then(idx => (idx.accounts || []).includes(id)
-        ? fetch('data/accounts/' + id + '.json?v=20261211-groups').then(r => (r.ok ? r.json() : null)).catch(() => null)
+        ? fetch('data/accounts/' + id + '.json?v=20261212-accounts-first').then(r => (r.ok ? r.json() : null)).catch(() => null)
         : null)
   ]).then(([spec, , account]) => {
     const record = (spec.records || []).find(x => x.id === id);
