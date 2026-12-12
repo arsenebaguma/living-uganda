@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "citation": "Stiller et al. (2024), Nature 629:851\u2013860. doi:10.1038/s41586-024-07323-1",
+  "citation": "Stiller et al. (2024), Nature 629:851–860. doi:10.1038/s41586-024-07323-1",
   "sourceURL": "https://erda.ku.dk/archives/341f72708302f1d0c461ad616e783b86/published-archive.html",
   "sourceFile": "B10K/data_upload/07_scripts_figures/Fig1/63k_dated.tre",
   "method": "Pruned to monophyletic sampled families matching catalogue family names; single-child branches suppressed. Diagram lengths are layout units, not time. Genus/species lists below family endpoints use recorded taxonomy, not inferred phylogeny.",
@@ -3435,7 +3435,8 @@
                                                           "gbif-2484835",
                                                           "gbif-2484826",
                                                           "gbif-2484824",
-                                                          "gbif-2484851"
+                                                          "gbif-2484851",
+                                                          "gbif-2484825"
                                                         ],
                                                         "orders": [
                                                           "Passeriformes"
@@ -3487,7 +3488,8 @@
                                                       "gbif-5231181",
                                                       "gbif-2492284",
                                                       "gbif-2492313",
-                                                      "gbif-2492312"
+                                                      "gbif-2492312",
+                                                      "gbif-2484825"
                                                     ],
                                                     "orders": [
                                                       "Passeriformes"
@@ -3539,7 +3541,8 @@
                                                   "gbif-2488960",
                                                   "gbif-2488966",
                                                   "gbif-2488949",
-                                                  "gbif-2488958"
+                                                  "gbif-2488958",
+                                                  "gbif-2484825"
                                                 ],
                                                 "orders": [
                                                   "Passeriformes"
@@ -3593,7 +3596,8 @@
                                               "gbif-2488960",
                                               "gbif-2488966",
                                               "gbif-2488949",
-                                              "gbif-2488958"
+                                              "gbif-2488958",
+                                              "gbif-2484825"
                                             ],
                                             "orders": [
                                               "Passeriformes"
@@ -3653,7 +3657,8 @@
                                           "gbif-2488960",
                                           "gbif-2488966",
                                           "gbif-2488949",
-                                          "gbif-2488958"
+                                          "gbif-2488958",
+                                          "gbif-2484825"
                                         ],
                                         "orders": [
                                           "Passeriformes"
@@ -6991,7 +6996,8 @@
                                       "gbif-2491478",
                                       "gbif-2491482",
                                       "gbif-2491576",
-                                      "gbif-2491491"
+                                      "gbif-2491491",
+                                      "gbif-2484825"
                                     ],
                                     "orders": [
                                       "Passeriformes"
@@ -7393,7 +7399,8 @@
                                   "gbif-2491478",
                                   "gbif-2491482",
                                   "gbif-2491576",
-                                  "gbif-2491491"
+                                  "gbif-2491491",
+                                  "gbif-2484825"
                                 ],
                                 "orders": [
                                   "Passeriformes"
@@ -7799,7 +7806,8 @@
                               "gbif-2491478",
                               "gbif-2491482",
                               "gbif-2491576",
-                              "gbif-2491491"
+                              "gbif-2491491",
+                              "gbif-2484825"
                             ],
                             "orders": [
                               "Passeriformes",
@@ -8215,7 +8223,8 @@
                           "gbif-2491478",
                           "gbif-2491482",
                           "gbif-2491576",
-                          "gbif-2491491"
+                          "gbif-2491491",
+                          "gbif-2484825"
                         ],
                         "orders": [
                           "Falconiformes",
@@ -8767,7 +8776,8 @@
                       "gbif-2491478",
                       "gbif-2491482",
                       "gbif-2491576",
-                      "gbif-2491491"
+                      "gbif-2491491",
+                      "gbif-2484825"
                     ],
                     "orders": [
                       "Accipitriformes",
@@ -9463,7 +9473,8 @@
                   "gbif-2491478",
                   "gbif-2491482",
                   "gbif-2491576",
-                  "gbif-2491491"
+                  "gbif-2491491",
+                  "gbif-2484825"
                 ],
                 "orders": [
                   "Accipitriformes",
@@ -10214,7 +10225,8 @@
               "gbif-2491478",
               "gbif-2491482",
               "gbif-2491576",
-              "gbif-2491491"
+              "gbif-2491491",
+              "gbif-2484825"
             ],
             "orders": [
               "Accipitriformes",
@@ -10973,7 +10985,8 @@
           "gbif-2491478",
           "gbif-2491482",
           "gbif-2491576",
-          "gbif-2491491"
+          "gbif-2491491",
+          "gbif-2484825"
         ],
         "orders": [
           "Accipitriformes",
@@ -11764,7 +11777,8 @@
       "gbif-2491478",
       "gbif-2491482",
       "gbif-2491576",
-      "gbif-2491491"
+      "gbif-2491491",
+      "gbif-2484825"
     ],
     "orders": [
       "Accipitriformes",

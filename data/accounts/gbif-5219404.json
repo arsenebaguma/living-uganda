@@ -1,9 +1,10 @@
 {
   "id": "gbif-5219404",
-  "updated": "13 November 2026",
-  "draft": true,
-  "demo": true,
-  "standfirst": "Uganda's largest cat, now found in three savannah parks — and the animal at the centre of Buganda's lion clan.",
+  "updated": "11 December 2026",
+  "standfirst": "From Ishasha’s tree branches to the grasslands of Murchison Falls, follow Uganda’s lions through three landscapes.",
+  "description": "Lions live in groups called prides. In Uganda, they hunt grazers such as Uganda kob and buffalo in savanna and woodland. In Ishasha, lions are often seen resting in trees.",
+  "habitat": "Savanna grassland and woodland",
+  "ecologySourceId": "survey-2024",
   "heads": {
     "status": "WHERE IT<br><em>STANDS.</em>",
     "record": "THE <em>LION.</em>",
@@ -14,32 +15,60 @@
   "status": {
     "uganda": {
       "assessment": {
-        "state": "not_recorded"
+        "state": "published",
+        "code": "CR",
+        "label": "Critically Endangered",
+        "year": 2016,
+        "sourceId": "uganda-red-list"
       },
       "population": {
         "state": "published",
-        "counts": [
+        "method": "Field teams photographed and re-identified lions during vehicle searches. They used repeat sightings and where they occurred to estimate how many lions lived in each study area (spatial capture–recapture). Lions under one year old were excluded.",
+        "estimates": [
+          {
+            "value": 240,
+            "area": "Murchison Falls National Park",
+            "period": "5 Apr–7 Jul 2022",
+            "scope": "Estimate for a 3,233 km² study area.",
+            "sourceId": "survey-2024",
+            "reference": "§3.3"
+          },
           {
             "value": 39,
-            "area": "Queen Elizabeth"
+            "area": "Queen Elizabeth Conservation Area",
+            "period": "26 Aug–29 Nov 2022",
+            "scope": "Rounded from the 39.34 estimate for the park and associated reserves.",
+            "sourceId": "survey-2024",
+            "reference": "§3.5"
           },
           {
             "value": 12,
-            "area": "Kidepo Valley"
-          },
-          {
-            "value": 240,
-            "area": "Murchison Falls"
+            "area": "Kidepo Valley National Park",
+            "period": "31 Aug–9 Dec 2022",
+            "scope": "Rounded from 12.44 within the park boundary.",
+            "sourceId": "survey-2024",
+            "reference": "§3.1"
           }
         ],
-        "note": "surveyed 2018–2023",
-        "source": "Uganda surveys (demonstration content for design)"
+        "monitoring": {
+          "heading": "Later monitoring · Queen Elizabeth",
+          "text": "By 2025, UWA reported 93 individually identified lions in the conservation area, including cubs. This tally uses a different method and age coverage, so the two figures cannot establish population growth.",
+          "sourceId": "uwa-2026",
+          "reference": "p. 66"
+        }
       },
       "trend": {
-        "state": "not_recorded"
+        "state": "published",
+        "direction": "Declining",
+        "period": "2020 to the 2022/23 survey",
+        "text": "UWA reports a decline across monitored protected areas, most pronounced in Kidepo Valley and Queen Elizabeth. Its report describes Murchison Falls as relatively stable over that period.",
+        "sourceId": "uwa-2026",
+        "reference": "pp. 65–66"
       },
       "threats": {
-        "state": "not_recorded"
+        "state": "published",
+        "text": "Uganda’s carnivore plan identifies snaring and retaliatory poisoning after livestock losses among the pressures on lions.",
+        "sourceId": "carnivore-plan"
       }
     },
     "global": {
@@ -47,15 +76,14 @@
         "state": "published",
         "code": "VU",
         "label": "Vulnerable",
-        "year": 2014,
-        "source": "IUCN Red List, Panthera leo, assessed 2014"
+        "year": 2025,
+        "sourceId": "global-red-list"
       }
-    },
-    "demo": true
+    }
   },
   "hero": {
     "src": "assets/images/ishasha-lions.jpg",
-    "alt": "Two lions lying along a branch of a fig tree in Ishasha, Queen Elizabeth National Park",
+    "alt": "Tree-climbing lions resting on branches in Ishasha, Queen Elizabeth National Park",
     "caption": "Tree-climbing lions · Ishasha, Queen Elizabeth National Park",
     "credit": "Charles J. Sharp",
     "license": "CC BY-SA 4.0",
@@ -64,13 +92,8 @@
   },
   "map": {
     "src": "assets/images/lion/uganda-parks.svg",
-    "caption": "Approximate positions · not survey boundaries"
-  },
-  "specimen": {
-    "src": "assets/images/lion/specimen-skull.jpg",
-    "alt": "False-colour scan of a Barbary lion skull held at the Natural History Museum, London",
-    "tag": "SKULL · PANTHERA LEO LEO",
-    "credit": "Barbary lion · Natural History Museum, London · Laika ac · CC BY-SA 2.0"
+    "alt": "Uganda showing Murchison Falls, Queen Elizabeth and Kidepo Valley",
+    "caption": "The three survey locations · approximate positions"
   },
   "figures": [
     {
@@ -82,8 +105,6 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source": "https://commons.wikimedia.org/wiki/File:L%C3%B6we_(Panthera_leo),_Kopf,_M%C3%A4nnlich.jpg"
     },
-    null,
-    null,
     {
       "src": "assets/images/uganda-savannah.jpg",
       "alt": "Open savannah grassland in Uganda",
@@ -94,29 +115,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Savannah,_Uganda_(15687206021).jpg"
     }
   ],
-  "facts": [
-    {
-      "label": "Queen Elizabeth",
-      "value": 39,
-      "note": "lions"
-    },
-    {
-      "label": "Kidepo Valley",
-      "value": 12,
-      "note": "lions"
-    },
-    {
-      "label": "Murchison Falls",
-      "value": 240,
-      "note": "lions"
-    }
-  ],
-  "numbersMeta": "surveyed 2018–2023",
-  "numbersNote": "Survey estimates from Uganda's national large carnivore plan — search-encounter counts, not a census. The page quotes the plan's own figures for each park.",
-  "target": {
-    "headline": "+30% IN TEN YEARS",
-    "note": "The plan's target is a 30% increase in Uganda's lion population by 2034 — a commitment, not a result."
-  },
   "names": [
     {
       "language": "Luganda",
@@ -125,46 +123,71 @@
       "source": "Roscoe 1911, The Baganda, p. 139 (clan totems)",
       "uncertainty": "",
       "notes": "The source gives it as a clan totem name.",
-      "permission": "Published source; no community permission required"
+      "permission": ""
     }
   ],
-  "pending": [
-    "Runyankole / Rukiga",
-    "Acholi",
-    "Ateso",
-    "Lugbara",
-    "Lusoga"
-  ],
-  "namesLead": "Uganda names this animal in many languages. One of them is recorded here so far.",
-  "namesNote": "A name is published only with its language, its place and its source. The other languages are listed as they are reached — never filled in from memory.",
+  "namesLead": "In Buganda, the lion is mpologoma.",
   "stories": [
     {
       "title": "The lion that became sacred",
-      "text": "In the Baganda clan system the lion, mpologoma, is a totem: members of the clans that hold it will not kill one. Roscoe records the Lion clan's own account of how this began. Kintu hunted a lion and an eagle, had the skins dressed, and told his children that the lion was to be sacred from then on and must not be harmed. The skins became the royal rug, and the animals were looked upon as sacred to royalty.",
-      "source": "Roscoe 1911, The Baganda, p. 139"
+      "text": "In Buganda, the lion is a clan totem. In an account John Roscoe recorded in 1911, Kintu hunted a lion and an eagle and told his children that the lion was to be sacred. The story connects the lion, eagle and leopard skins to Buganda’s royal rug.",
+      "sourceId": "roscoe-1911",
+      "reference": "p. 139"
     },
     {
       "title": "A rapidly decreasing danger, 1902",
-      "text": "Johnston, writing at the start of the twentieth century, put the lion second to the leopard as a problem for people: “The lion is a rapidly decreasing danger to the inhabitants, but the leopard is most abundant, even haunting the precincts of such a centre of European activity as Entebbe.”",
-      "source": "Johnston 1902, The Uganda Protectorate"
+      "text": "In 1902, Harry Johnston described the danger from lions to people as diminishing. He contrasted them with leopards, which he reported even near Entebbe. The account gives us an early observer’s impression of the two cats.",
+      "sourceId": "johnston-1902"
     },
     {
       "title": "Counting lions",
-      "text": "The national large carnivore plan gives the 2018–2023 survey estimates: 39 lions in Queen Elizabeth, 12 in Kidepo Valley and 240 in Murchison Falls, with Murchison among the highest lion densities in Africa. The plan reads the decline as beginning in the 1970s and 1980s, with political instability and the breakdown of the rule of law, and its target is a 30% increase over the decade to 2034.",
-      "source": "Strategic Action Plan for Large Carnivore Conservation in Uganda, 2024–2034"
+      "text": "A lion’s whisker spots can identify it across encounters. In 2022, field teams used photographs to keep track of which lions they had already seen. These repeat sightings helped the researchers estimate how many lions lived in each area.",
+      "sourceId": "survey-2024",
+      "reference": "§2.3",
+      "figureIndex": 1
     }
   ],
   "sources": [
     {
-      "label": "Strategic Action Plan for Large Carnivore Conservation in Uganda, 2024–2034",
-      "note": "population estimates, the decline and the 30% target"
+      "id": "survey-2024",
+      "label": "Braczkowski et al. (2024)",
+      "url": "https://doi.org/10.1016/j.gecco.2024.e03312",
+      "note": "Insights into large carnivore populations in Uganda. Field dates and protocol in §2.3, park estimates in §§3.1, 3.3 and 3.5."
     },
     {
+      "id": "uwa-2026",
+      "label": "Uganda Wildlife Authority (2026)",
+      "url": "https://ugandawildlife.org/wp-content/uploads/2026/04/State-of-Wildlife-Resources-in-Uganda-2026-Book-final-1-1.pdf#page=81",
+      "note": "State of Wildlife Resources in Uganda, pp. 65–66. Population trend and the 2025 Queen Elizabeth monitoring update."
+    },
+    {
+      "id": "uganda-red-list",
+      "label": "Uganda National Red List",
+      "url": "https://www.nationalredlist.org/assessments/nrld-263597",
+      "note": "National lion assessment (2016), as also reported by UWA in 2026."
+    },
+    {
+      "id": "global-red-list",
+      "label": "IUCN Red List (2025)",
+      "url": "https://www.iucnredlist.org/species/15951/308498983",
+      "note": "Global lion assessment dated 6 May 2025, with errata published in 2026."
+    },
+    {
+      "id": "carnivore-plan",
+      "label": "Strategic Action Plan for Large Carnivore Conservation in Uganda, 2024–2034",
+      "url": "https://ugandawildlife.org/uwa_publications/strategic-action-plan-for-large-carnivore-conservation-in-uganda/",
+      "note": "Uganda Wildlife Authority and partners. Survey summary and pressures by park."
+    },
+    {
+      "id": "roscoe-1911",
       "label": "Roscoe 1911, The Baganda",
+      "url": "https://archive.org/details/bagandaaccountof00roscuoft",
       "note": "the lion clan and mpologoma, p. 139"
     },
     {
+      "id": "johnston-1902",
       "label": "Johnston 1902, The Uganda Protectorate",
+      "url": "https://archive.org/details/ugandaprotectora01johnfo",
       "note": "lion and leopard in the protectorate"
     },
     {

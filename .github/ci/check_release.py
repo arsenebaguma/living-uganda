@@ -417,6 +417,87 @@ def check_hygiene(site: Path, rep: Report) -> None:
     print(f"  files in the published tree: {total}")
 
 
+def check_navigation(site, rep):
+    """Match illustrated species to catalogue records before release."""
+    def read(path):
+        return json.loads((site / path).read_text(encoding="utf-8-sig"))
+
+    try:
+        records = read("data/species.json")["records"]
+        lookup = {row["id"]: row for row in records}
+        if len(lookup) != len(records):
+            rep.error("data/species.json", "duplicate catalogue ID")
+    except (KeyError, TypeError, ValueError, OSError) as exc:
+        rep.error("data/species.json", str(exc))
+        return
+
+    seen = set()
+
+    def visit(node, group, file):
+        for child in node.get("children", []):
+            visit(child, group, file)
+        items = node.get("items", [])
+        total = 0
+        for item in items:
+            for row in item["species"]:
+                total += 1
+                key = row.get("id")
+                record = lookup.get(key)
+                if not record or not key or key in seen:
+                    rep.error(file, f"missing, unknown or duplicate species ID {key}")
+                elif (record["scientificName"] != row["sci"] or record["group"] != group):
+                    rep.error(file, f"wrong name or group for {key}")
+                seen.add(key)
+            if group == "Fish":
+                for row in item["species"]:
+                    tax = lookup.get(row.get("id"), {}).get("taxonomy", {})
+                    if (tax.get("order") or tax.get("series")) != node.get("name") or tax.get("family") != item["label"]:
+                        rep.error(file, f"fish classification mismatch for {row.get('id')}")
+        if items and total != node.get("count", total):
+            rep.error(file, f"{node.get('name')} has {total} rows, expected {node['count']}")
+
+    for group in ("Birds", "Mammals", "Fish", "Amphibians"):
+        file = "data/plates/" + group.lower() + ".json"
+        try:
+            plate = read(file)
+            before = len(seen)
+            visit(plate["tree"], group, file)
+            expected = {key for key, row in lookup.items() if row["group"] == group}
+            if expected - seen or plate["summary"]["catalogue"] != len(expected):
+                rep.error(file, "incomplete plate or incorrect catalogue total")
+            if plate["group"] != group or len(seen) == before:
+                rep.error(file, "wrong group or empty plate")
+        except (KeyError, AttributeError, TypeError, ValueError, OSError) as exc:
+            rep.error(file, str(exc))
+    for file in [*sorted((site / "data/phylogenies").glob("*.json")), site / "data/birds-phylogeny.json"]:
+        try:
+            source = read(file)
+            group = source.get("group", "Birds")
+            expected = {key for key, row in lookup.items() if row["group"] == group}
+            ids = source["tree"]["ids"] + source["unplacedIds"]
+            if set(ids) != expected or len(ids) != len(expected):
+                rep.error(file.name, "group membership differs from catalogue")
+        except (KeyError, ValueError, OSError, TypeError) as exc:
+            rep.error(file.name, str(exc))
+    for row in records:
+        tax = row.get("taxonomy", {})
+        if row["group"] == "Reptiles" and (tax.get("class") != "Reptilia" or not tax.get("order")):
+            rep.error("data/species.json", f"check reptile class and order for {row['id']}")
+        if tax.get("phylum") == "Chordata" and row["group"] == "Other invertebrates":
+            rep.error("data/species.json", f"chordate in invertebrate group {row['id']}")
+    print(f"  checked {len(seen)} illustrated species IDs")
+    for name in ("phylogeny", "phylogeny-plate", "birds-tree", "birds-phylogeny"):
+        file = f"assets/{name}.js"
+        try:
+            code = (site / file).read_text(encoding="utf-8")
+            if "species-entry.html?id=" not in code:
+                rep.error(file, "missing direct species record route")
+            if name == "phylogeny-plate" and "plate-family" not in code:
+                rep.error(file, "missing illustrated family controls")
+        except (OSError, UnicodeError) as exc:
+            rep.error(file, str(exc))
+
+
 def main() -> int:
     default_site = Path(__file__).resolve().parent.parent / "living-uganda-site"
     ap = argparse.ArgumentParser(description="Check the Living Uganda site before publishing.")
@@ -448,6 +529,7 @@ def main() -> int:
     check_links(site, texts, rep)
     print("  catalogue data:")
     check_data(site, texts, rep)
+    check_navigation(site, rep)
     print("  publishing files:")
     check_publishing(site, texts, rep)
     print("  hygiene:")

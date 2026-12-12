@@ -1051,7 +1051,7 @@ gbif-4266153,Glauconycteris beatrix,Glauconycteris beatrix,Beatrix Butterfly Bat
 gbif-4266163,Glauconycteris egeria,Glauconycteris egeria,Bibundi Butterfly Bat,Mammals,species,Uganda: Budongo FR. Historical occurrence records.,,GBIF strict name match
 gbif-4266160,Glauconycteris poensis,Glauconycteris poensis,Abo Butterfly Bat,Mammals,species,"Uganda: Budongo FR, Kibale Forest NP. Historical occurrence records.",,GBIF strict name match
 gbif-4266156,Glauconycteris variegata,Glauconycteris variegata,Variegated Butterfly Bat,Mammals,species,"Uganda: Budongo FR, Kibale Forest NP. Historical occurrence records.",,GBIF strict name match
-gbif-2436441,Gorilla gorilla,Gorilla gorilla,Mountain Gorilla,Mammals,species,Uganda: Bwindi Impenetrable NP. Historical occurrence records.,,GBIF strict name match
+gbif-2436441,Gorilla beringei,Gorilla beringei,Mountain Gorilla,Mammals,species,Uganda: Bwindi Impenetrable NP. Historical occurrence records.,,Uganda Wildlife Authority
 gbif-2439202,Grammomys dolichurus,Grammomys dolichurus,Common Thicket Rat,Mammals,species,"Uganda: Budongo Forest Reserve, Kabarole, Karuma Game Reserve, Kasyoha-Kitomi FR, Kasyoha-Kitomi Forest Reserve and other localities. Historical occurrence records.",,GBIF strict name match
 gbif-5219911,Graphiurus murinus,Graphiurus murinus,African Common Dormouse,Mammals,species,"Uganda: Kalinzu Forest Reserve, Keitampungu Hill, Rwenzori Mountains NP, Semliki Forest NP, Zoka Forest Reserve. Historical occurrence records.",,GBIF strict name match
 gbif-2437541,Heliosciurus gambianus,Heliosciurus gambianus,Gambian Sun Squirrel,Mammals,species,"Uganda: Mt Kei FR, Zoka Forest Reserve. Historical occurrence records.",,GBIF strict name match
@@ -1179,10 +1179,10 @@ gbif-5220179,Tragelaphus spekii,Tragelaphus spekii,Sitatunga,Mammals,species,Uga
 gbif-8950740,Xerus erythropus,Xerus erythropus,Geoffrey's Ground Squirrel,Mammals,species,"Uganda: A102, A105, A106, A107, A108 and other localities. Historical occurrence records.",,GBIF strict name match
 gbif-2129688,Mononychellus tanajoa,Mononychellus tanajoa,,Other invertebrates,species,Uganda. Listed as introduced or of uncertain origin.,Terrestrial,GBIF strict name match
 gbif-2227300,Procambarus clarkii,Procambarus clarkii,,Other invertebrates,species,Uganda. Listed as introduced or of uncertain origin.,Freshwater,GBIF strict name match
-gbif-2484825,Tchagra senegala,Tchagra senegala,Black-headed Tchagra,Other invertebrates,species,"Uganda: Ajai Wildlife Reserve, Ajai's Game Reserve, Bugungu Game Reserve, Butiaba, Era FR and other localities. Historical occurrence records.",,GBIF strict name match
-gbif-2346633,Esox lucius,Esox lucius,,Other organisms,species,Uganda. Listed as introduced or of uncertain origin.,Freshwater|Brackish,GBIF strict name match
-gbif-5204019,Oncorhynchus mykiss,Oncorhynchus mykiss,,Other organisms,species,Uganda. Listed as introduced or of uncertain origin.,Freshwater|Brackish,GBIF strict name match
-gbif-4287144,Protopterus aethiopicus,Protopterus aethiopicus,Marbled lungfish,Other organisms,species,"Uganda: Hamukungu, Hamukungu Bay, Kanara, Kazinga Channel, Kibenga Breeding area and other localities. Historical occurrence records.",,GBIF strict name match
+gbif-2484825,Tchagra senegalus,Tchagra senegalus,Black-crowned Tchagra,Birds,species,"Uganda: Ajai Wildlife Reserve, Ajai's Game Reserve, Bugungu Game Reserve, Butiaba, Era FR and other localities. Historical occurrence records.",,ITIS 916266
+gbif-2346633,Esox lucius,Esox lucius,Northern pike,Fish,species,Uganda. Listed as introduced or of uncertain origin.,Freshwater|Brackish,GBIF strict name match
+gbif-5204019,Oncorhynchus mykiss,Oncorhynchus mykiss,Rainbow trout,Fish,species,Uganda. Listed as introduced or of uncertain origin.,Freshwater|Brackish,GBIF strict name match
+gbif-4287144,Protopterus aethiopicus,Protopterus aethiopicus,Marbled lungfish,Fish,species,"Uganda: Hamukungu, Hamukungu Bay, Kanara, Kazinga Channel, Kibenga Breeding area and other localities. Historical occurrence records.",,GBIF strict name match
 gbif-5427631,Yersinia pestis,Yersinia pestis,,Other organisms,species,Uganda. Listed as introduced or of uncertain origin.,Host,GBIF strict name match
 gbif-2979775,Acacia mearnsii,Acacia mearnsii,,Plants,species,Uganda. Listed as introduced or of uncertain origin.,Terrestrial,GBIF strict name match
 gbif-2979014,Acacia podalyriifolia,Acacia podalyriifolia,,Plants,species,Uganda. Listed as introduced or of uncertain origin.,Terrestrial,GBIF strict name match

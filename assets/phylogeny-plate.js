@@ -18,13 +18,13 @@
 
     const L = DATA.layout;
     const nounOne = DATA.noun.one, nounMany = DATA.noun.many;
-    const kicker = DATA.noun.one.charAt(0).toUpperCase() + DATA.noun.one.slice(1) + ' · recorded in Uganda';
+    const kicker = DATA.noun.one.charAt(0).toUpperCase() + DATA.noun.one.slice(1) + ' · in this catalogue';
 
     const legend = root.querySelector('.plate-legend');
-    if (legend) legend.innerHTML = '<i></i>' + nounOne + ' recorded in Uganda &nbsp; ' +
+    if (legend) legend.innerHTML = '<i></i>' + nounOne + ' in this catalogue &nbsp; ' +
       (DATA.summary && DATA.summary.note
         ? '<span style="color:#9a8a6e">' + DATA.summary.note + '</span>'
-        : '<span style="color:#9a8a6e">numerals = ' + nounMany + ' not recorded</span>');
+        : '<span style="color:#9a8a6e">numerals = ' + nounMany + ' outside this catalogue</span>');
 
     function el(tag, attrs, text) {
       const e = document.createElementNS(NS, tag);
@@ -41,7 +41,7 @@
     function build(raw, parent, depth) {
       const n = {
         id: ++uid, name: raw.name || null, count: raw.count || 0,
-        meta: raw.meta || '', sample: raw.sample || '', common: raw.common || '',
+        hint: raw.hint || '', meta: raw.meta || '', sample: raw.sample || '', common: raw.common || '',
         items: raw.items || [], note: raw.note || '',
         gap: raw.gap || 0, dropped: raw.dropped || [],
         children: [], parent, depth
@@ -82,7 +82,7 @@
     function gapMark(n, mx) {
       const grp = el('g', { class: 'gapmark', tabindex: '0', role: 'button' });
       grp.setAttribute('aria-label', n.gap + ' ' + (n.gap === 1 ? nounOne : nounMany) +
-        ' not recorded in Uganda on this branch');
+        ' outside this catalogue on this branch');
       const tick = el('line', { x1: mx, y1: n.y, x2: mx, y2: n.y - 4, stroke: '#b3a281', 'stroke-width': 0.8 });
       const center = L.gapAlign === 'center';
       const num = el('text', {
@@ -129,8 +129,8 @@
 
     for (const n of leaves) {
       const grp = el('g', { class: 'familymark', tabindex: '0', role: 'button' });
-      grp.setAttribute('aria-label', nounOne.charAt(0).toUpperCase() + nounOne.slice(1) + ' ' + n.name +
-        '. ' + n.count + ' recorded species' + (n.meta ? '. ' + n.meta : '') + '.');
+      grp.setAttribute('aria-label', nounOne.charAt(0).toUpperCase() + nounOne.slice(1) + ' ' + n.name + (n.hint ? ', ' + n.hint : '') +
+        '. ' + n.count + ' species in this catalogue' + (n.meta ? '. ' + n.meta : '') + '.');
       const hit = el('rect', { x: n.x - 7, y: n.y - 9.5, width: 20, height: 19, fill: 'transparent' });
       const dot = el('circle', { cx: n.x, cy: n.y, r: L.dot, fill: '#c9a227', stroke: '#8a6f2f', 'stroke-width': 0.6 });
       const label = el('text', {
@@ -143,6 +143,14 @@
       grp.append(hit, dot, label);
       g.appendChild(grp);
 
+      let hintWidth = 0;
+      if (n.hint) {
+        const hint = el('text', {x:n.x+L.labelGap, y:n.y+22, 'font-size':12,
+          fill:'#665338', 'font-family':'system-ui, sans-serif'}, n.hint);
+        grp.appendChild(hint);
+        hintWidth = hint.getComputedTextLength();
+        hit.setAttribute('height', 36);
+      }
       const w = label.getComputedTextLength();
       const count = el('text', {
         x: n.x + L.labelGap + w + L.countGap, y: n.y + L.font * 0.35,
@@ -152,12 +160,12 @@
       count.setAttribute('stroke', '#efe6d2');
       count.setAttribute('stroke-width', '2.2');
       g.appendChild(count);
-      n.right = n.x + L.labelGap + w + L.countGap + count.getComputedTextLength();
+      n.right = n.x + L.labelGap + Math.max(hintWidth, w + L.countGap + count.getComputedTextLength());
       hit.setAttribute('width', Math.max(16, n.right - n.x + 6));
 
       const ring = el('rect', {
         class: 'plate-focus-ring', x: n.x - 8, y: n.y - 8,
-        width: Math.max(18, n.right - n.x + 8), height: 16
+        width: Math.max(18, n.right - n.x + 8), height: n.hint ? 34 : 16
       });
       ring.setAttribute('visibility', 'hidden');
       grp.appendChild(ring);
@@ -175,7 +183,7 @@
 
     if (DATA.rootLabel) {
       g.appendChild(el('text', {
-        x: 0, y: rootNode.y + 5, 'font-size': 14, 'font-variant-caps': 'small-caps',
+        x: 0, y: rootNode.y + (DATA.group === 'Fish' ? -9 : 5), 'font-size': 14, 'font-variant-caps': 'small-caps',
         fill: '#2a2115', 'letter-spacing': '.08em', 'font-family': 'Georgia,serif'
       }, DATA.rootLabel));
     }
@@ -227,7 +235,7 @@
       tip.innerHTML = '<div class="kick">' + kicker + '</div>'
         + '<h3>' + esc(n.name) + '</h3>'
         + (n.common ? '<div class="cname">' + esc(n.common) + '</div>' : '')
-        + '<p><em>' + n.count + '</em> recorded species' + (n.meta ? ' · ' + esc(n.meta) : '') + '</p>'
+        + '<p><em>' + n.count + '</em> species in this catalogue' + (n.meta ? ' · ' + esc(n.meta) : '') + '</p>'
         + (n.sample ? '<div class="more">' + esc(n.sample) + '</div>' : '');
       tip.style.display = 'block';
       tip.setAttribute('aria-hidden', 'false');
@@ -235,7 +243,7 @@
     }
     function gapTip(n, target) {
       const names = n.dropped.slice(0, 6).join(' · ');
-      tip.innerHTML = '<div class="kick">Not recorded in Uganda</div>'
+      tip.innerHTML = '<div class="kick">Outside this catalogue</div>'
         + '<h3>' + n.gap + ' ' + (n.gap === 1 ? nounOne : nounMany) + '</h3>'
         + '<p>They diverge on this branch, but none appear in the Uganda catalogue.</p>'
         + (names ? '<div class="more">' + esc(names) + (n.dropped.length > 6 ? ' …' : '') + '</div>' : '');
@@ -274,7 +282,7 @@
       hideTip();
       let html = '<span class="kick">' + kicker + '</span><h2>' + esc(n.name) + '</h2>'
         + (n.common ? '<p class="cname">' + esc(n.common) + '</p>' : '')
-        + '<p class="sub">' + n.count + ' recorded species' + (n.meta ? ' · ' + esc(n.meta) : '') + '</p>'
+        + '<p class="sub">' + n.count + ' species in this catalogue' + (n.meta ? ' · ' + esc(n.meta) : '') + '</p>'
         + '<div class="rule"></div>';
       for (const item of n.items) {
         const isFamily = Boolean(item.label);
@@ -292,7 +300,7 @@
     }
     function openGap(n, sourceEl) {
       hideTip();
-      let html = '<span class="kick">Not recorded in Uganda</span><h2>' + n.gap + ' '
+      let html = '<span class="kick">Outside this catalogue</span><h2>' + n.gap + ' '
         + (n.gap === 1 ? nounOne : nounMany) + '</h2>'
         + '<p class="sub">These diverge on this branch of the ' + DATA.group.toLowerCase()
         + ' tree. None are in the Uganda catalogue.</p><div class="rule"></div>';
@@ -315,6 +323,15 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.innerHTML = '<span>' + esc(n.name) + '</span><span class="n">' + n.count + '</span>';
+        if (n.hint) {
+          const hint=document.createElement('small');
+          hint.textContent=n.hint;
+          hint.style.cssText='display:block;margin-top:4px;text-align:left;color:#665338;font:13px system-ui';
+          const label=b.firstElementChild;
+          const name=document.createElement('span');
+          name.textContent=n.name;
+          label.replaceChildren(name,hint);
+        }
         b.addEventListener('click', () => openFamily(n, b));
         li.appendChild(b);
         ul.appendChild(li);
@@ -323,7 +340,7 @@
       const note = listBox.querySelector('.missing');
       if (note && DATA.summary && DATA.summary.missing) {
         const m = DATA.summary.missing;
-        note.textContent = m + ' ' + (m === 1 ? nounOne + ' is' : nounMany + ' are') + ' not recorded in Uganda.';
+        note.textContent = m + ' ' + (m === 1 ? nounOne + ' is' : nounMany + ' are') + ' outside this catalogue.';
       } else if (note && DATA.summary && DATA.summary.note) {
         note.textContent = DATA.summary.note;
       }

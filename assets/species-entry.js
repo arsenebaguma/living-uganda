@@ -188,7 +188,7 @@
     }
     return [
       { label: 'Family', value: tax.family || '—' },
-      { label: 'Order', value: tax.order || tax.class || '—' },
+      { label: 'Order', value: tax.order || (tax.series ? 'Unresolved within ' + tax.series : '—') },
       { label: 'Occurrence', value: (r.establishment || []).join(' / ') || 'Not stated' }
     ];
   };  function creditNode(parent, img) {
@@ -460,6 +460,11 @@
     facts.replaceChildren();
     if (r.establishment?.length) facts.append(factRow('Occurrence', r.establishment.join(' / ')));
     facts.append(factRow('Habitat', habitat || 'Not recorded yet'));
+    if (r.nameReference && !account?.description) {
+      const ref = el('p', 'qa-source');
+      ref.append(sourceLink(r.nameReference));
+      $('#record-lead').after(ref);
+    }
     if (account?.ecologySourceId) appendSource($('#record-lead').parentNode, { sourceId: account.ecologySourceId });
     for (const [field, label] of copy.facts) {
       const value = account?.[field] || r[field];
@@ -637,7 +642,7 @@
       return d;
     };
     if (r.commonName && !names.some(n => (n.spelling || n.name || '').toLowerCase() === r.commonName.toLowerCase())) {
-      const citation = sourcesById.get(account?.commonNameSourceId);
+      const citation = sourcesById.get(account?.commonNameSourceId) || r.nameReference;
       nameList.append(row(r.commonName, 'English · catalogue', citation ? sourceLink(citation) : 'GBIF vernacular name'));
     }
     /* Local names follow the standard schema: language, spelling, community or
@@ -750,7 +755,7 @@
   }
 
   Promise.all([
-    fetch('data/species.json?v=20261212-accounts-wetlands').then(r => { if (!r.ok) throw new Error('species'); return r.json(); }),
+    fetch('data/species.json?v=20261212-classification').then(r => { if (!r.ok) throw new Error('species'); return r.json(); }),
     fetch('data/webp.json?v=20261212-accounts-wetlands').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(m => { WEBP = m; }),
     fetch('data/accounts/index.json?v=20261212-accounts-wetlands').then(r => (r.ok ? r.json() : { accounts: [] })).catch(() => ({ accounts: [] }))
       .then(idx => (idx.accounts || []).includes(id)

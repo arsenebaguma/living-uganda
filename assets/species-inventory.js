@@ -117,7 +117,7 @@
   addEventListener('load',alignInitialGroupAnchor);
   addEventListener('hashchange',()=>{anchorInterrupted=false;alignInitialGroupAnchor();});
   count.textContent='Loading species inventory…';
-  fetch('data/species.json?v=20261212-accounts-wetlands').then(response=>{if(!response.ok)throw Error('Inventory unavailable');return response.json();}).then(data=>{
+  fetch('data/species.json?v=20261212-classification').then(response=>{if(!response.ok)throw Error('Inventory unavailable');return response.json();}).then(data=>{
     if(data.schemaVersion!==1||!Array.isArray(data.records))throw Error('Invalid inventory');
     records=data.records.map(r=>({...r,searchText:normalise([r.scientificName,r.commonName,r.group,...Object.values(r.taxonomy||{}),...(r.aliases||[]),...(r.localNames||[]).flatMap(n=>[n.name,n.language,n.region])].join(' '))}));
     hierarchy=ClassificationTree.build(records);

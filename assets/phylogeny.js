@@ -115,25 +115,57 @@
     const embed=document.querySelector('#plate-embed');
     document.body.classList.add('plate-mode');
     embed.hidden=false;
-    fetch('data/plates/'+slug+'.json?v=20261212-record-links').then(r=>{if(!r.ok)throw Error('Plate unavailable');return r.json();}).then(data=>{
+    fetch('data/plates/'+slug+'.json?v=20261212-classification').then(r=>{if(!r.ok)throw Error('Plate unavailable');return r.json();}).then(data=>{
       coverage.textContent=data.summary.catalogue+' species currently in this catalogue';
       const summary=data.summary;
       document.querySelector('#plate-summary').textContent=
         summary.total
-          ? summary.recorded+' of '+summary.total+' '+data.noun.many+' recorded in Uganda'
-          : summary.recorded+' '+data.noun.many+' recorded in Uganda';
+          ? summary.recorded+' of '+summary.total+' '+data.noun.many+' in this catalogue'
+          : summary.recorded+' '+data.noun.many+' in this catalogue';
       const browse=document.querySelector('#plate-browse');
-      browse.href='species.html?group='+encodeURIComponent(group)+'#browse';
-      browse.textContent='Browse '+group.toLowerCase()+' ↗';
+      browse.href='species.html#browse';
+      browse.textContent='Search the catalogue ↗';
       const source=document.querySelector('#plate-source');
       if(data.source){source.href=data.source.url;source.title=data.source.label;}
+      if (group === 'Fish') {
+        document.querySelector('#group-intro').textContent='The marbled lungfish has fleshy, lobed fins. Follow its branch or explore the ray-finned fishes.';
+        const ref=element('a','Lungfish study ↗');
+        ref.href='https://doi.org/10.1111/jbi.14609';
+        source.after(ref);
+      }
       window.mountPhylogenyPlate(document.querySelector('#plate'),data);
     }).catch(()=>{coverage.textContent='The plate could not be loaded.';});
   }
   if(PLATE_GROUPS.includes(group)){startPlate();return;}
-  Promise.all(['data/species.json?v=20261211-nsenene','data/phylogenies/'+slug+'.json'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json();}))).then(([data,source])=>{
-    phylogeny=source;records=data.records.filter(r=>r.group===group);const placedIds=new Set(source.tree.ids);source.unplacedIds=records.filter(r=>!placedIds.has(r.id)).map(r=>r.id);document.querySelector('#tree-source').href=source.sourceURL;root=build(records);viewRoot=root;selected=root;coverage.textContent=records.length+' species currently in this catalogue';document.querySelector('#bird-pending').hidden=!phylogeny.unplacedIds.length;if(!records.length){detail.textContent='No entries in this group yet. New records can be added through the local inventory app.';document.querySelector('#bird-mode').textContent='READY FOR NEW ENTRIES';}const names=document.querySelector('#bird-names');for(const record of records){const option=element('option');option.value=record.commonName||record.scientificName;names.append(option);}setView(nodes.get(new URL(location.href).searchParams.get('branch'))||root,'replace');if(!records.length){detail.replaceChildren(element('h2',group),element('p','No entries in this group yet. The explorer will populate when records are added.'));}
-  }).catch(error=>{console.error(error);coverage.textContent='The tree could not load. Use the list browser or reload this page.';svg.setAttribute('aria-label','Bird catalogue unavailable');});
+  Promise.all(['data/species.json?v=20261212-classification','data/phylogenies/'+slug+'.json?v=20261212-classification'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json();}))).then(([data,source])=>{
+    phylogeny=source;records=data.records.filter(r=>r.group===group);const placedIds=new Set(source.tree.ids);source.unplacedIds=records.filter(r=>!placedIds.has(r.id)).map(r=>r.id);document.querySelector('#tree-source').href=source.sourceURL;root=build(records);viewRoot=root;selected=root;coverage.textContent=records.length+' species currently in this catalogue';document.querySelector('#bird-pending').hidden=!phylogeny.unplacedIds.length;
+    if (group === 'Other invertebrates' || group === 'Other organisms') {
+      const other = group === 'Other organisms' ? 'Other invertebrates' : 'Other organisms';
+      const crosslink=element('a',other+' ↗');
+      crosslink.href='phylogeny.html?group='+encodeURIComponent(other);
+      choice.parentElement.append(crosslink);
+    }
+    if (!records.length || !placedIds.size) {
+      document.body.classList.add('plate-mode');
+      const box=document.querySelector('#plate-embed');
+      const list=element('div',null,'bird-child-list');
+      for(const record of records) list.append(recordLink(record));
+      const note=records.length ? 'These records have no verified branch in the reference tree.' : 'No '+group.toLowerCase()+' entries in the catalogue yet.';
+      coverage.textContent=records.length ? records.length+' '+(records.length===1?'record':'records')+' in this catalogue' : 'No entries yet';
+      document.querySelector('#group-intro').textContent=note;
+      box.replaceChildren(element('div',group,'plate-strip'),list);
+      if(!records.length){
+        const back=element('a','Explore other groups ↗');
+        back.href='species.html#browse';
+        list.append(back);
+      }
+      list.style.padding='1.5rem';
+      for(const a of list.children) a.style.color='#2a2115';
+      box.hidden=false;
+      return;
+    }
+    const names=document.querySelector('#bird-names');for(const record of records){const option=element('option');option.value=record.commonName||record.scientificName;names.append(option);}setView(nodes.get(new URL(location.href).searchParams.get('branch'))||root,'replace');
+  }).catch(error=>{console.error(error);coverage.textContent='The tree could not load. Use the list browser or reload this page.';svg.setAttribute('aria-label','Catalogue unavailable');});
 })();
 
 

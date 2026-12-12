@@ -97,7 +97,7 @@
     else{detail.replaceChildren();detail.append(element('span','FIND A BIRD','bird-kicker'),element('h2',matches.length?'Choose a name.':'No matching entry.'),element('p',matches.length?'Select a name to open its full record.':'Try another common or scientific name. This catalogue is still growing.'));const list=element('div','','bird-child-list');matches.slice(0,15).forEach(r => list.append(recordLink(r)));detail.append(list);}
   });
   let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(fit,120);});
-  fetch('data/species.json').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json();}).then(data=>{
+  fetch('data/species.json?v=20261212-classification').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json();}).then(data=>{
     records=data.records.filter(r=>r.group==='Birds');if(!records.length)throw Error('No bird entries');root=build(records);expanded.add(root.key);selected=root;coverage.textContent=records.length+' species currently in this catalogue';const names=document.querySelector('#bird-names');for(const record of records){const option=element('option');option.value=record.commonName||record.scientificName;names.append(option);}draw();inspect(root);fit();
   }).catch(()=>{coverage.textContent='The bird catalogue could not load. Use the list browser or reload this page.';svg.setAttribute('aria-label','Bird catalogue unavailable');});
 })();
