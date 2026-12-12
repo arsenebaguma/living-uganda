@@ -1,0 +1,170 @@
+{
+  "id": "gbif-5220179",
+  "updated": "11 December 2026",
+  "standfirst": "Meet the antelope that feeds at the edges of Uganda’s papyrus swamps.",
+  "description": "The sitatunga is a wetland antelope. Males grow spiral horns. At Rushebeya–Kanyabaha in southwestern Uganda, researchers found feeding signs along the wetland edge and in stands of tall papyrus. Uganda Wildlife Authority also records sitatunga in Katonga Wildlife Reserve.",
+  "habitat": "Papyrus swamps, river wetlands and their vegetated margins",
+  "feeding": "Herbs, sedges, grasses and shrubs. Papyrus was the most frequently represented plant in the Rushebeya–Kanyabaha diet study.",
+  "ecologySourceId": "rushebeya-diet",
+  "status": {
+    "uganda": {
+      "assessment": {
+        "state": "published",
+        "code": "VU",
+        "label": "Vulnerable",
+        "year": 2016,
+        "sourceId": "uganda-red-list",
+        "note": "The assessment treated the Ssese Islands sitatunga separately."
+      },
+      "population": {
+        "state": "published",
+        "heading": "Density estimates from the Mayanja River study",
+        "method": "Researchers estimated how many animals used the wetland per square kilometre from the time sitatunga spent in view of trail cameras. These are the study’s T‑1 model estimates for this site. The study tested several models, and their estimates differ. The figures give local density; a Uganda-wide total is unavailable in the sources used here.",
+        "estimates": [
+          {
+            "value": 19.7,
+            "unit": "per km²",
+            "area": "Mayanja River wetlands",
+            "period": "Apr–Aug 2015",
+            "scope": "95% confidence interval: 16.7–22.8 per km².",
+            "sourceId": "mayanja-density",
+            "reference": "Table 8, T‑1"
+          },
+          {
+            "value": 10.3,
+            "unit": "per km²",
+            "area": "Mayanja River wetlands",
+            "period": "May–Aug 2016",
+            "scope": "95% confidence interval: 7.96–12.7 per km².",
+            "sourceId": "mayanja-density",
+            "reference": "Table 8, T‑1"
+          },
+          {
+            "value": 4.09,
+            "unit": "per km²",
+            "area": "Mayanja River wetlands",
+            "period": "Jan–Aug 2017",
+            "scope": "95% confidence interval: 3.51–4.67 per km².",
+            "sourceId": "mayanja-density",
+            "reference": "Table 8, T‑1"
+          }
+        ]
+      },
+      "trend": {
+        "state": "published",
+        "direction": "National trend uncertain",
+        "period": "Mayanja study · 2015–2017",
+        "text": "Estimated density at Mayanja fell over the three survey years. The researchers cautioned that flooding, drought and shifts in where the animals spent time could have affected detections. These results describe a single study area.",
+        "sourceId": "mayanja-density",
+        "reference": "§5"
+      },
+      "threats": {
+        "state": "published",
+        "text": "Uganda’s Red List identifies wetland degradation and conversion, as well as hunting outside protected areas.",
+        "sourceId": "uganda-red-list"
+      }
+    },
+    "global": {
+      "assessment": {
+        "state": "published",
+        "code": "LC",
+        "label": "Least Concern",
+        "year": 2016,
+        "sourceId": "global-red-list"
+      }
+    }
+  },
+  "hero": {
+    "place": "Mayanja River wetlands",
+    "src": "assets/images/sitatunga-mayanja-male.jpg",
+    "alt": "Male sitatunga with spiral horns standing in a wetland opening in central Uganda",
+    "caption": "Male sitatunga · Mayanja River, Uganda · cropped from Fig. 1A",
+    "credit": "Warbington & Boyce (2020)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://doi.org/10.1016/j.gecco.2020.e01212"
+  },
+  "figures": [
+    {
+      "src": "assets/images/sitatunga-mayanja-female.jpg",
+      "alt": "Female sitatunga partly hidden among papyrus in the Mayanja River wetlands",
+      "caption": "Female sitatunga · Mayanja River, Uganda · cropped from Fig. 1B",
+      "credit": "Warbington & Boyce (2020)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1016/j.gecco.2020.e01212"
+    }
+  ],
+  "map": {
+    "places": ["Mayanja River wetlands", "Rushebeya–Kanyabaha", "Katonga Wildlife Reserve"],
+    "caption": "Three documented wetlands · approximate locations",
+    "note": "Research and reserve records establish these locations. The two 2010 catalogue observations carry the locality code A103B, which is not plotted."
+  },
+  "names": [
+    {
+      "language": "Luganda",
+      "spelling": "Njobe",
+      "communityOrPlace": "Buganda",
+      "sourceId": "buganda-clans",
+      "reference": "entry 50",
+      "notes": "The published clan table identifies Njobe as sitatunga."
+    }
+  ],
+  "namesLead": "In a published Buganda clan register, the sitatunga is called Njobe.",
+  "stories": [
+    {
+      "title": "What the papyrus feeds",
+      "text": "At Rushebeya–Kanyabaha, researchers compared plant samples with fragments in sitatunga dung. They recorded 34 food plants, with papyrus appearing most often. Feeding signs clustered at the wetland edge and in stands of tall papyrus.",
+      "sourceId": "rushebeya-diet"
+    },
+    {
+      "title": "Njobe and the papyrus",
+      "text": "A published Buganda clan table pairs Njobe, the sitatunga, with Buggala, the papyrus plant. The same pairing appears in the wetland ecology: papyrus is part of the animal’s diet and habitat.",
+      "sourceId": "buganda-clans",
+      "reference": "entry 50"
+    }
+  ],
+  "sources": [
+    {
+      "id": "uganda-red-list",
+      "label": "Uganda National Red List (2016)",
+      "url": "https://www.nationalredlist.org/assessments/nrld-263684",
+      "note": "National assessment, taxonomic scope and threats."
+    },
+    {
+      "id": "mayanja-density",
+      "label": "Warbington & Boyce (2020)",
+      "url": "https://doi.org/10.1016/j.gecco.2020.e01212",
+      "note": "Population density of sitatunga in riverine wetland habitats. Fieldwork dates in §3, density estimates in Table 8 and photographs in Fig. 1."
+    },
+    {
+      "id": "rushebeya-diet",
+      "label": "Ndawula et al. (2011)",
+      "url": "https://doi.org/10.1111/j.1365-2028.2011.01282.x",
+      "note": "Diet and habitat use at Rushebeya–Kanyabaha, based on fieldwork from January to December 2008."
+    },
+    {
+      "id": "katonga",
+      "label": "Uganda Wildlife Authority · Katonga",
+      "url": "https://ugandawildlife.org/wildlifereserves/katonga/",
+      "note": "Reserve account documenting sitatunga in the Katonga wetland."
+    },
+    {
+      "id": "buganda-clans",
+      "label": "Buganda Bumu North American Convention (2025)",
+      "url": "https://bugandauk.com/images/pdfs/BBNAC%20Magazine.pdf#page=58",
+      "note": "Ebika bya Baganda n’Obukulembeze Bwabyo, entry 50."
+    },
+    {
+      "id": "global-red-list",
+      "label": "IUCN SSC Antelope Specialist Group (2016)",
+      "url": "https://www.iucnredlist.org/species/22050/115164901",
+      "note": "Global assessment, with errata published in 2017. UWA’s 2026 wildlife report also lists the global category as Least Concern."
+    },
+    {
+      "label": "National Biodiversity Data Bank",
+      "url": "dataset-credits.html",
+      "note": "Two historical observation rows from 2010 under locality reference A103B."
+    }
+  ]
+}

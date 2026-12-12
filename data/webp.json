@@ -1,4 +1,14 @@
 {
+ "assets/images/african-tulip-tree-kibale.jpg": [
+  {
+   "src": "assets/images/webp/african-tulip-tree-kibale-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/african-tulip-tree-kibale-1520.webp",
+   "w": 1520
+  }
+ ],
  "assets/images/atlas-ankole-dance.jpg": [
   {
    "src": "assets/images/webp/atlas-ankole-dance-760.webp",
@@ -349,6 +359,26 @@
    "w": 1520
   }
  ],
+ "assets/images/elephant-murchison-falls.jpg": [
+  {
+   "src": "assets/images/webp/elephant-murchison-falls-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/elephant-murchison-falls-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/elephant-queen-elizabeth.jpg": [
+  {
+   "src": "assets/images/webp/elephant-queen-elizabeth-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/elephant-queen-elizabeth-1520.webp",
+   "w": 1520
+  }
+ ],
  "assets/images/flower.jpg": [
   {
    "src": "assets/images/webp/flower-760.webp",
@@ -472,6 +502,26 @@
   },
   {
    "src": "assets/images/webp/shoebill-portrait-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/sitatunga-mayanja-female.jpg": [
+  {
+   "src": "assets/images/webp/sitatunga-mayanja-female-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/sitatunga-mayanja-female-1520.webp",
+   "w": 1520
+  }
+ ],
+ "assets/images/sitatunga-mayanja-male.jpg": [
+  {
+   "src": "assets/images/webp/sitatunga-mayanja-male-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/sitatunga-mayanja-male-1520.webp",
    "w": 1520
   }
  ],

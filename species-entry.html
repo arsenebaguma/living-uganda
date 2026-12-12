@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="assets/typography.css">
 <link rel="stylesheet" href="assets/site-navigation.css">
 <link rel="stylesheet" href="assets/story.css">
-<link rel="stylesheet" href="assets/species-entry.css?v=20261120-clean">
+<link rel="stylesheet" href="assets/species-entry.css?v=20261211-groups">
 <link rel="stylesheet" href="assets/print.css" media="print">
 </head>
 <body class="story-home entry-page">
@@ -71,7 +71,7 @@
 <nav class="rail" aria-label="Record sections">
   <a href="#overview" data-rail="overview"><span>00 · Opening</span></a>
   <a href="#status" data-rail="status"><span>01 · Status</span></a>
-  <a href="#record" data-rail="record"><span>02 · The animal</span></a>
+  <a href="#record" data-rail="record"><span>02 · The species</span></a>
   <a href="#group" data-rail="group"><span>03 · The group</span></a>
   <a href="#names" data-rail="names"><span>04 · Names</span></a>
   <a href="#stories" data-rail="stories"><span>05 · Stories</span></a>
@@ -142,11 +142,11 @@
   <p class="fine" id="status-note"></p>
 </section>
 
-<!-- ========================================================== 02 · THE ANIMAL -->
-<section class="sec sec--night" id="record" data-section="02 · The animal">
+<!-- ========================================================== 02 · THE SPECIES -->
+<section class="sec sec--night" id="record" data-section="02 · The species">
   <div class="sec-head">
     <span class="sec-num">02</span>
-    <span class="sec-name">The animal</span>
+    <span class="sec-name" id="record-section-name">The species</span>
     <span class="sec-meta" id="record-meta"></span>
   </div>
   <div class="entry-split">
@@ -183,9 +183,8 @@
   <h2 class="d2 entry-stories-head" id="group-head" data-reveal></h2>
   <div class="entry-stories" id="group-wall"></div>
   <div class="empty-slot" id="group-empty" hidden>
-    <span class="k">No photographs yet</span>
-    <p>No photographs of related species have been added to this record yet.
-      When they are cleared, they appear here beside the animal.</p>
+    <span class="k">No group images yet</span>
+    <p>Photographs and illustrations of the wider group will appear here when available.</p>
   </div>
 </section>
 
@@ -215,9 +214,7 @@
   <div class="entry-stories" id="stories-list"></div>
   <div class="empty-slot" id="stories-empty" hidden>
     <span class="k">Stories still to be gathered</span>
-    <p>What this animal means to the people who live beside it, what has happened
-      to it, and what is being done for it. A story appears here only when it has
-      a source.</p>
+    <p>Stories about this species in Uganda will appear here as we find sources.</p>
   </div>
 </section>
 
@@ -278,6 +275,6 @@
 
 <script src="assets/experience.js"></script>
 <script src="assets/story.js"></script>
-<script src="assets/species-entry.js?v=20261120-clean"></script>
+<script src="assets/species-entry.js?v=20261211-groups"></script>
 </body>
 </html>

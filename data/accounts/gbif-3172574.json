@@ -1,0 +1,44 @@
+{
+  "id": "gbif-3172574",
+  "updated": "11 December 2026",
+  "draft": true,
+  "standfirst": "The red flowers of the African tulip tree, photographed in Kibale.",
+  "ecologySourceId": "useful-trees",
+  "hero": {
+    "src": "assets/images/african-tulip-tree-kibale.jpg",
+    "place": "Kibale National Park",
+    "alt": "Red-orange African tulip tree flowers and buds surrounded by green leaflets",
+    "caption": "African tulip tree · Kibale National Park · resized",
+    "credit": "Bernard DUPONT",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Spathodea_campanulata,_Kibale_Forest_National_Park,_Uganda_(17935650255).jpg"
+  },
+  "sources": [
+    {
+      "id": "kibale-photo",
+      "label": "Bernard DUPONT · African tulip tree at Kibale",
+      "url": "https://commons.wikimedia.org/wiki/File:Spathodea_campanulata,_Kibale_Forest_National_Park,_Uganda_(17935650255).jpg",
+      "note": "The photograph shows the flowers and leaflets described here. The catalogue keeps the historical records separately."
+    },
+    {
+      "id": "useful-trees",
+      "label": "Useful Trees and Shrubs for Uganda",
+      "url": "https://apps.worldagroforestry.org/usefultrees/pdflib/Spathodea_campanulata_UGA.pdf",
+      "note": "Pages 582–583 describe the tree, its habitat and its Ugandan names."
+    }
+  ],
+  "description": "The African tulip tree is easy to spot in bloom. Clusters of red-orange cups stand above leaves made up of pointed leaflets.",
+  "habitat": "Forest edges. Also planted in towns and gardens.",
+  "growthForm": "A deciduous tree with a rounded crown.",
+  "reproduction": "Woody capsules split open to release flat, winged seeds.",
+  "names": [
+    {
+      "language": "Luganda",
+      "spelling": "Kifabakazi",
+      "sourceId": "useful-trees",
+      "reference": "p. 582"
+    }
+  ],
+  "namesLead": "In Luganda, the African tulip tree is called Kifabakazi."
+}

@@ -935,6 +935,50 @@ body.entry-page .qa-parts {
   opacity: .8;
 }
 body.entry-page .qa-sep { opacity: .4; }
+body.entry-page .qa-estimates {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+body.entry-page .qa-estimate {
+  display: grid;
+  grid-template-columns: minmax(max(3.5em, 14%), max-content) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 2.4vw, 32px);
+  padding: 14px 0;
+  border-top: 1px solid currentColor;
+  border-color: rgba(21, 20, 15, .18);
+}
+body.entry-page .qa-estimate .qa-big {
+  font-size: clamp(35px, 5vw, 72px);
+}
+body.entry-page .qa-measure-unit {
+  display: block;
+  margin-top: 6px;
+  font: 400 12px/1.4 var(--label-font);
+}
+body.entry-page .qa-area {
+  margin: 0;
+  font: 500 clamp(17px, 2vw, 25px)/1.2 var(--display-font);
+}
+body.entry-page .qa-scope {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+body.entry-page .qa-monitoring {
+  margin-top: 20px;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(21, 20, 15, .18);
+}
+body.entry-page .qa-source a,
+body.entry-page .entry-name-row .src a,
+body.entry-page .entry-sources-list a,
+body.entry-page .global-context a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 body.entry-page .qa-text {
   margin: 0;
   font: 300 clamp(20px, 2.2vw, 34px)/1.35 var(--display-font);
@@ -1121,7 +1165,7 @@ body.entry-page .qa-source {
   margin: 10px 0 0;
   font: 400 10px/1.6 var(--label-font);
   letter-spacing: .06em;
-  opacity: .55;
+  opacity: .8;
 }
 body.entry-page .completeness {
   margin: 0 0 clamp(22px, 3vw, 36px);
@@ -1185,3 +1229,15 @@ body.entry-page.no-image .hero-photo { display: none; }
 body.entry-page.no-image .hero-credit { color: rgba(241, 236, 224, .6); }
 body.entry-page.no-image .hero-title { color: var(--paper); }
 body.entry-page.no-image .hero-lede { color: var(--gold); }
+
+/* Keep the whole botanical plate in view and give a single reference room. */
+body.entry-page .wall-item.wall-illustration img {
+  object-fit: contain;
+  background: var(--paper);
+}
+body.entry-page .wall-credit a { color: inherit; text-underline-offset: .2em; }
+body.entry-page .group-single { display: block; }
+body.entry-page .group-single .wall-item {
+  width: min(100%, 490px);
+  transform: none;
+}

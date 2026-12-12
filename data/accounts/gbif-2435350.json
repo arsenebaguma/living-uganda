@@ -1,0 +1,250 @@
+{
+  "id": "gbif-2435350",
+  "updated": "11 December 2026",
+  "standfirst": "From the Kazinga Channel to the savannas of Kidepo, follow Uganda’s elephants through the landscapes they reshape.",
+  "description": "An elephant changes the places it feeds. It pulls down branches, opens up patches of woodland and digs for water that other animals can use. Around Queen Elizabeth, tracked elephants have ranged beyond the park, making the routes between protected areas part of their habitat.",
+  "habitat": "Savanna, woodland and river corridors",
+  "ecologySourceId": "uwa-elephant",
+  "heads": {
+    "status": "WHERE IT<br><em>STANDS.</em>",
+    "record": "THE <em>ELEPHANT.</em>",
+    "stories": "ELEPHANTS<br><em>THROUGH TIME.</em>",
+    "names": "WHAT IT<br><em>IS CALLED.</em>",
+    "sources": "WHERE THIS<br><em>COMES FROM.</em>"
+  },
+  "facts": [
+    {
+      "label": "Species",
+      "value": "African savanna elephant"
+    },
+    {
+      "label": "Family",
+      "value": "Elephantidae"
+    },
+    {
+      "label": "Uganda Red List",
+      "value": "Critically Endangered · 2016"
+    }
+  ],
+  "status": {
+    "uganda": {
+      "assessment": {
+        "state": "published",
+        "code": "CR",
+        "label": "Critically Endangered",
+        "year": 2016,
+        "note": "The national list used the name African Elephant. The Uganda Wildlife Authority’s 2026 report gives the same national category for the savanna elephant.",
+        "sourceId": "uganda-red-list"
+      },
+      "population": {
+        "state": "published",
+        "heading": "Dated surveys by park and protected area",
+        "estimates": [
+          {
+            "value": 3953,
+            "area": "Queen Elizabeth Protected Area",
+            "period": "2018",
+            "scope": "Aerial survey estimate for the national park and the Kyambura and Kigezi wildlife reserves.",
+            "sourceId": "uwa-2021",
+            "reference": "p. 6, Fig. 3"
+          },
+          {
+            "value": 2726,
+            "area": "Murchison Falls Protected Area",
+            "period": "2019",
+            "scope": "Aerial survey estimate for the national park and the Bugungu and Karuma wildlife reserves.",
+            "sourceId": "uwa-2021",
+            "reference": "p. 9, Fig. 5"
+          },
+          {
+            "value": 295,
+            "area": "Kidepo Valley National Park",
+            "period": "Late April 2019",
+            "scope": "Elephants seen during an aerial total count. The same flight survey counted 351 in neighbouring Karenga Community Wildlife Area.",
+            "sourceId": "kidepo-2019",
+            "reference": "Park count"
+          },
+          {
+            "value": 566,
+            "area": "Kibale National Park",
+            "period": "Aug 2019–Feb 2020",
+            "scope": "Estimate from dung counts along walking routes. The study gives a 95% confidence interval of 377–850. Kibale holds savanna, forest and hybrid elephants.",
+            "sourceId": "aleper-2021",
+            "reference": "Results"
+          }
+        ],
+        "method": "These surveys sampled different areas and years. Aerial estimates, direct aerial counts and estimates from dung each measure elephants differently.",
+        "monitoring": {
+          "heading": "Later estimate · Kibale",
+          "text": "UWA reported 703 elephants in Kibale in 2025. Both Kibale numbers describe the park’s elephant population as a whole. Neither gives a separate count for the savanna elephant.",
+          "sourceId": "uwa-2026",
+          "reference": "p. 61"
+        }
+      },
+      "trend": {
+        "state": "published",
+        "direction": "Recent decline",
+        "period": "2021–2022 to 2023–2025",
+        "text": "UWA’s 2026 report puts the monitored protected-area total at 6,352 elephants in 2023–2025, down from 6,621 in 2021–2022. The series covers Uganda’s elephants together and follows decades of recovery after the 1970s and 1980s collapse.",
+        "sourceId": "uwa-2026",
+        "reference": "Table 5, Fig. 61"
+      },
+      "threats": {
+        "state": "published",
+        "text": "Poaching for ivory and the loss of routes between habitats threaten Uganda’s elephants. Where they move through farms, crop damage can cost families a harvest and lead to retaliation.",
+        "sourceId": "uwa-plan",
+        "reference": "§2.4"
+      }
+    },
+    "global": {
+      "assessment": {
+        "state": "published",
+        "code": "EN",
+        "label": "Endangered",
+        "year": 2022,
+        "sourceId": "global-red-list",
+        "reference": "Amended assessment"
+      }
+    }
+  },
+  "hero": {
+    "src": "assets/images/elephant-queen-elizabeth.jpg",
+    "alt": "An adult elephant and two young elephants walking through grass in Queen Elizabeth National Park",
+    "caption": "Elephant family · Queen Elizabeth National Park · December 2022 · resized",
+    "place": "Queen Elizabeth National Park",
+    "credit": "Giles Laurent (gileslaurent.com)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:043_Elephant_family_at_Queen_Elizabeth_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "map": {
+    "places": [
+      "Queen Elizabeth",
+      "Murchison Falls",
+      "Kidepo",
+      "Kibale"
+    ],
+    "caption": "Four elephant survey areas in Uganda",
+    "note": "Dots mark approximate locations. Each survey’s coverage is given with its figure above."
+  },
+  "figures": [
+    {
+      "src": "assets/images/elephant-murchison-falls.jpg",
+      "alt": "An elephant raising its trunk in tall grass in Murchison Falls National Park",
+      "caption": "Murchison Falls National Park · September 2015 · resized",
+      "credit": "Thomas Fuhrmann",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:African_bush_elephant_(Loxodonta_africana)-_Murchison_Falls_National_Park.jpg"
+    }
+  ],
+  "names": [
+    {
+      "language": "Luganda",
+      "spelling": "Njovu",
+      "communityOrPlace": "Buganda",
+      "sourceId": "roscoe-1911",
+      "reference": "Chapter VI, clan list",
+      "notes": "Recorded as the name of the Elephant clan and its totem. The historical name refers to elephants generally."
+    }
+  ],
+  "namesLead": "In Buganda, Njovu is the name of both the elephant and the clan for which it is a totem.",
+  "stories": [
+    {
+      "title": "The count that changed the question",
+      "text": "Rangers culled 2,000 elephants in Murchison Falls between 1965 and 1967 to reduce damage to vegetation. Before deciding on a second cull, park authorities ordered another count. The survey revealed that poaching had already driven steep declines in Murchison Falls and Queen Elizabeth. When counting resumed in Queen Elizabeth in 1980, just 150 elephants were recorded there.",
+      "sourceId": "abe-1992",
+      "reference": "pp. 49–50"
+    },
+    {
+      "title": "What came back",
+      "text": "Uganda’s elephant action plan traces a fall from about 30,000 elephants in the 1960s to about 2,000 in the 1980s. By the time of the 2016 plan, surveys put the figure at 5,564 in wildlife protected areas. UWA credits stronger protection with much of that recovery.",
+      "sourceId": "uwa-plan",
+      "reference": "Executive summary"
+    },
+    {
+      "title": "What an elephant leaves behind in Kibale",
+      "text": "Heavily logged patches of Kibale developed dense ground vegetation that attracted elephants. Field researchers found fewer young trees and more elephant damage there than in lightly logged or unlogged forest. By browsing the young trees, elephants helped shape which trees grew back.",
+      "sourceId": "struhsaker-1996",
+      "reference": "pp. 45–64"
+    }
+  ],
+  "sources": [
+    {
+      "id": "uwa-2021",
+      "label": "Uganda Wildlife Authority (2021)",
+      "url": "https://uganda.wcs.org/DesktopModules/Bring2mind/DMX/API/Entries/Download?DownloadMethod=attachment&EntryId=52211&PortalId=141",
+      "note": "State of Wildlife Resources in Uganda. Queen Elizabeth and Murchison Falls aerial figures in §§2.4.1–2.4.2. The PDF is hosted by WCS Uganda."
+    },
+    {
+      "id": "kidepo-2019",
+      "label": "Wanyama, Kisame & Owor (2019)",
+      "url": "https://africanelephantdatabase.org/population_submissions/877",
+      "note": "Aerial count for Kidepo Valley National Park and Karenga Community Wildlife Area, archived by the African Elephant Database."
+    },
+    {
+      "id": "aleper-2021",
+      "label": "Aleper, Andama & Adriko (2021)",
+      "url": "https://doi.org/10.37284/eajenr.4.1.499",
+      "note": "Dung-based elephant abundance estimate in Kibale, including the confidence interval and the field dates."
+    },
+    {
+      "id": "uwa-2026",
+      "label": "Uganda Wildlife Authority (2026)",
+      "url": "https://ugandawildlife.org/wp-content/uploads/2026/04/State-of-Wildlife-Resources-in-Uganda-2026-Book-final-1-1.pdf#page=77",
+      "note": "State of Wildlife Resources in Uganda, Table 5 and pp. 60–62. National assessment context, trends across protected areas and the 2025 Kibale estimate."
+    },
+    {
+      "id": "uganda-red-list",
+      "label": "Uganda National Red List (2016)",
+      "url": "https://www.nationalredlist.org/assessments/nrld-263541",
+      "note": "National assessment for Loxodonta africana under the name African Elephant."
+    },
+    {
+      "id": "global-red-list",
+      "label": "IUCN Red List (2022)",
+      "url": "https://www.iucnredlist.org/species/181008073/223031019",
+      "note": "Global African savanna elephant assessment. The 2022 version amends the 2021 publication, based on the 2020 assessment."
+    },
+    {
+      "id": "uwa-plan",
+      "label": "Uganda Elephant Conservation Action Plan (2016)",
+      "url": "https://ugandawildlife.org/wp-content/uploads/2022/01/Elephant_Conservation_Action_Plan_for_Uganda.pdf",
+      "note": "Historical decline, recovery in wildlife protected areas, and pressures including poaching, habitat fragmentation and human–elephant conflict."
+    },
+    {
+      "id": "uwa-elephant",
+      "label": "Uganda Wildlife Authority · Elephant",
+      "url": "https://ugandawildlife.org/animals/elephant/",
+      "note": "Elephant ecology, tracking and the Queen Elizabeth corridor plan."
+    },
+    {
+      "id": "abe-1992",
+      "label": "Eve Abe (1992)",
+      "url": "https://doi.org/10.69649/pachyderm.v15i1.744",
+      "note": "The Status of Elephants in Uganda: Queen Elizabeth National Park, Pachyderm 15."
+    },
+    {
+      "id": "struhsaker-1996",
+      "label": "Struhsaker, Lwanga & Kasenene (1996)",
+      "url": "https://www.cambridge.org/core/journals/journal-of-tropical-ecology/article/abs/elephants-selective-logging-and-forest-regeneration-in-the-kibale-forest-uganda/15A31CFA93080C0032B1A1BAB1AC773D",
+      "note": "Field study on elephant browsing and the regeneration of selectively logged forest in Kibale."
+    },
+    {
+      "id": "kibale-ancestry",
+      "label": "Kibale elephant ancestry",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2351989424002798",
+      "note": "Parks can effectively protect ungulates and elephants despite a constant poaching threat. The study describes the three ancestry groups reported at Kibale."
+    },
+    {
+      "id": "roscoe-1911",
+      "label": "John Roscoe (1911) · The Baganda",
+      "url": "https://archive.org/details/bagandaaccountof00roscuoft",
+      "note": "Chapter VI, The Clans and their Totems. Njovu in the list of clan totems."
+    },
+    {
+      "label": "NBDB observations, 1991–2007, and the Ayago 2016 survey",
+      "note": "Historical occurrence evidence retained in the catalogue. Older records use the elephant name as recorded at the time."
+    }
+  ]
+}

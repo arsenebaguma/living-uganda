@@ -21,7 +21,7 @@
     const ev=r.evidence||[], rows=ev.reduce((n,e)=>n+(e.observationRows||0),0), years=[];
     ev.forEach(e=>(e.yearRange||[]).forEach(y=>years.push(y)));
     const span=years.length?(Math.min(...years)===Math.max(...years)?String(Math.min(...years)):Math.min(...years)+'–'+Math.max(...years)):'';
-    const names=[...new Set(ev.map(e=>sourceName(e.sourceId)))], bits=[];
+    const names=[...new Set(ev.map(e=>e.sourceLabel||sourceName(e.sourceId)))], bits=[];
     if(rows)bits.push(rows+(rows===1?' observation':' observations'));
     if(span)bits.push(span);
     if(names.length)bits.push(names.join(' · '));
@@ -117,7 +117,7 @@
   addEventListener('load',alignInitialGroupAnchor);
   addEventListener('hashchange',()=>{anchorInterrupted=false;alignInitialGroupAnchor();});
   count.textContent='Loading species inventory…';
-  fetch('data/species.json').then(response=>{if(!response.ok)throw Error('Inventory unavailable');return response.json();}).then(data=>{
+  fetch('data/species.json?v=20261211-nsenene').then(response=>{if(!response.ok)throw Error('Inventory unavailable');return response.json();}).then(data=>{
     if(data.schemaVersion!==1||!Array.isArray(data.records))throw Error('Invalid inventory');
     records=data.records.map(r=>({...r,searchText:normalise([r.scientificName,r.commonName,r.group,...Object.values(r.taxonomy||{}),...(r.aliases||[]),...(r.localNames||[]).flatMap(n=>[n.name,n.language,n.region])].join(' '))}));
     hierarchy=ClassificationTree.build(records);

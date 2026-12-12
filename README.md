@@ -5,7 +5,7 @@ GitHub Pages.
 
 **Live site:** https://arsenebaguma.github.io/living-uganda/
 
-The catalogue currently holds 1,901 species records across nine groups — birds,
+The catalogue currently holds 1,902 species records across nine groups — birds,
 plants, mammals, insects, fish, reptiles, amphibians, other invertebrates and
 other organisms — assembled from published GBIF datasets and open Uganda
 sources. Local-language names, essays, local stories and further accounts are

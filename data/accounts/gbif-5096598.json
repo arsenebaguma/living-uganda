@@ -1,0 +1,114 @@
+{
+  "id": "gbif-5096598",
+  "updated": "11 December 2026",
+  "standfirst": "Around the rains, nsenene swarms. In the grass at Kabanyolo, it lives through the year.",
+  "description": "Nsenene is an edible bush-cricket, also called a katydid. Green and brown are its usual colour forms. At Kabanyolo in Wakiso District, researchers found young and adults in grassland throughout the year.",
+  "habitat": "Open grassland and grazing land, documented at Kabanyolo in central Uganda.",
+  "feeding": "Grass and sedge flower heads were the main feeding sites in the Kabanyolo study. The insects were seen feeding on leaves much less often.",
+  "ecologySourceId": "kabanyolo-host-plants",
+  "status": {
+    "uganda": {
+      "population": {
+        "state": "published",
+        "survey": {
+          "heading": "Two grassland sites · Kabanyolo, Wakiso",
+          "text": "From November 2015 to January 2017, researchers walked the same survey routes at night to record nsenene outside swarms. This study shows how numbers varied at Kabanyolo. A Uganda-wide population estimate is unavailable in the sources used here.",
+          "sourceId": "kabanyolo-seasons",
+          "reference": "Methods and results"
+        }
+      },
+      "trend": {
+        "state": "published",
+        "direction": "Seasonal peaks at Kabanyolo",
+        "period": "November 2015–January 2017",
+        "text": "The insects were more abundant in wet seasons. Vegetation greenness in the previous month was the best predictor in the study. The long-term trend across Uganda is still uncertain.",
+        "sourceId": "kabanyolo-seasons"
+      },
+      "threats": {
+        "state": "published",
+        "text": "Field research points to the importance of keeping a variety of flowering grasses available. The long-term effect of Uganda’s wild harvest remains uncertain.",
+        "sourceId": "kabanyolo-host-plants"
+      }
+    }
+  },
+  "hero": {
+    "place": "Kabanyolo",
+    "src": "assets/images/ruspolia-differens.jpg",
+    "alt": "Green nsenene feeding on grass at Kabanyolo, Uganda",
+    "caption": "Green form feeding · Kabanyolo, Uganda · 8 May 2016",
+    "credit": "Anu Valtonen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://doi.org/10.1002/ece3.5016"
+  },
+  "map": {
+    "places": ["Kabanyolo"],
+    "caption": "Kabanyolo, Wakiso District · study location",
+    "note": "The marker shows where the featured field studies took place. The species also occurs elsewhere in Uganda."
+  },
+  "namesLead": "In Uganda, the edible bush-cricket is widely known by its Luganda name.",
+  "names": [
+    {
+      "language": "Luganda",
+      "spelling": "Nsenene",
+      "communityOrPlace": "Uganda",
+      "sourceId": "kabanyolo-host-plants"
+    },
+    {
+      "language": "Luganda",
+      "spelling": "Nseenene",
+      "communityOrPlace": "Uganda",
+      "sourceId": "luganda-variant",
+      "notes": "An alternative spelling in the published research."
+    }
+  ],
+  "stories": [
+    {
+      "title": "Life between the swarms",
+      "text": "At Kabanyolo, researchers found nsenene from young nymphs to adults through the year. Their night surveys recorded more individuals in the wet seasons, when the grass was green and growing.",
+      "sourceId": "kabanyolo-seasons"
+    },
+    {
+      "title": "Why flowering grasses matter",
+      "text": "Researchers found nsenene on nineteen grasses and two sedges. Most feeding observations were on flower heads. Even within the same grassland, some plants were used more often than their abundance would predict.",
+      "sourceId": "kabanyolo-host-plants"
+    },
+    {
+      "title": "From swarm to market",
+      "text": "Wild swarms provide a seasonal harvest. Researchers studying Kampala and Masaka followed the trade into streets and markets, where vendors sell nsenene ready to eat.",
+      "sourceId": "market-study"
+    }
+  ],
+  "sources": [
+    {
+      "id": "kabanyolo-host-plants",
+      "label": "Opoke et al. (2019) · Host plants",
+      "url": "https://doi.org/10.1002/ece3.5016",
+      "note": "Two grassland sites at Kabanyolo. Table 1 records the host plants and Figure 1 contains the credited field photograph."
+    },
+    {
+      "id": "kabanyolo-seasons",
+      "label": "Opoke et al. (2019) · Seasonal field surveys",
+      "url": "https://doi.org/10.1111/jen.12600",
+      "note": "Fifteen months of observations on non-swarming nsenene at Kabanyolo. This study shares its field period and sites with the host-plant study."
+    },
+    {
+      "id": "luganda-variant",
+      "label": "Ssepuuya et al. (2019)",
+      "url": "https://doi.org/10.1016/j.fm.2018.09.005",
+      "note": "Documents the Luganda spelling nseenene and describes seasonal harvest in Uganda."
+    },
+    {
+      "id": "market-study",
+      "label": "Rutaro et al. (2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10875366/",
+      "note": "Published version of the value-chain study held in the project library as a preprint."
+    },
+    {
+      "id": "taxonomy",
+      "label": "Orthoptera Species File",
+      "url": "https://orthoptera.speciesfile.org/otus/929457/overview",
+      "note": "Accepted scientific name and taxonomic placement."
+    }
+  ]
+}
