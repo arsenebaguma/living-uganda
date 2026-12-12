@@ -1,0 +1,181 @@
+{
+  "id": "gbif-4287144",
+  "updated": "12 December 2026",
+  "standfirst": "A fish rises through the papyrus roots, takes a breath of air and slips back beneath the surface.",
+  "description": "The marbled lungfish has a long body that narrows to a point. The paired fins look like threads. Its tiny scales lie so deep in the skin that the fish can look almost smooth.",
+  "habitat": "Shallow edges of lakes and swamps. In Uganda the species occurs in Lakes Victoria, Kyoga, Albert, Edward, George and Nabugabo. Young fish can shelter among papyrus roots.",
+  "ecologySourceId": "greenwood",
+  "heads": {
+    "status": "WHERE IT<br><em>STANDS.</em>",
+    "record": "A FISH WITH<br><em>LUNGS.</em>",
+    "stories": "BENEATH THE<br><em>PAPYRUS.</em>",
+    "names": "WHAT IT<br><em>IS CALLED.</em>",
+    "sources": "WHERE THIS<br><em>COMES FROM.</em>"
+  },
+  "facts": [
+    {
+      "label": "Luganda",
+      "value": "Mamba"
+    },
+    {
+      "label": "Food",
+      "value": "Snails and clams"
+    },
+    {
+      "label": "Breathes",
+      "value": "Air"
+    }
+  ],
+  "status": {
+    "uganda": {
+      "population": {
+        "state": "published",
+        "survey": {
+          "heading": "A different share of the catch in each lake",
+          "text": "In 2019, lungfish made up 28% of the commercial catch reported for Lakes Edward and George together, compared with 1% on Lake Albert. The figures describe fish landed by fishers. They cannot tell us how many lungfish lived in each lake.",
+          "sourceId": "maai",
+          "reference": "Table 4"
+        }
+      },
+      "trend": {
+        "state": "published",
+        "direction": "Catches fell",
+        "period": "Historical review published in 2013",
+        "text": "Uganda’s reported lungfish catches peaked between 1977 and 1983 and fell in later decades. These figures group lungfish together. A present-day trend for this species alone remains uncertain.",
+        "sourceId": "walakira",
+        "reference": "Fig. 2.4"
+      },
+      "threats": {
+        "state": "published",
+        "text": "Heavy fishing and the conversion of swamps to farmland put pressure on Uganda’s lungfish. Clearing the shallow, rooted margins also takes away shelter for the young.",
+        "sourceId": "walakira",
+        "reference": "Chapter I"
+      }
+    },
+    "global": {
+      "assessment": {
+        "state": "published",
+        "code": "LC",
+        "label": "Least Concern",
+        "sourceId": "fishbase",
+        "year": 2018
+      }
+    }
+  },
+  "hero": {
+    "src": "assets/images/marbled-lungfish.jpg",
+     "position": "15% 58%",
+    "kind": "species",
+    "place": "",
+    "alt": "Marbled lungfish in an aquarium, with a long body and narrow paired fins",
+    "caption": "Marbled lungfish · Suma Aquarium, Japan",
+    "credit": "harum.koh",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:African_lungfish_(15779867175).jpg"
+  },
+  "stories": [
+    {
+      "title": "The first breath",
+      "text": "In four Lake Victoria nests, P. H. Greenwood followed the early lives of lungfish. The young began taking air when they were just 23–25 millimetres long. He thought they could still get by without air while they remained in the nest.",
+      "sourceId": "nests",
+      "reference": ""
+    },
+    {
+      "title": "Two clans, one fish",
+      "text": "In a 1911 list of Baganda clans, Mamba appears twice. Both entries give lungfish as the main totem. It is the second totem that helps tell the two entries apart.",
+      "sourceId": "roscoe",
+      "reference": "Entries 8 and 9"
+    }
+  ],
+  "sources": [
+    {
+      "id": "greenwood",
+      "label": "P. H. Greenwood · The Fishes of Uganda I (1955)",
+      "url": "https://ufdcimages.uflib.ufl.edu/UF/00/08/08/55/00038/UF00080855_00038.pdf#page=40",
+      "note": "The Uganda Journal 19(2), pp. 149–151. Appearance, names, food, swamp margins and nesting."
+    },
+    {
+      "id": "nests",
+      "label": "Greenwood · Reproduction in the East African lung-fish (1958)",
+      "url": "https://doi.org/10.1111/j.1096-3642.1958.tb00585.x",
+      "note": "Four occupied nests in Lake Victoria and the development of air breathing."
+    },
+    {
+      "id": "fishbase",
+      "label": "FishBase · Protopterus aethiopicus",
+      "url": "https://www.fishbase.org/summary/8734",
+      "note": "English name and global Red List category."
+    },
+    {
+      "id": "maai",
+      "label": "Uganda Ministry of Agriculture, Animal Industry and Fisheries (2023)",
+      "url": "https://www.fao.org/fileadmin/user_upload/ssf/documents/npoa_uganda.pdf#page=32",
+      "note": "National Plan of Action for small-scale fisheries. Table 4 gives the percentage of commercial catch in different survey years."
+    },
+    {
+      "id": "walakira",
+      "label": "John K. Walakira · Auburn University (2013)",
+      "url": "https://etd.auburn.edu/handle/10415/3975",
+      "note": "Culturing African Lungfish in Uganda, Chapters I and II, especially Figure 2.4. Historical catches and pressures on lungfish as a group."
+    },
+    {
+      "id": "roscoe",
+      "label": "John Roscoe · The Baganda (1911)",
+      "url": "https://archive.org/details/bagandaaccountof00roscuoft",
+      "note": "Chapter VI, pp. 138–140. The historical clan list records totem names, without scientific identifications."
+    },
+    {
+      "id": "nbdb",
+      "label": "National Biodiversity Data Bank",
+      "url": "dataset-credits.html",
+      "note": "Ugandan lungfish observations from 1995 to 2007."
+    }
+  ],
+  "feeding": "Snails and other molluscs are the main food. It also takes small fish.",
+  "behaviour": "It regularly comes to the surface for air.",
+  "breeding": "A male clears a nest among rooted plants at the swamp edge and guards the eggs and young.",
+  "names": [
+    {
+      "language": "Luganda",
+      "spelling": "Mamba",
+      "sourceId": "roscoe",
+      "reference": "Entries 8 and 9",
+      "notes": "A name for lungfish generally.",
+      "communityOrPlace": "Buganda"
+    },
+    {
+      "language": "Lunyoro",
+      "spelling": "Mamba",
+      "sourceId": "greenwood",
+      "reference": "p. 149"
+    },
+    {
+      "language": "Jonam",
+      "spelling": "Lut",
+      "sourceId": "greenwood",
+      "reference": "p. 149"
+    },
+    {
+      "language": "Lango",
+      "spelling": "Lut",
+      "sourceId": "greenwood",
+      "reference": "p. 149"
+    }
+  ],
+  "namesLead": "Mamba is a name for lungfish in Buganda. Greenwood also recorded Lut in Jonam and Lango.",
+  "commonNameSourceId": "fishbase",
+  "figures": [
+    {
+      "src": "assets/images/lungfish-nakivale.jpg",
+      "kind": "species",
+      "place": "",
+      "alt": "A fish buyer holding a large marbled lungfish beside a canoe",
+      "caption": "Marbled lungfish · Uganda, 1999",
+      "credit": "Haps",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lungenfisch-Nakivalisee-U99-187.jpg"
+    }
+  ]
+}

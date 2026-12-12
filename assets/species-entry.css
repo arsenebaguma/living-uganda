@@ -1253,5 +1253,5 @@ body.entry-page #hero-credit {
 }
 @media (max-width: 1000px) {
   body.entry-page .hero-foot { grid-template-columns: minmax(0, 1fr) auto; row-gap: 16px; }
-  body.entry-page .hero-stats { grid-column: 1 / -1; overflow-wrap: anywhere; }
+  body.entry-page .hero-stats { grid-column: 1 / -1; gap: 4vw; overflow-wrap: break-word; }
 }

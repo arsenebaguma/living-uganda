@@ -29,7 +29,7 @@
   }
   function entryCard(r){
     const card=el('article','','inventory-card');
-    card.append(el('span',r.group+' / '+r.rank,'eyebrow'),el('h3',r.commonName||r.scientificName));
+    card.append(el('span',(r.taxonomy?.class==='Dipneusti'?'Lungfish':r.group)+' / '+r.rank,'eyebrow'),el('h3',r.commonName||r.scientificName));
     if(r.commonName)card.append(el('p',r.scientificName,'inventory-name'));
     if(r.description)card.append(el('p',r.description));
     const path=pathOf(r);if(path)card.append(el('p',path,'inventory-path'));
@@ -117,7 +117,7 @@
   addEventListener('load',alignInitialGroupAnchor);
   addEventListener('hashchange',()=>{anchorInterrupted=false;alignInitialGroupAnchor();});
   count.textContent='Loading species inventory…';
-  fetch('data/species.json?v=20261212-accounts-first').then(response=>{if(!response.ok)throw Error('Inventory unavailable');return response.json();}).then(data=>{
+  fetch('data/species.json?v=20261212-accounts-wetlands').then(response=>{if(!response.ok)throw Error('Inventory unavailable');return response.json();}).then(data=>{
     if(data.schemaVersion!==1||!Array.isArray(data.records))throw Error('Invalid inventory');
     records=data.records.map(r=>({...r,searchText:normalise([r.scientificName,r.commonName,r.group,...Object.values(r.taxonomy||{}),...(r.aliases||[]),...(r.localNames||[]).flatMap(n=>[n.name,n.language,n.region])].join(' '))}));
     hierarchy=ClassificationTree.build(records);

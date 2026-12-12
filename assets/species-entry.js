@@ -212,7 +212,8 @@
     const t = r.taxonomy || {};
     const kind = speciesKind(r);
     const copy = SPECIES_COPY[kind];
-    const sectionName = kind === 'animal' && Object.hasOwn(ANIMAL_LABELS, r.group) ? ANIMAL_LABELS[r.group] : copy.label;
+    const displayGroup = t.class === 'Dipneusti' ? 'Fish' : r.group;
+    const sectionName = kind === 'animal' && Object.hasOwn(ANIMAL_LABELS, displayGroup) ? ANIMAL_LABELS[displayGroup] : copy.label;
     $('#record-section-name').textContent = sectionName;
     $('#record').dataset.section = '02 · ' + sectionName;
     $('[data-rail="record"] span').textContent = '02 · ' + sectionName;
@@ -243,7 +244,7 @@
     const ogTitle = document.querySelector('meta[property="og:title"]'); if (ogTitle) ogTitle.content = document.title;
 
     /* ------------------------------------------------------------- opening */
-    $('#hero-group').textContent = [r.group, t.family].filter(Boolean).join(' / ');
+    $('#hero-group').textContent = [t.class === 'Dipneusti' ? 'Lungfish' : displayGroup, t.family].filter(Boolean).join(' / ');
     const heroPlace = account?.hero?.place ?? placesOf(r).find(s => !CODE_LIKE(s));
     $('#hero-place').textContent = heroPlace ? 'Uganda · ' + heroPlace : 'Uganda';
     const heroName = $('#hero-name');
@@ -258,6 +259,7 @@
     if (account?.hero?.src) {
       const img = $('#hero-photo');
       applySources(img, account.hero.src); img.alt = account.hero.alt || name;
+     if (account.hero.position) img.style.objectPosition = account.hero.position;
       creditNode($('#hero-credit'), account.hero);
     } else {
       document.body.classList.add('no-image');
@@ -720,7 +722,7 @@
     next.replaceChildren();
     const link = (href, label) => { const a = el('a', 'pill pill--lt'); a.href = href; a.append(el('span', null, label), el('i', null, '↗')); return a; };
     next.append(
-      link('phylogeny.html?group=' + encodeURIComponent(r.group), 'Explore the ' + r.group.toLowerCase() + ' phylogeny'),
+      link('phylogeny.html?group=' + encodeURIComponent(r.group), displayGroup !== r.group ? 'Find this species in the tree' : 'Explore the ' + r.group.toLowerCase() + ' phylogeny'),
       link('species.html#browse', 'All records in the catalogue'),
       link('species.html#search-form', 'Search the catalogue')
     );
@@ -748,11 +750,11 @@
   }
 
   Promise.all([
-    fetch('data/species.json?v=20261212-accounts-first').then(r => { if (!r.ok) throw new Error('species'); return r.json(); }),
-    fetch('data/webp.json?v=20261212-accounts-first').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(m => { WEBP = m; }),
-    fetch('data/accounts/index.json?v=20261212-accounts-first').then(r => (r.ok ? r.json() : { accounts: [] })).catch(() => ({ accounts: [] }))
+    fetch('data/species.json?v=20261212-accounts-wetlands').then(r => { if (!r.ok) throw new Error('species'); return r.json(); }),
+    fetch('data/webp.json?v=20261212-accounts-wetlands').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(m => { WEBP = m; }),
+    fetch('data/accounts/index.json?v=20261212-accounts-wetlands').then(r => (r.ok ? r.json() : { accounts: [] })).catch(() => ({ accounts: [] }))
       .then(idx => (idx.accounts || []).includes(id)
-        ? fetch('data/accounts/' + id + '.json?v=20261212-accounts-first').then(r => (r.ok ? r.json() : null)).catch(() => null)
+        ? fetch('data/accounts/' + id + '.json?v=20261212-accounts-wetlands').then(r => (r.ok ? r.json() : null)).catch(() => null)
         : null)
   ]).then(([spec, , account]) => {
     const record = (spec.records || []).find(x => x.id === id);

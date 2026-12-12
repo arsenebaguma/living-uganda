@@ -485,10 +485,40 @@
    "w": 760
   }
  ],
+ "assets/images/lungfish-nakivale.jpg": [
+  {
+   "src": "assets/images/webp/lungfish-nakivale-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/lungfish-nakivale-781.webp",
+   "w": 781
+  }
+ ],
+ "assets/images/marbled-lungfish.jpg": [
+  {
+   "src": "assets/images/webp/marbled-lungfish-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/marbled-lungfish-1520.webp",
+   "w": 1520
+  }
+ ],
  "assets/images/mutuba.jpg": [
   {
    "src": "assets/images/webp/mutuba-720.webp",
    "w": 720
+  }
+ ],
+ "assets/images/nile-crocodile-murchison.jpg": [
+  {
+   "src": "assets/images/webp/nile-crocodile-murchison-760.webp",
+   "w": 760
+  },
+  {
+   "src": "assets/images/webp/nile-crocodile-murchison-1520.webp",
+   "w": 1520
   }
  ],
  "assets/images/pian-upe.jpg": [

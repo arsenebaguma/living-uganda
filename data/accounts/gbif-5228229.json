@@ -1,0 +1,228 @@
+{
+  "id": "gbif-5228229",
+  "updated": "12 December 2026",
+  "standfirst": "The bird on Uganda’s flag needs two landscapes. A field can feed it, but a wetland gives it a place to nest.",
+  "description": "Look below the spray of gold feathers. A white patch covers each cheek, and a red pouch hangs under the chin. The grey body and white wings stand out when a pair lifts off from a field.",
+  "habitat": "Marshes, floodplains, open grassland and farmland. The 2023 census found the largest share of birds in western Uganda.",
+  "ecologySourceId": "icf",
+  "heads": {
+    "status": "WHERE IT<br><em>STANDS.</em>",
+    "record": "THE <em>CRANE.</em>",
+    "stories": "BEYOND THE<br><em>FLAG.</em>",
+    "names": "WHAT IT<br><em>IS CALLED.</em>",
+    "sources": "WHERE THIS<br><em>COMES FROM.</em>"
+  },
+  "facts": [
+    {
+      "label": "National bird",
+      "value": "Uganda"
+    },
+    {
+      "label": "2023 census",
+      "value": "About 10,000"
+    },
+    {
+      "label": "Uganda · 2016",
+      "value": "Endangered"
+    }
+  ],
+  "status": {
+    "uganda": {
+      "assessment": {
+        "state": "published",
+        "code": "EN",
+        "label": "Endangered",
+        "sourceId": "red",
+        "year": 2016,
+        "reference": "Table 4, no. 23"
+      },
+      "population": {
+        "state": "published",
+        "heading": "The first countrywide crane census",
+        "estimates": [
+          {
+            "value": 10077,
+            "unit": "cranes",
+            "area": "Uganda · ground census",
+            "period": "9 August – 9 September 2023",
+            "sourceId": "uwa",
+            "reference": "p. 53",
+            "scope": "Teams visited 1,305 locations in 131 districts and found cranes at 846. The survey focused on land outside protected areas."
+          }
+        ],
+        "monitoring": {
+          "heading": "Why the rounded figure?",
+          "text": "The Endangered Wildlife Trust gives 10,177 for the same census. The two reports agree on roughly ten thousand cranes. The difference between their totals is not a change in population.",
+          "sourceId": "ewt",
+          "reference": "Ugandan Cranes and Communities"
+        },
+        "summaryLabel": "a countrywide census"
+      },
+      "trend": {
+        "state": "published",
+        "direction": "Long-term decline",
+        "period": "Several decades of monitoring",
+        "text": "NatureUganda reports a steep historical decline and signs that numbers may be settling. Birds move between Uganda and Rwanda, so a change along one route can reflect a flock moving across the border.",
+        "sourceId": "nu",
+        "reference": ""
+      },
+      "threats": {
+        "state": "published",
+        "text": "Wetland drainage removes nest cover. Agricultural chemicals can poison cranes, and birds collide with power lines. People also take eggs, chicks and adults for trade.",
+        "sourceId": "uwa",
+        "reference": "p. 53"
+      }
+    },
+    "global": {
+      "assessment": {
+        "state": "published",
+        "code": "EN",
+        "label": "Endangered",
+        "sourceId": "icf"
+      }
+    }
+  },
+  "hero": {
+    "src": "assets/images/uganda-crane.jpg",
+    "kind": "species",
+    "place": "",
+    "alt": "Grey crowned crane showing its crown of golden feathers",
+    "caption": "Grey crowned crane · Uganda",
+    "credit": "Luz D. Montero Espuela",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:UGANDA_Grey_crowned_crane_(21702573990).jpg"
+  },
+  "stories": [
+    {
+      "title": "Counting a moving flock",
+      "text": "Near the Rwanda border, observers set out early, while cranes were feeding. In the afternoon many of the birds rested together. Local crane custodians knew where the flocks fed and where they rested. That knowledge helped the team avoid counting the same birds twice.",
+      "sourceId": "nu",
+      "reference": ""
+    },
+    {
+      "title": "A field cannot do both jobs",
+      "text": "A bird picking up grain in a harvested field can still depend on a marsh nearby. When a pair nests, tall wetland plants screen the nest from animals moving along the ground. A landscape can keep its feeding places and lose its breeding places.",
+      "sourceId": "strategy",
+      "reference": "Habitat and ecology"
+    }
+  ],
+  "sources": [
+    {
+      "id": "red",
+      "label": "Uganda National Red List (2016)",
+      "url": "https://archive.nationalredlist.org/files/2016/03/National-Redlist-for-Uganda.pdf",
+      "note": "Birds, Table 4, entry 23. National criterion A2b."
+    },
+    {
+      "id": "uwa",
+      "label": "Uganda Wildlife Authority (2026)",
+      "url": "https://ugandawildlife.org/wp-content/uploads/2026/04/State-of-Wildlife-Resources-in-Uganda-2026-Book-final-1-1.pdf",
+      "note": "State of Wildlife Resources in Uganda 2026. Grey-crowned Crane, pp. 53–54. Survey dates, geographic coverage, habitats and threats."
+    },
+    {
+      "id": "ewt",
+      "label": "Endangered Wildlife Trust · 2023–24 report",
+      "url": "https://ewt.org/wp-content/uploads/2024/08/EWT_INTEGRATED-REPORT_2023-2024_mc6.pdf#page=30",
+      "note": "Ugandan Cranes and Communities. The census partner gives a different total for the same survey."
+    },
+    {
+      "id": "icf",
+      "label": "International Crane Foundation · Grey Crowned Crane",
+      "url": "https://savingcranes.org/species/grey-crowned-crane/",
+      "note": "Identification, movements, diet and global conservation category."
+    },
+    {
+      "id": "strategy",
+      "label": "IUCN SSC Crane Specialist Group · Grey Crowned Crane",
+      "url": "https://savingcranes.org/wp-content/uploads/2022/05/crane_conservation_strategy_grey_crowned_crane.pdf",
+      "note": "Crane Conservation Strategy. Nesting cover and wetland use."
+    },
+    {
+      "id": "nu",
+      "label": "NatureUganda · Hope for the Crown",
+      "url": "https://natureuganda.org/crane-census-sheds-a-glimmering-hope-for-the-cranes/",
+      "note": "Cross-border survey near Kabale, local movements and the longer decline."
+    },
+    {
+      "id": "uwec",
+      "label": "Uganda Wildlife Conservation Education Centre · Birds",
+      "url": "https://uwec.ug/animals/birds/",
+      "note": "Local names in the Gray Crowned Crane entry."
+    },
+    {
+      "id": "abc",
+      "label": "African Bird Club · Uganda",
+      "url": "https://www.africanbirdclub.org/countries/uganda/uganda-introduction/",
+      "note": "National bird and the spelling Ngaali."
+    },
+    {
+      "id": "roscoe",
+      "label": "John Roscoe · The Baganda (1911)",
+      "url": "https://archive.org/details/bagandaaccountof00roscuoft",
+      "note": "Chapter VI, pp. 138–140. The historical clan list records totem names, without scientific identifications."
+    },
+    {
+      "id": "nbdb",
+      "label": "National Biodiversity Data Bank",
+      "url": "dataset-credits.html",
+      "note": "Historical sightings across Uganda, 1984–2010."
+    }
+  ],
+  "feeding": "Grass tips, seeds, insects and small animals. Cranes also feed on grain in harvested fields.",
+  "behaviour": "Flocks move locally as food and water change with the seasons.",
+  "breeding": "Pairs nest in or along wetlands, often among tall reeds.",
+  "names": [
+    {
+      "language": "Luganda",
+      "spelling": "Ngaali",
+      "sourceId": "abc",
+      "reference": "National bird",
+      "notes": "Roscoe’s 1911 clan list spells the crane name Ngali.",
+      "communityOrPlace": "Buganda"
+    },
+    {
+      "language": "Luganda",
+      "spelling": "Ngali",
+      "sourceId": "roscoe",
+      "reference": "Clan 35",
+      "notes": "Historical spelling for the crested crane.",
+      "communityOrPlace": "Buganda"
+    },
+    {
+      "language": "Lugisu",
+      "spelling": "Ng’oli",
+      "sourceId": "uwec",
+      "reference": "Gray Crowned Crane"
+    },
+    {
+      "language": "Lwo",
+      "spelling": "Owalo",
+      "sourceId": "uwec",
+      "reference": "Gray Crowned Crane"
+    },
+    {
+      "language": "Lunyankole",
+      "spelling": "Entuha",
+      "sourceId": "uwec",
+      "reference": "Gray Crowned Crane"
+    },
+    {
+      "language": "Lugbara",
+      "spelling": "Ohellu",
+      "sourceId": "uwec",
+      "reference": "Gray Crowned Crane"
+    }
+  ],
+  "namesLead": "Ngaali and the older spelling Ngali both turn up in accounts of Uganda’s crested crane.",
+  "map": {
+    "places": [
+      "Bwindi",
+      "Kibale",
+      "Queen Elizabeth",
+      "Murchison Falls"
+    ],
+    "caption": "Selected historical records · 1984–2010",
+    "note": "Bwindi, Kibale, Queen Elizabeth and Murchison Falls are among the places in the observation archive. The 2023 census covered a much wider area."
+  }
+}

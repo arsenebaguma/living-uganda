@@ -1,0 +1,182 @@
+{
+  "id": "gbif-2441341",
+  "updated": "12 December 2026",
+  "standfirst": "On the Victoria Nile, a crocodile count can change with the hour. Some animals are on the bank. Others show only their eyes.",
+  "description": "At Murchison Falls, look for the ridged back, the long jaws and the heavy tail. An animal that is easy to see on sand can almost disappear when it slips into the river.",
+  "habitat": "River channels, islands, grassy banks and sandy shores. In Uganda, studies cover the Victoria Nile at Murchison Falls and the northern shore of Lake Victoria.",
+  "ecologySourceId": "river",
+  "heads": {
+    "status": "WHERE IT<br><em>STANDS.</em>",
+    "record": "THE NILE<br><em>CROCODILE.</em>",
+    "stories": "ON THE<br><em>VICTORIA NILE.</em>",
+    "names": "WHAT IT<br><em>IS CALLED.</em>",
+    "sources": "WHERE THIS<br><em>COMES FROM.</em>"
+  },
+  "facts": [
+    {
+      "label": "Luganda",
+      "value": "Ggonya"
+    },
+    {
+      "label": "Survey site",
+      "value": "Murchison Falls"
+    },
+    {
+      "label": "Habitat",
+      "value": "Rivers and lakes"
+    }
+  ],
+  "status": {
+    "uganda": {
+      "population": {
+        "state": "published",
+        "heading": "A survey of the Victoria Nile",
+        "summaryLabel": "a park survey",
+        "estimates": [
+          {
+            "value": 1102,
+            "unit": "crocodiles",
+            "area": "Murchison Falls National Park",
+            "period": "2009 field records · published 2023",
+            "sourceId": "amanya",
+            "reference": "Table 4.1 and Annex R",
+            "scope": "Observers covered 130.1 km. Their count includes adults, younger crocodiles and 22 animals of unknown size."
+          }
+        ],
+        "method": "The team surveyed from boats by day and by spotlight at night. This count covers the park survey route. It cannot be used as a total for Uganda.",
+        "monitoring": {
+          "heading": "A year of repeat visits",
+          "text": "From April 2013 to March 2014 a separate team followed part of the Victoria Nile. Sightings peaked twice, in June–August and January–March. A single visit can give a very different impression depending on the season.",
+          "sourceId": "river",
+          "reference": ""
+        }
+      },
+      "trend": {
+        "state": "published",
+        "direction": "Local recovery",
+        "period": "Monitoring since the 1960s",
+        "text": "Uganda Wildlife Authority reports an overall decline in the monitored population over the long term, with recovery on parts of the Victoria Nile. Other waterways have had much less survey coverage.",
+        "sourceId": "uwa",
+        "reference": "pp. 47–48"
+      },
+      "threats": {
+        "state": "published",
+        "text": "Loss of habitat and hunting for skins threaten crocodiles. Along shores shared with fishing communities, crocodiles can also be killed after conflict with people.",
+        "sourceId": "uwec",
+        "reference": "Nile Crocodile"
+      }
+    }
+  },
+  "hero": {
+    "src": "assets/images/nile-crocodile-murchison.jpg",
+    "kind": "species",
+    "place": "Murchison Falls",
+    "alt": "Nile crocodile resting on the riverbank at Murchison Falls National Park",
+    "caption": "Murchison Falls · June 2022",
+    "credit": "Timothy Akolamazima",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Nile_Crocodile_Image01.jpg"
+  },
+  "stories": [
+    {
+      "title": "When eyes are all you see",
+      "text": "During daylight surveys the team used binoculars. At night, a spotlight picked up reflections from crocodiles’ eyes. If one sank before the observer could judge its size, it still counted. In the Murchison Falls table, 22 sightings went into the “eyes only” column.",
+      "sourceId": "amanya",
+      "reference": "§3.2 and Table 4.1"
+    },
+    {
+      "title": "A shared shoreline",
+      "text": "For the people who fish near Kyamuswa Island, a stretch of shore can be both a landing place and a crocodile’s hunting ground. After reports of attacks there, wildlife officers moved two crocodiles away from the community.",
+      "sourceId": "kyamuswa",
+      "reference": ""
+    }
+  ],
+  "sources": [
+    {
+      "id": "river",
+      "label": "Behangana et al. (2017)",
+      "url": "https://journals.ku.edu/EuroJEcol/article/view/11609",
+      "note": "European Journal of Ecology 3(2), 67–76. Monthly observations from boats on the Victoria Nile, April 2013 to March 2014."
+    },
+    {
+      "id": "amanya",
+      "label": "Samuel Amanya (2023)",
+      "url": "https://dspace.unia.es/handle/10334/8142",
+      "note": "Conservation and Management of the Nile Crocodile in Uganda. Methods §3.2, Results §4.1, Table 4.1 and dated survey records in Annex R."
+    },
+    {
+      "id": "uwa",
+      "label": "Uganda Wildlife Authority (2026)",
+      "url": "https://ugandawildlife.org/wp-content/uploads/2026/04/State-of-Wildlife-Resources-in-Uganda-2026-Book-final-1-1.pdf",
+      "note": "State of Wildlife Resources in Uganda 2026. Population trends of crocodiles, pp. 47–48. The wider figure includes sites beyond the national park."
+    },
+    {
+      "id": "uwec",
+      "label": "Uganda Wildlife Conservation Education Centre · Reptiles",
+      "url": "https://uwec.ug/animals/reptiles/",
+      "note": "Nile Crocodile entry. Local names, food, habitats and threats."
+    },
+    {
+      "id": "kyamuswa",
+      "label": "Uganda Wildlife Authority · Kyamuswa Island",
+      "url": "https://ugandawildlife.org/news/residents-of-kyamuswa-relieved-as-uwa-relocates-crocodiles-to-murchison-falls/",
+      "note": "Accounts of conflict and relocation in Kalangala District."
+    },
+    {
+      "id": "nbdb",
+      "label": "National Biodiversity Data Bank",
+      "url": "dataset-credits.html",
+      "note": "Four historical observation records from Murchison Falls National Park in 1995."
+    }
+  ],
+  "feeding": "Fish, frogs, turtles, birds and mammals.",
+  "behaviour": "Basking was the most frequent activity recorded in the year-long Murchison Falls study.",
+  "breeding": "Researchers saw the most conspicuous nesting activity around the turn of the year.",
+  "names": [
+    {
+      "language": "Luganda",
+      "spelling": "Ggonya",
+      "sourceId": "uwec",
+      "reference": "Nile Crocodile"
+    },
+    {
+      "language": "Lugisu",
+      "spelling": "Konya",
+      "sourceId": "uwec",
+      "reference": "Nile Crocodile"
+    },
+    {
+      "language": "Lwo",
+      "spelling": "Nyange",
+      "sourceId": "uwec",
+      "reference": "Nile Crocodile"
+    },
+    {
+      "language": "Lunyankole",
+      "spelling": "Gonya",
+      "sourceId": "uwec",
+      "reference": "Nile Crocodile"
+    },
+    {
+      "language": "Lugbara",
+      "spelling": "Eyio",
+      "sourceId": "uwec",
+      "reference": "Nile Crocodile"
+    },
+    {
+      "language": "Kiswahili",
+      "spelling": "Mamba",
+      "sourceId": "uwec",
+      "reference": "Nile Crocodile"
+    }
+  ],
+  "namesLead": "Ggonya in Luganda and Gonya in Lunyankole are two names recorded for the Nile crocodile.",
+  "map": {
+    "places": [
+      "Murchison Falls"
+    ],
+    "caption": "Murchison Falls National Park",
+    "note": "The marker shows the park where the Victoria Nile surveys took place. It does not mark a nest."
+  }
+}
