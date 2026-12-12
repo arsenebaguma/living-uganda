@@ -5,6 +5,12 @@
   let root, viewRoot, phylogeny, records=[], selected, visible=[], positions=new Map(), scale=1, tx=0, ty=0, dragging=null;
   const normalize=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   function element(tag,text,cls){const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;}
+  const recordHref = record => 'species-entry.html?id=' + encodeURIComponent(record.id);
+  function recordLink(record, label = record.commonName || record.scientificName, cls) {
+    const link = element('a', label, cls);
+    link.href = recordHref(record);
+    return link;
+  }
   function vector(tag,attributes={}){const node=document.createElementNS(ns,tag);for(const [key,value] of Object.entries(attributes))node.setAttribute(key,value);return node;}
   function sorted(node){return [...node.children.values()];}
   function build(data){
@@ -28,12 +34,14 @@
   function draw(){
     layout();scene.replaceChildren();
     for(const node of visible){if(!node.parent||!positions.has(node.parent.key))continue;const a=positions.get(node.parent.key),b=positions.get(node.key),mid=(a.x+b.x)/2;scene.append(vector('path',{d:`M ${a.x} ${a.y} C ${mid} ${a.y}, ${mid} ${b.y}, ${b.x} ${b.y}`,class:'bird-tree-link','stroke-dasharray':node.classification?'4 4':''}));}
-    for(const node of visible){const p=positions.get(node.key),group=vector('g',{class:'bird-node'+(expanded.has(node.key)?' expanded':'')+(selected?.key===node.key?' selected':''),transform:`translate(${p.x},${p.y})`,tabindex:'0',role:'button','data-key':node.key,'aria-label':node.rank+': '+node.label+(node.children.size?', explore this branch':', read species')});
+    for(const node of visible){const p=positions.get(node.key),group=vector(node.record ? 'a' : 'g',{class:'bird-node'+(expanded.has(node.key)?' expanded':'')+(selected?.key===node.key?' selected':''),transform:`translate(${p.x},${p.y})`,tabindex:'0',role:node.record ? 'link' : 'button','data-key':node.key,'aria-label':node.rank+': '+node.label+(node.record ? ', open full record' : node.children.size ? ', explore this branch' : '')});
+      if (node.record) group.setAttribute('href', recordHref(node.record));
       if(node.children.size)group.setAttribute('aria-expanded',String(expanded.has(node.key)));
       const title=vector('title');title.textContent=node.label;group.append(title,vector('rect',{class:'node-label-bg',rx:3}),vector('circle',{class:'node-dot'}));
-      const text=vector('text',{class:'node-label'});text.textContent=node.label.length>29?node.label.slice(0,27)+'â€¦':node.label;group.append(text);
+      const text=vector('text',{class:'node-label'});text.textContent=node.label.length>29?node.label.slice(0,27)+'…':node.label;group.append(text);
       const rank=vector('text',{class:'node-rank'});rank.textContent=node.rank;group.append(rank);
-      group.addEventListener('click',()=>activate(node));group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activate(node);}else if(event.key==='ArrowRight'&&node.children.size){event.preventDefault();setView(node);}else if(event.key==='ArrowLeft'&&node.parent){event.preventDefault();setView(node.parent);}});scene.append(group);
+      if (!node.record) group.addEventListener('click',()=>activate(node));
+     group.addEventListener('keydown',event=>{if (node.record && event.key === ' ') { event.preventDefault(); location.assign(recordHref(node.record)); } else if (!node.record && (event.key==='Enter'||event.key===' ')){event.preventDefault();activate(node);}else if(event.key==='ArrowRight'&&node.children.size){event.preventDefault();setView(node);}else if(event.key==='ArrowLeft'&&node.parent){event.preventDefault();setView(node.parent);}});scene.append(group);
     }transform();
   }
   function transform(){
@@ -59,15 +67,29 @@
   function breadcrumbs(){const trail=[];let n=selected;while(n){trail.unshift(n);n=n.parent;}const nav=document.querySelector('#bird-breadcrumbs');nav.replaceChildren();if(!trail.includes(root))trail.unshift(root);for(const item of trail){const b=element('button',item.label==='Shared branch'?'Ancestor':item.label);b.type='button';b.addEventListener('click',()=>setView(item));if(item===selected)b.setAttribute('aria-current','location');nav.append(b);}document.querySelector('#bird-up').disabled=!(selected?.parent);}
   function inspect(node){
     document.querySelector('#bird-mode').textContent=node.classification||node.rank==='family'?'RECORDED CLASSIFICATION WITHIN THIS FAMILY':'PUBLISHED EVOLUTIONARY BRANCHING';document.querySelector('#bird-evidence').textContent=node.classification||node.rank==='family'?'Dashed connections below families show recorded classification. Within-family evolutionary relationships have not been added.':'Branching follows Stiller et al. (2024), pruned to matching families in our catalogue. Lengths show layout, not time or genetic distance.';detail.replaceChildren();detail.append(element('span',node.rank.toUpperCase(),'bird-kicker'),element('h2',node.label==='Shared branch'?'A shared ancestor':node.label));
-    const path=[];let ancestor=node.parent;while(ancestor){path.unshift(ancestor.label);ancestor=ancestor.parent;}if(path.length)detail.append(element('p',path.join(' â†’ '),'bird-path'));
+    const path=[];let ancestor=node.parent;while(ancestor){path.unshift(ancestor.label);ancestor=ancestor.parent;}if(path.length)detail.append(element('p',path.join(' → '),'bird-path'));
     if(node.record){const r=node.record;if(r.commonName)detail.append(element('p',r.scientificName,'bird-path'));
       for(const [key,label] of [['description',''],['distribution','Recorded distribution'],['habitat','Habitat'],['feeding','Feeding'],['behaviour','Behaviour'],['breeding','Breeding'],['conservation','Conservation']])if(r[key])detail.append(element('p',(label?label+': ':'')+r[key]));
       if(!r.description)detail.append(element('p','Explore its recorded name and classification in the catalogue.'));
-      for(const name of r.localNames||[])detail.append(element('p',name.name+' Â· '+name.language+(name.region?' Â· '+name.region:'')));
-      const link=element('a','Open catalogue entry â†—','bird-detail-link');link.href='species.html?group=Birds&q='+encodeURIComponent(r.scientificName)+'&v=20261004-birds-preview#search-form';detail.append(link);
+      for(const name of r.localNames||[])detail.append(element('p',name.name+' · '+name.language+(name.region?' · '+name.region:'')));
+      detail.append(recordLink(r, 'Open full record ↗', 'bird-detail-link'));
     }else{
-      detail.append(element('p',node.classification||node.rank==='family'?'Browse the recorded genera and species in this family.':'These branches share the ancestor shown at their junction. Choose a branch to look closer.'));if(node.orders?.length&&node.orders.length<=5)detail.append(element('p',node.orders.join(' Â· '),'bird-path'));
-      const list=element('div','','bird-child-list');sorted(node).forEach(child=>{const button=element('button',child.label==='Shared branch'?'Shared branch â€” '+child.orders.slice(0,3).join(' / ')+(child.orders.length>3?' / related groups':''):child.label);button.type='button';if(child.rank==='species'&&child.record.commonName)button.append(element('small',child.record.scientificName));button.addEventListener('click',()=>reveal(child));list.append(button);});detail.append(list);
+      detail.append(element('p',node.classification||node.rank==='family'?'Browse the recorded genera and species in this family.':'These branches share the ancestor shown at their junction. Choose a branch to look closer.'));if(node.orders?.length&&node.orders.length<=5)detail.append(element('p',node.orders.join(' · '),'bird-path'));
+      const list = element('div', '', 'bird-child-list');
+      for (const child of sorted(node)) {
+        const label = child.label==='Shared branch'?'Shared branch — '+child.orders.slice(0,3).join(' / ')+(child.orders.length>3?' / related groups':''):child.label;
+        if (child.record) {
+          const link = recordLink(child.record, label);
+          if (child.record.commonName) link.append(element('small', child.record.scientificName));
+          list.append(link);
+        } else {
+          const button = element('button', label);
+          button.type = 'button';
+          button.addEventListener('click', () => reveal(child));
+          list.append(button);
+        }
+      }
+      detail.append(list);
     }
   }
   function zoom(factor,x=svg.clientWidth/2,y=svg.clientHeight/2){const next=Math.max(.15,Math.min(3.5,scale*factor));tx=x-(x-tx)*next/scale;ty=y-(y-ty)*next/scale;scale=next;transform();}
@@ -79,11 +101,11 @@
     const exact=records.filter(r=>[r.scientificName,r.commonName,...(r.aliases||[]),...(r.localNames||[]).map(n=>n.name)].some(n=>normalize(n)===query));
     const matches=exact.length?exact:records.filter(r=>normalize([r.scientificName,r.commonName,...(r.aliases||[])].join(' ')).includes(query));
     if(matches.length===1){reveal([...nodes.values()].find(n=>n.record?.id===matches[0].id));announcement.textContent='Found '+matches[0].scientificName;}
-    else{detail.replaceChildren();detail.append(element('span','FIND A BIRD','bird-kicker'),element('h2',matches.length?'Choose a name.':'No matching entry.'),element('p',matches.length?'Select a name to find its branch.':'Try another common or scientific name. This catalogue is still growing.'));const list=element('div','','bird-child-list');matches.slice(0,15).forEach(r=>{const button=element('button',r.commonName||r.scientificName);button.type='button';button.addEventListener('click',()=>reveal([...nodes.values()].find(n=>n.record?.id===r.id)));list.append(button);});detail.append(list);}
+    else{detail.replaceChildren();detail.append(element('span','FIND A BIRD','bird-kicker'),element('h2',matches.length?'Choose a name.':'No matching entry.'),element('p',matches.length?'Select a name to open its full record.':'Try another common or scientific name. This catalogue is still growing.'));const list=element('div','','bird-child-list');matches.slice(0,15).forEach(r => list.append(recordLink(r)));detail.append(list);}
   });
   let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(fit,120);});
   document.querySelector('#bird-up').addEventListener('click',()=>{if(selected.parent)setView(selected.parent);});
-  document.querySelector('#bird-pending').addEventListener('click',()=>{detail.replaceChildren();detail.append(element('span','PLACEMENT PENDING','bird-kicker'),element('h2','Still to place.'),element('p','These catalogue families were not matched to a monophyletic sampled family in this source tree. Their entries remain available.'));const list=element('div','','bird-child-list');for(const id of phylogeny.unplacedIds){const n=nodes.get('pending/'+id);if(!n)continue;const b=element('button',n.label);b.type='button';b.append(element('small',n.record.taxonomy.family));b.addEventListener('click',()=>setView(n));list.append(b);}detail.append(list);});
+  document.querySelector('#bird-pending').addEventListener('click',()=>{detail.replaceChildren();detail.append(element('span','PLACEMENT PENDING','bird-kicker'),element('h2','Still to place.'),element('p','These catalogue families were not matched to a monophyletic sampled family in this source tree. Their entries remain available.'));const list=element('div','','bird-child-list');for(const id of phylogeny.unplacedIds){const n=nodes.get('pending/'+id);if(!n)continue;const b=recordLink(n.record, n.label);b.append(element('small',n.record.taxonomy.family));list.append(b);}detail.append(list);});
   Promise.all(['data/species.json','data/birds-phylogeny.json'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json();}))).then(([data,source])=>{
     phylogeny=source;records=data.records.filter(r=>r.group==='Birds');root=build(records);viewRoot=root;selected=root;coverage.textContent=records.length+' species currently in this catalogue';const names=document.querySelector('#bird-names');for(const record of records){const option=element('option');option.value=record.commonName||record.scientificName;names.append(option);}setView(nodes.get(new URL(location.href).searchParams.get('branch'))||root,'replace');
   }).catch(error=>{console.error(error);coverage.textContent='The tree could not load. Use the list browser or reload this page.';svg.setAttribute('aria-label','Bird catalogue unavailable');});

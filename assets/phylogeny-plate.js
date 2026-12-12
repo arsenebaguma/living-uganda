@@ -248,6 +248,7 @@
       panelInner.innerHTML = html;
       panel.setAttribute('data-open', 'true');
       panel.setAttribute('aria-hidden', 'false');
+      panel.inert = false;
       trigger = sourceEl || null;
       closeBtn.focus({ preventScroll: true });
     }
@@ -255,15 +256,18 @@
       if (panel.getAttribute('data-open') !== 'true') return;
       panel.setAttribute('data-open', 'false');
       panel.setAttribute('aria-hidden', 'true');
+      panel.inert = true;
       if (trigger && document.contains(trigger) && trigger.focus) trigger.focus({ preventScroll: true });
       trigger = null;
     }
 
     function speciesRow(s) {
       const common = (s.name && s.name !== s.sci) ? s.name : null;
-      return common
-        ? '<div class="sp"><b>' + esc(common) + '</b><small>' + esc(s.sci) + '</small></div>'
-        : '<div class="sp"><b><i>' + esc(s.sci) + '</i></b></div>';
+      const name = common
+        ? '<b>' + esc(common) + '</b><small>' + esc(s.sci) + '</small>'
+        : '<b><i>' + esc(s.sci) + '</i></b>';
+      if (!s.id) return '<div class="sp">' + name + '</div>';
+      return '<a class="sp" href="species-entry.html?id=' + encodeURIComponent(s.id) + '">' + name + '</a>';
     }
 
     function openFamily(n, sourceEl) {
@@ -273,10 +277,15 @@
         + '<p class="sub">' + n.count + ' recorded species' + (n.meta ? ' · ' + esc(n.meta) : '') + '</p>'
         + '<div class="rule"></div>';
       for (const item of n.items) {
-        if (item.label) html += '<div class="famhead">' + esc(item.label)
-          + (item.species.length ? ' · ' + item.species.length : '') + '</div>';
+        const isFamily = Boolean(item.label);
+        if (isFamily) {
+          html += '<details class="plate-family"' + (n.items.length === 1 ? ' open' : '') + '>'
+            + '<summary class="famhead">' + esc(item.label)
+            + (item.species.length ? ' · ' + item.species.length : '') + '</summary>';
+        }
         for (const s of item.species) html += speciesRow(s);
         if (item.note) html += '<p class="note">' + esc(item.note) + '</p>';
+        if (isFamily) html += '</details>';
       }
       if (n.note) html += '<p class="note">' + esc(n.note) + '</p>';
       openPanel(html, sourceEl);
