@@ -351,6 +351,7 @@ body .quick:hover{color:var(--sun)}
 /* Elephant history */
 #elephants{position:relative;isolation:isolate;background:var(--night);color:var(--paper);padding:clamp(52px,6vw,105px) max(6vw, var(--pad));scroll-margin-top:64px}
 #elephants img,#elephants:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#elephants img{object-position:72% 25%}
 #elephants:before{content:"";z-index:-1;background:linear-gradient(90deg,#0b0c09fa,#0b0c09d9 46%,transparent 75%)}
 #elephants small{font:600 clamp(10px,1vw,14px)/1.5 monospace;text-transform:uppercase;letter-spacing:.09em}
 #elephants>div{width:min(45vw,690px)}
@@ -371,6 +372,7 @@ body .quick:hover{color:var(--sun)}
 @media(max-width:760px){
  #elephants{padding:68vw 6vw 32px}
  #elephants img,#elephants:before{height:86vw}
+ #elephants img{object-position:87% center}
  #elephants:before{background:linear-gradient(transparent 42%,#0b0c09ed 80%,var(--night))}
  #elephants>div{width:100%}
  #elephants h2{font-size:9.5vw}
