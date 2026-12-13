@@ -1,0 +1,305 @@
+{
+  "gbif-5219404": {
+    "names": [
+      {
+        "language": "Luganda",
+        "spelling": "mpologoma",
+        "communityOrPlace": "Buganda",
+        "source": "Roscoe 1911, The Baganda, p. 139 (clan totems)"
+      },
+      {
+        "language": "Runyoro",
+        "spelling": "Entare",
+        "source": "Edrisa Ssentongo, Watchdog Uganda, 10 March 2025. Runyoro usage in the phrase “entare ya Bugahya”."
+      },
+      {
+        "language": "Acholi",
+        "spelling": "Labwor",
+        "source": "Peace Corps Acholi Phrasebook, Animals"
+      },
+      {
+        "language": "Runyankole",
+        "spelling": "Entare",
+        "source": "Runyankole language manual, animal vocabulary"
+      },
+      {
+        "language": "Acholi",
+        "spelling": "Atunya",
+        "source": "Peace Corps Acholi Phrasebook, Animals"
+      }
+    ],
+    "draft": false,
+    "photo": {
+      "src": "assets/images/webp/ishasha-lions-760.webp",
+      "alt": "Tree-climbing lions resting on branches in Ishasha, Queen Elizabeth National Park",
+      "credit": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "position": ""
+    }
+  },
+  "gbif-5220179": {
+    "names": [
+      {
+        "language": "Luganda",
+        "spelling": "Njobe",
+        "communityOrPlace": "Buganda",
+        "sourceId": "buganda-clans"
+      }
+    ],
+    "draft": false,
+    "photo": {
+      "src": "assets/images/webp/sitatunga-mayanja-male-760.webp",
+      "alt": "Male sitatunga with spiral horns standing in a wetland opening in central Uganda",
+      "credit": "Warbington & Boyce (2020)",
+      "license": "CC BY 4.0",
+      "position": ""
+    }
+  },
+  "gbif-5096598": {
+    "names": [
+      {
+        "language": "Luganda",
+        "spelling": "Nsenene",
+        "communityOrPlace": "Uganda",
+        "sourceId": "kabanyolo-host-plants"
+      },
+      {
+        "language": "Luganda",
+        "spelling": "Nseenene",
+        "communityOrPlace": "Uganda",
+        "sourceId": "luganda-variant"
+      }
+    ],
+    "draft": false,
+    "photo": {
+      "src": "assets/images/ruspolia-differens.jpg",
+      "alt": "Green nsenene feeding on grass at Kabanyolo, Uganda",
+      "credit": "Anu Valtonen",
+      "license": "CC BY 4.0",
+      "position": ""
+    }
+  },
+  "gbif-2435350": {
+    "names": [
+      {
+        "language": "Luganda",
+        "spelling": "Njovu",
+        "communityOrPlace": "Buganda",
+        "sourceId": "roscoe-1911"
+      }
+    ],
+    "draft": false,
+    "photo": {
+      "src": "assets/images/webp/elephant-queen-elizabeth-760.webp",
+      "alt": "An adult elephant and two young elephants walking through grass in Queen Elizabeth National Park",
+      "credit": "Giles Laurent (gileslaurent.com)",
+      "license": "CC BY-SA 4.0",
+      "position": ""
+    }
+  },
+  "gbif-3172574": {
+    "names": [
+      {
+        "language": "Luganda",
+        "spelling": "Kifabakazi",
+        "sourceId": "useful-trees"
+      }
+    ],
+    "draft": true,
+    "photo": {
+      "src": "assets/images/webp/african-tulip-tree-kibale-760.webp",
+      "alt": "Red-orange African tulip tree flowers and buds surrounded by green leaflets",
+      "credit": "Bernard DUPONT",
+      "license": "CC BY-SA 2.0",
+      "position": ""
+    }
+  },
+  "gbif-2480347": {
+    "names": [
+      {
+        "language": "Luganda",
+        "spelling": "Bulwe",
+        "sourceId": "aewa"
+      },
+      {
+        "language": "Ataeso",
+        "spelling": "Ekudududu",
+        "sourceId": "aewa"
+      },
+      {
+        "language": "Lusoga",
+        "spelling": "Nkumakinyumo",
+        "sourceId": "aewa"
+      }
+    ],
+    "draft": false,
+    "photo": {
+      "src": "assets/images/webp/shoebill-portrait-760.webp",
+      "alt": "Grey shoebill seen close up, showing its broad, hooked bill",
+      "credit": "Jameswasswa",
+      "license": "CC BY-SA 4.0",
+      "position": ""
+    }
+  },
+  "gbif-6358688": {
+    "names": [
+      {
+        "language": "Luganda",
+        "spelling": "Mutuba",
+        "sourceId": "trees"
+      },
+      {
+        "language": "Lugwere",
+        "spelling": "Tera",
+        "sourceId": "trees"
+      },
+      {
+        "language": "Lusoga",
+        "spelling": "Mugaire",
+        "sourceId": "trees"
+      },
+      {
+        "language": "Lusoga",
+        "spelling": "kiryanyonyi",
+        "sourceId": "trees"
+      },
+      {
+        "language": "Runyankore",
+        "spelling": "Mutooma",
+        "sourceId": "trees"
+      },
+      {
+        "language": "Runyankore",
+        "spelling": "ekitooma",
+        "sourceId": "trees"
+      }
+    ],
+    "draft": false,
+    "photo": {
+      "src": "assets/images/webp/mutuba-720.webp",
+      "alt": "Oval green leaves on the branches of a young Mutuba tree in Uganda",
+      "credit": "Nabunje Leticia",
+      "license": "CC BY-SA 4.0",
+      "position": ""
+    }
+  },
+  "gbif-5228229": {
+    "names": [
+      {
+        "language": "Luganda",
+        "spelling": "Ngaali",
+        "communityOrPlace": "Buganda",
+        "sourceId": "abc"
+      },
+      {
+        "language": "Luganda",
+        "spelling": "Ngali",
+        "communityOrPlace": "Buganda",
+        "sourceId": "roscoe"
+      },
+      {
+        "language": "Lugisu",
+        "spelling": "Ng’oli",
+        "sourceId": "uwec"
+      },
+      {
+        "language": "Lwo",
+        "spelling": "Owalo",
+        "sourceId": "uwec"
+      },
+      {
+        "language": "Lunyankole",
+        "spelling": "Entuha",
+        "sourceId": "uwec"
+      },
+      {
+        "language": "Lugbara",
+        "spelling": "Ohellu",
+        "sourceId": "uwec"
+      }
+    ],
+    "draft": false,
+    "photo": {
+      "src": "assets/images/webp/uganda-crane-760.webp",
+      "alt": "Grey crowned crane showing its crown of golden feathers",
+      "credit": "Luz D. Montero Espuela",
+      "license": "CC BY-SA 2.0",
+      "position": ""
+    }
+  },
+  "gbif-4287144": {
+    "names": [
+      {
+        "language": "Luganda",
+        "spelling": "Mamba",
+        "communityOrPlace": "Buganda",
+        "sourceId": "roscoe"
+      },
+      {
+        "language": "Lunyoro",
+        "spelling": "Mamba",
+        "sourceId": "greenwood"
+      },
+      {
+        "language": "Jonam",
+        "spelling": "Lut",
+        "sourceId": "greenwood"
+      },
+      {
+        "language": "Lango",
+        "spelling": "Lut",
+        "sourceId": "greenwood"
+      }
+    ],
+    "draft": false,
+    "photo": {
+      "src": "assets/images/webp/marbled-lungfish-760.webp",
+      "alt": "Marbled lungfish in an aquarium, with a long body and narrow paired fins",
+      "credit": "harum.koh",
+      "license": "CC BY-SA 2.0",
+      "position": "15% 58%"
+    }
+  },
+  "gbif-2441341": {
+    "names": [
+      {
+        "language": "Luganda",
+        "spelling": "Ggonya",
+        "sourceId": "uwec"
+      },
+      {
+        "language": "Lugisu",
+        "spelling": "Konya",
+        "sourceId": "uwec"
+      },
+      {
+        "language": "Lwo",
+        "spelling": "Nyange",
+        "sourceId": "uwec"
+      },
+      {
+        "language": "Lunyankole",
+        "spelling": "Gonya",
+        "sourceId": "uwec"
+      },
+      {
+        "language": "Lugbara",
+        "spelling": "Eyio",
+        "sourceId": "uwec"
+      },
+      {
+        "language": "Kiswahili",
+        "spelling": "Mamba",
+        "sourceId": "uwec"
+      }
+    ],
+    "draft": false,
+    "photo": {
+      "src": "assets/images/webp/nile-crocodile-murchison-760.webp",
+      "alt": "Nile crocodile resting on the riverbank at Murchison Falls National Park",
+      "credit": "Timothy Akolamazima",
+      "license": "CC BY-SA 4.0",
+      "position": ""
+    }
+  }
+}

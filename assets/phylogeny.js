@@ -111,6 +111,80 @@
   const images={'Birds':['atlas-bird-plate.jpg','Historical illustration of African starlings'],'Mammals':['kidepo-lion-portrait.jpg','Male lion in Kidepo, Uganda'],'Plants':['collection-botanical-art.jpg','Historical botanical illustration'],'Fish':['collection-fish-drawing.jpg','Scientific fish illustration'],'Reptiles':['collection-chameleon.jpg','Chameleon photograph'],'Amphibians':['collection-frog-reference.jpg','Tree frog reference photograph from DR Congo'],'Insects':['ruspolia-differens.jpg','Ruspolia differens in Uganda'],'Fungi':['fungi.jpg','Fungi at Kibale']};const picture=images[group];const hero=document.querySelector('#group-illustration');if(picture){hero.src='assets/images/'+picture[0];hero.alt=picture[1];document.querySelector('#group-image-caption').textContent=picture[1];}else hero.closest('figure').hidden=true;
   document.title=group+' — Branches of life | Living Uganda';document.querySelector('#group-eyebrow').textContent='UGANDA / '+group.toUpperCase();document.querySelector('#group-intro').textContent='Follow the connections. Explore '+group.toLowerCase()+' in our Uganda catalogue.';document.querySelector('#bird-search').placeholder='Find a common or scientific name';
   const PLATE_GROUPS=['Fish','Mammals','Amphibians','Birds'];
+  // Collapse only contiguous, single-order subtrees. Never join distant branches.
+  function mountOrderPlate(source, records) {
+    const byId = new Map(records.map(r => [r.id,r]));
+    const orders = new Set();
+    let tips = 0;
+    function fold(node) {
+      const members = node.ids.map(id => byId.get(id));
+      const order = members[0].taxonomy.order;
+      if (!members.every(r => r.taxonomy.order === order)) {
+        return {children:node.children.map(fold)};
+      }
+      tips++;
+      orders.add(order);
+      const families = new Map();
+      for (const r of members) {
+        const family = r.taxonomy.family || 'Family unassigned';
+        if (!families.has(family)) families.set(family,[]);
+        families.get(family).push({id:r.id,name:r.commonName,sci:r.scientificName});
+      }
+      const items = [...families].sort(([a],[b])=>a.localeCompare(b)).map(([label,species])=>({label,species}));
+      return {name:order,count:members.length,items,meta:items.length===1?'1 family':items.length+' families',
+        sample:items.slice(0,3).map(item=>item.label).join(', ')};
+    }
+    const tree = fold(source.tree);
+    const embed = document.querySelector('#plate-embed');
+    document.body.classList.add('plate-mode','order-mode');
+    embed.hidden = false;
+    const plate = document.querySelector('#plate');
+    const plot = element('div',null,'order-plot');
+    const drawing = plate.querySelector('.plate-tree');
+    drawing.before(plot);
+    plot.append(drawing);
+    document.querySelector('#plate-summary').textContent = orders.size+' orders on the tree';
+    document.querySelector('#plate-source').href = source.sourceURL;
+    const guide = element('div',null,'order-guide');
+    guide.append(element('p','Choose a branch to explore families and species.'+
+      (tips>orders.size?' Repeated orders appear on separate branches of the reference tree.':'')));
+    const input = element('input');
+    input.type='search';
+    input.placeholder='Find a species, family or order';
+    input.setAttribute('aria-label','Search '+group);
+    const matches = element('div',null,'order-results');
+    matches.hidden=true;
+    const placed = new Set(source.tree.ids);
+    const pending = element('details',null,'order-pending');
+    pending.append(element('summary',source.unplacedIds.length+' species awaiting tree placement'));
+    function link(r) {
+      const row=recordLink(r);
+      row.append(element('small',[r.commonName && r.scientificName,r.taxonomy.family,r.taxonomy.order].filter(Boolean).join(' · ')));
+      return row;
+    }
+    for (const id of source.unplacedIds) pending.append(link(byId.get(id)));
+    input.addEventListener('input',()=>{
+      const term=normalize(input.value);
+      matches.replaceChildren();
+      matches.hidden=!term;
+      if (!term) return;
+      for (const r of records) {
+        if (normalize([r.commonName,r.scientificName,r.taxonomy.order,r.taxonomy.family,...(r.aliases||[])].join(' ')).includes(term)) {
+          const row=link(r);
+          if (!placed.has(r.id)) row.append(element('small','Awaiting placement'));
+          matches.append(row);
+        }
+      }
+      if (!matches.children.length) matches.textContent='No matching records in this group.';
+    });
+    guide.append(input,matches);
+    plate.before(guide);
+    if (source.unplacedIds.length) plate.after(pending);
+    window.mountPhylogenyPlate(plate,{group,tree,noun:{one:'branch',many:'branches'},
+      layout:{sp:50,xstep:32,font:17,countFont:14,dot:4.6,labelGap:10,countGap:8},
+      summary:{note:'Numbers show species on each branch.'},alignTips:true});
+  }
+
   function startPlate(){
     const embed=document.querySelector('#plate-embed');
     document.body.classList.add('plate-mode');
@@ -139,6 +213,10 @@
   if(PLATE_GROUPS.includes(group)){startPlate();return;}
   Promise.all(['data/species.json?v=20261212-classification','data/phylogenies/'+slug+'.json?v=20261212-classification'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json();}))).then(([data,source])=>{
     phylogeny=source;records=data.records.filter(r=>r.group===group);const placedIds=new Set(source.tree.ids);source.unplacedIds=records.filter(r=>!placedIds.has(r.id)).map(r=>r.id);document.querySelector('#tree-source').href=source.sourceURL;root=build(records);viewRoot=root;selected=root;coverage.textContent=records.length+' species currently in this catalogue';document.querySelector('#bird-pending').hidden=!phylogeny.unplacedIds.length;
+    if (['Plants','Insects'].includes(group) && placedIds.size) {
+      mountOrderPlate(source,records);
+      return;
+    }
     if (group === 'Other invertebrates' || group === 'Other organisms') {
       const other = group === 'Other organisms' ? 'Other invertebrates' : 'Other organisms';
       const crosslink=element('a',other+' ↗');

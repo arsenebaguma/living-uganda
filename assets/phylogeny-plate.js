@@ -61,17 +61,23 @@
     })(rootNode);
     (function xwalk(n) { n.x = n.parent ? n.parent.x + L.xstep : 0; n.children.forEach(xwalk); })(rootNode);
 
+    if (DATA.alignTips) {
+      const depth = Math.max(...leaves.map(n=>n.depth));
+      for (const leaf of leaves) leaf.x = depth * L.xstep;
+      svg.style.height = (leaves.length * L.sp + 36) + 'px';
+    }
     /* ---------- draw ---------- */
     const branches = new Map();
     let trigger = null;
 
     (function draw(n) {
       if (n.parent) {
-        const mx = n.parent.x + (n.x - n.parent.x) * 0.5;
+        const mx = n.parent.x + (DATA.alignTips ? L.xstep : n.x - n.parent.x) * 0.5;
         const p = el('path', {
           d: 'M' + n.parent.x + ',' + n.parent.y + ' H' + mx + ' V' + n.y + ' H' + n.x,
           fill: 'none', stroke: '#5b4a33', 'stroke-width': 1.1, 'stroke-opacity': 0.85
         });
+        if (DATA.alignTips) p.setAttribute('vector-effect','non-scaling-stroke');
         g.appendChild(p);
         branches.set(n.id, p);
         if (n.gap > 0) g.appendChild(gapMark(n, mx));
@@ -159,7 +165,12 @@
       count.setAttribute('paint-order', 'stroke');
       count.setAttribute('stroke', '#efe6d2');
       count.setAttribute('stroke-width', '2.2');
-      g.appendChild(count);
+      if (DATA.alignTips) {
+        grp.appendChild(count);
+        n.mark = grp;
+        hit.setAttribute('y',n.y-22);
+        hit.setAttribute('height',44);
+      } else g.appendChild(count);
       n.right = n.x + L.labelGap + Math.max(hintWidth, w + L.countGap + count.getComputedTextLength());
       hit.setAttribute('width', Math.max(16, n.right - n.x + 6));
 
@@ -191,6 +202,18 @@
     function fit() {
       const W = svg.clientWidth, H = svg.clientHeight;
       if (!W || !H) return;
+      if (DATA.alignTips) {
+        const edge = leaves[0].x;
+        const labelWidth = Math.max(...leaves.map(n => n.right-edge));
+        const scale = Math.min(1, Math.max(.08,(W-labelWidth-24)/edge));
+        g.setAttribute('transform','translate(' + Math.max(12,(W-labelWidth-edge*scale)/2) + ',0)');
+        for (const path of branches.values()) path.setAttribute('transform','scale('+scale+',1)');
+        for (const leaf of leaves) {
+          const offset = edge*(scale-1);
+          leaf.mark.setAttribute('transform','translate('+offset+',0)');
+        }
+        return;
+      }
       const xs = leaves.map(n => n.right);
       const ys = leaves.map(n => n.y);
       const cw = Math.max(...xs), ch = Math.max(...ys) - Math.min(...ys) + 50;
@@ -254,6 +277,7 @@
 
     function openPanel(html, sourceEl) {
       panelInner.innerHTML = html;
+      panel.scrollTop = 0;
       panel.setAttribute('data-open', 'true');
       panel.setAttribute('aria-hidden', 'false');
       panel.inert = false;

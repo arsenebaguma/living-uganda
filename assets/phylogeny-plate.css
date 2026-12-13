@@ -90,3 +90,24 @@ body.plate-mode .bird-workbench .bird-bottom{display:none}
 @media(prefers-reduced-motion:reduce){
   .plate-panel{transition:none}
 }
+
+.order-mode .plate{height:auto;min-height:0;padding:0}
+.order-mode .order-plot{overflow:auto;max-height:74svh;scrollbar-color:#a88700 #e9dec5}
+.order-mode .plate-tree{display:block;position:static;width:100%;max-height:none}
+.order-mode .plate-list,.order-mode .plate-hint{display:none}
+.order-mode .plate-legend{position:static;display:block;padding:12px 5%;font-size:13px}
+.order-mode .plate-panel{position:fixed;z-index:2000;width:min(100%,420px);overflow-wrap:anywhere}
+.order-mode .plate-close{position:sticky;top:0;float:right;background:#f4ecd9;min-width:44px;min-height:44px;z-index:2}
+.order-mode .plate-family summary{min-height:44px;font-size:17px}
+.order-mode .plate-panel .sp{font-size:16px}
+.order-guide,.order-pending{padding:16px 5%;border-block:1px solid #cdbd9d;color:#342713;font:16px/1.45 system-ui}
+.order-guide p{margin:0 0 12px;max-width:68ch}
+.order-guide input{border:1px solid #907b53;background:#fffaf0;color:#211907;padding:12px;width:min(100%,460px);font:16px system-ui}
+.order-results{max-height:38vh;overflow:auto}
+.order-pending summary{cursor:pointer;padding:8px 0}
+.order-results a,.order-pending a{display:block;color:inherit;border-top:1px solid #cdbd9d;padding:12px 0;overflow-wrap:anywhere}
+.order-guide small,.order-pending small{display:block}
+.order-mode .plate-strip{padding:14px 5%}
+.order-mode .plate-strip-links{margin:0}
+.order-mode .plate-tree .familymark{cursor:pointer}
+@media(max-width:760px){.order-mode .plate-tip{display:none!important}}

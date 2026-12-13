@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="assets/story.css">
 <link rel="stylesheet" href="assets/species-entry.css?v=20261212-wetlands">
 <link rel="stylesheet" href="assets/print.css" media="print">
-</head>
+<link rel="stylesheet" href="assets/familiar.css?v=1"><link rel="stylesheet" href="assets/chapters.css?v=record4"></head>
 <body class="story-home entry-page">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><i></i></div>
@@ -70,8 +70,9 @@
 
 <nav class="rail" aria-label="Record sections">
   <a href="#overview" data-rail="overview"><span>00 · Opening</span></a>
-  <a href="#status" data-rail="status"><span>01 · Status</span></a>
-  <a href="#record" data-rail="record"><span>02 · The species</span></a>
+  <a href="#record" data-rail="record"><span>01 · The species</span></a>
+  <a href="#status" data-rail="status"><span>02 · Status</span></a>
+
   <a href="#group" data-rail="group"><span>03 · The group</span></a>
   <a href="#names" data-rail="names"><span>04 · Names</span></a>
   <a href="#stories" data-rail="stories"><span>05 · Stories</span></a>
@@ -109,22 +110,53 @@
       <p class="hero-status" id="hero-status"></p>
       <p class="hero-lede" id="hero-lede" hidden></p>
       <p class="purpose" id="hero-standfirst"></p>
-      <a class="pill pill--lt" href="#record"><span>Read the record</span><i aria-hidden="true">↓</i></a>
+      <a class="pill pill--lt" href="#record"><span>Meet the species</span><i aria-hidden="true">↓</i></a>
       <dl class="hero-labels" id="hero-labels" hidden></dl>
     </div>
   </div>
 
   <div class="hero-foot">
     <dl class="hero-stats" id="hero-stats"></dl>
-    <p class="credit" id="hero-credit"></p>
+    <div class="credit" id="hero-credit"></div>
     <a class="scroll-cue" href="#record"><span class="k">Scroll</span><i aria-hidden="true"></i></a>
   </div>
 </section>
 
-<!-- =============================================================== 01 · STATUS -->
-<section class="sec sec--paper" id="status" data-section="01 · Status">
+<!-- ========================================================== 01 · THE SPECIES -->
+<section class="sec sec--night" id="record" data-section="01 · The species">
   <div class="sec-head">
     <span class="sec-num">01</span>
+    <span class="sec-name" id="record-section-name">The species</span>
+    <span class="sec-meta" id="record-meta"></span>
+  </div>
+  <div class="entry-split">
+    <div class="entry-copy" data-reveal>
+      <h2 class="d2" id="record-head"></h2>
+      <p class="lead" id="record-lead"></p>
+      <details class="chapter-fold"><summary>Habitat &amp; classification</summary><p class="fine" id="record-status"></p>
+      <dl class="entry-facts" id="record-facts"></dl>
+      <div class="kin" id="record-kin">
+        <span class="k">Placement</span>
+        <p id="record-kin-text"></p>
+        <p class="kin-links" id="record-kin-links"></p>
+      </div>
+      </details><a class="textlink" href="#status"><span>How is it doing in Uganda?</span><i aria-hidden="true">&darr;</i></a><a class="textlink" href="#sources"><span>Where this comes from</span><i aria-hidden="true">↗</i></a>
+    </div>
+    <figure class="media entry-portrait" data-reveal id="record-figure">
+      <img id="record-image" loading="lazy" alt="">
+      <figcaption id="record-caption"><span class="k visual-label">Visual record</span><div id="record-caption-text"></div></figcaption>
+      <p class="empty-slot empty-slot--visual" id="record-empty" hidden>
+        <span class="k">No visual record yet</span>
+        <span>No cleared visual record for this species has been added yet.</span>
+      </p>
+    </figure>
+  </div>
+</section>
+
+<!-- =============================================================== 02 · STATUS -->
+<section class="sec sec--paper" id="status" data-section="02 · Status">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
     <span class="sec-name">Status</span>
     <span class="sec-meta" id="status-meta"></span>
   </div>
@@ -140,37 +172,6 @@
   </div>
   <p class="global-context" id="global-context"></p>
   <p class="fine" id="status-note"></p>
-</section>
-
-<!-- ========================================================== 02 · THE SPECIES -->
-<section class="sec sec--night" id="record" data-section="02 · The species">
-  <div class="sec-head">
-    <span class="sec-num">02</span>
-    <span class="sec-name" id="record-section-name">The species</span>
-    <span class="sec-meta" id="record-meta"></span>
-  </div>
-  <div class="entry-split">
-    <div class="entry-copy" data-reveal>
-      <h2 class="d2" id="record-head"></h2>
-      <p class="lead" id="record-lead"></p>
-      <p class="fine" id="record-status"></p>
-      <dl class="entry-facts" id="record-facts"></dl>
-      <div class="kin" id="record-kin">
-        <span class="k">Placement</span>
-        <p id="record-kin-text"></p>
-        <p class="kin-links" id="record-kin-links"></p>
-      </div>
-      <a class="textlink" href="#sources"><span>Where this comes from</span><i aria-hidden="true">↗</i></a>
-    </div>
-    <figure class="media entry-portrait" data-reveal id="record-figure">
-      <img id="record-image" loading="lazy" alt="">
-      <figcaption id="record-caption"><span class="k visual-label">Visual record</span><span id="record-caption-text"></span></figcaption>
-      <p class="empty-slot empty-slot--visual" id="record-empty" hidden>
-        <span class="k">No visual record yet</span>
-        <span>No cleared visual record for this species has been added yet.</span>
-      </p>
-    </figure>
-  </div>
 </section>
 
 <!-- =========================================================== 03 · THE GROUP -->
@@ -228,12 +229,10 @@
   </div>
   <div class="entry-sources-grid">
     <div data-reveal>
-      <p class="completeness" id="completeness"></p>
+      
       <h2 class="d2" id="sources-head"></h2>
-      <p class="body">What the catalogue itself holds: the name it was filed under,
-        the places and dates of the observations behind it, and the sources
-        those observations come from.</p>
-      <ul class="entry-sources-list" id="sources-list"></ul>
+      
+      <details class="chapter-fold"><summary>Read the sources</summary><ul class="entry-sources-list" id="sources-list"></ul></details>
       <figure class="map-inset" id="map-inset" data-reveal style="--d:120ms">
         <img id="map-image" alt="">
         <figcaption id="map-caption"></figcaption>
@@ -241,8 +240,8 @@
       </figure>
     </div>
     <div data-reveal style="--d:120ms">
-      <span class="k">The catalogue record</span>
-      <dl class="entry-rows" id="sources-rows"></dl>
+      <details class="chapter-fold"><summary>Catalogue details</summary><p class="completeness" id="completeness"></p>
+      <dl class="entry-rows" id="sources-rows"></dl></details>
     </div>
   </div>
   <div class="study-links entry-next" id="entry-next" data-reveal></div>
@@ -275,6 +274,6 @@
 
 <script src="assets/experience.js"></script>
 <script src="assets/story.js"></script>
-<script src="assets/species-entry.js?v=20261212-classification"></script>
+<script src="assets/uganda-names.js?v=languages3"></script><script src="assets/species-entry.js?v=record4"></script>
 </body>
 </html>

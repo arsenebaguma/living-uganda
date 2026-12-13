@@ -192,7 +192,11 @@
       { label: 'Occurrence', value: (r.establishment || []).join(' / ') || 'Not stated' }
     ];
   };  function creditNode(parent, img) {
-    parent.append(document.createTextNode((img.caption ? img.caption + ' · ' : '') + imageLabel(img, 'Photograph') + ' · '));
+    if (img.caption) parent.append(document.createTextNode(img.caption + ' · '));
+    const credits = el('details','photo-info');
+    credits.append(el('summary',null,'Image credit'));
+    parent.append(credits);
+    parent = credits;
     if (img.credit) parent.append(document.createTextNode(img.credit + ' · '));
     if (img.license) {
       const a = el('a', null, img.license);
@@ -207,16 +211,111 @@
   }
   const factRow = (label, text) => { const d = el('div'); d.append(el('dt', null, label), el('dd', null, text)); return d; };
 
+  function illustrateLion(account) {
+    document.body.classList.add('lion-page');
+
+    const opening = el('img','lion-dissolve');
+    opening.alt = '';
+    applySources(opening, account.hero.src);
+    const frame = el('div','lion-frame');
+    const image = $('#record-image');
+    image.before(frame);
+    frame.append(image,opening);
+
+    const archive = el('figure','lion-print');
+    const print = el('img');
+    print.alt = 'A lion, lioness and cubs in a historical mezzotint';
+    print.loading = 'lazy';
+    applySources(print,'assets/images/lion/plate-lioness.jpg');
+    archive.append(print,el('figcaption',null,'Tower of London · Mezzotint by G. Duwe after G. Graham · Wellcome Collection · CC BY 4.0'));
+    $('#stories-head').after(archive);
+
+    const rows = $('.qa-estimates');
+    const estimates = account.status.uganda.population.estimates;
+    const positions = {'Murchison Falls National Park':[261.7,233.3],
+      'Queen Elizabeth Conservation Area':[79.7,481.1],'Kidepo Valley National Park':[458.9,66.3]};
+    if (!rows || estimates.some(e => !positions[e.area])) return;
+    const board = el('div','lion-board');
+    const map = el('figure','lion-map');
+    const plot = el('div','lion-plot');
+    const marker = el('span','lion-marker');
+    const mapImage = el('img');
+    mapImage.src = account.map.src;
+    mapImage.alt = account.map.alt;
+    plot.append(mapImage,marker);
+    map.append(plot,el('figcaption',null,account.map.caption));
+    const controls = el('div','lion-controls');
+    controls.append(el('h3',null,'How many lions?'),el('p',null,'2022 estimates · Lions aged one year and older'));
+    const panel = el('div','lion-reading');
+    panel.setAttribute('aria-live','polite');
+    const buttons = [];
+    const peak = Math.max(...estimates.map(e => e.value));
+    const original = [...rows.children];
+    function select(index) {
+      const estimate = estimates[index];
+      const [x,y] = positions[estimate.area];
+      marker.style.left = (100*x/620)+'%';
+      marker.style.top = (100*y/700)+'%';
+      buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i === index)));
+      panel.replaceChildren(original[index].lastElementChild.cloneNode(true));
+    }
+    estimates.forEach((estimate,i) => {
+      const button = el('button','lion-choice');
+      button.type = 'button';
+      button.append(el('span',null,estimate.area),el('b',null,String(estimate.value)));
+      button.style.setProperty('--share',(100*estimate.value/peak)+'%');
+      button.addEventListener('click',() => select(i));
+      controls.append(button);
+      buttons.push(button);
+    });
+    controls.append(panel);
+    board.append(map,controls);
+    const question = rows.closest('.qa');
+    question.classList.add('lion-surveys');
+    rows.before(board);
+    rows.classList.add('lion-paper');
+    $('#map-inset').hidden = true;
+    select(0);
+  }
+
+  function arrangeChapters() {
+    const questions = $('#status-qa');
+    const gaps = [...questions.querySelectorAll('.qa')].filter(row => row.querySelector('.qa-empty'));
+    if (gaps.length) {
+      const more = el('details', 'chapter-fold gaps');
+      more.append(el('summary', null, 'Gaps in the Uganda record'));
+      for (const row of gaps) {
+        row.removeAttribute('data-reveal');
+        more.append(row);
+      }
+      questions.append(more);
+    }
+    for (const [section, content] of [['stories','stories-list'], ['group','group-wall']]) {
+      if (!document.getElementById(content).childElementCount) {
+        document.getElementById(section).hidden = true;
+        document.querySelector('[data-rail="' + section + '"]').hidden = true;
+      }
+    }
+    const first = $('#status-qa > .qa:first-child .qa-word--bad');
+    if (first) first.closest('.qa').after($('#iucn-scale'));
+    const references = $('#sources-list');
+    if (!references.children.length) references.closest('details').hidden = true;
+    if (location.hash === '#sources-list') references.closest('details').open = true;
+  }
+
   function paint(r, account, all) {
-    const name = r.commonName || r.scientificName;
+    const names=UgandaNames.combine(r,account);
+    const query=params.get('name');
+    const {title, common, local}=UgandaNames.heading(r,names,query);
+    const name = common || title;
     const t = r.taxonomy || {};
     const kind = speciesKind(r);
     const copy = SPECIES_COPY[kind];
     const displayGroup = t.class === 'Dipneusti' ? 'Fish' : r.group;
     const sectionName = kind === 'animal' && Object.hasOwn(ANIMAL_LABELS, displayGroup) ? ANIMAL_LABELS[displayGroup] : copy.label;
     $('#record-section-name').textContent = sectionName;
-    $('#record').dataset.section = '02 · ' + sectionName;
-    $('[data-rail="record"] span').textContent = '02 · ' + sectionName;
+    $('#record').dataset.section = '01 · ' + sectionName;
+    $('[data-rail="record"] span').textContent = '01 · ' + sectionName;
     const sources = account?.sources?.length ? account.sources : (r.evidence || []).map(e => ({ label: evidenceLine(e) }));
     const sourcesById = new Map(sources.filter(s => s.id).map(s => [s.id, s]));
     const sourceLink = (source, reference) => {
@@ -226,18 +325,23 @@
       link.href = source.url;
       return link;
     };
-    const appendSource = (parent, entry, cls = 'qa-source') => {
+    const appendSource = (parent, entry) => {
       const source = sourcesById.get(entry.sourceId) || (entry.source ? { label: entry.source } : null);
       if (!source) return;
-      const line = el('p', cls);
-      line.append(sourceLink(source, entry.reference));
+      const number = sources.indexOf(source) + 1;
+      const line = el('details', 'inline-reference');
+      const toggle = el('summary', null, number ? 'Source ' + number : 'Source');
+      toggle.setAttribute('aria-label', toggle.textContent + ' — ' + source.label);
+      const citation = el('div');
+      citation.append(sourceLink(source, entry.reference));
+      line.append(toggle, citation);
       parent.append(line);
     };
     /* The final template carries no placeholder photography. Images come only
        from the record's own cleared material. */
     const figures = (account?.figures || []).filter(f => f && f.src);
 
-    document.title = name + ' (' + r.scientificName + ') | Living Uganda';
+    document.title = name + (name===r.scientificName?'':' (' + r.scientificName + ')') + ' | Living Uganda';
     const self = location.origin + location.pathname + '?id=' + encodeURIComponent(id);
     const canon = document.querySelector('link[rel="canonical"]'); if (canon) canon.href = self;
     const ogUrl = document.querySelector('meta[property="og:url"]'); if (ogUrl) ogUrl.content = self;
@@ -250,7 +354,22 @@
     const heroName = $('#hero-name');
     heroName.textContent = name;
     if (name.length > 15) heroName.closest('.hero-title').classList.add('is-long');
-    $('#hero-scientific').textContent = r.commonName ? r.scientificName : '';
+    const scientific=$('#hero-scientific');
+    scientific.textContent=name!==r.scientificName ? r.scientificName : '';
+    if(local){
+      heroName.dataset.local='';
+      heroName.style.setProperty('--fit', (138 / name.length)+'cqw');
+      scientific.classList.add('hero-scientific');
+      const strip=el('a','familiar-names');
+      strip.href='#names';
+      for(const n of UgandaNames.preview(names,query)){
+        const line=el('span','local-pair');
+        line.append(el('b',null,n.spelling),el('small',null,n.languages.join(' / ')));
+        strip.append(line);
+      }
+      strip.append(el('small','name-arrow','All names ↓'));
+      scientific.after(strip);
+    }
 
     const standfirst = $('#hero-standfirst');
     standfirst.textContent = account?.standfirst || '';
@@ -315,7 +434,7 @@
     const ugThreats = ug.threats || { state: 'not_recorded' };
     const glAssess = gl.assessment || { state: 'not_recorded' };
 
-    setRich($('#status-head'), account?.heads?.status || 'WHERE IT STANDS.');
+    setRich($('#status-head'), 'IN <em>UGANDA.</em>');
     document.getElementById('status-meta').textContent = '';
 
     const qa = $('#status-qa');
@@ -345,15 +464,15 @@
       wrap.append(gloss);
       if (ugAssess.note) wrap.append(el('p', 'qa-gloss', ugAssess.note));
       appendSource(wrap, ugAssess);
-      qaBlock('How close is it to disappearing in Uganda?', wrap);
+      qaBlock('Risk of extinction', wrap);
     } else {
-      qaBlock('How close is it to disappearing in Uganda?',
+      qaBlock('Risk of extinction',
         empty('No Uganda assessment recorded yet.',
           'No Living Uganda source has been added for a Ugandan assessment of this species.'));
     }
 
     /* 2 · survey evidence and estimates, within their reported scope */
-    const populationQuestion = kind === 'animal' ? 'How many are known in Uganda?' : 'What have surveys found in Uganda?';
+    const populationQuestion = kind === 'animal' ? 'Population surveys' : 'What have surveys found in Uganda?';
     if (estimates.length || survey) {
       const wrap = el('div');
       if (survey) {
@@ -411,9 +530,9 @@
       const wrap = el('div');
       wrap.append(el('p', 'qa-text', ugThreats.text));
       appendSource(wrap, ugThreats);
-      qaBlock('What pressures have been documented in Uganda?', wrap);
+      qaBlock('Threats', wrap);
     } else {
-      qaBlock('What pressures have been documented in Uganda?',
+      qaBlock('Threats',
         empty('No Uganda-specific pressures have been added yet.',
           'No sourced account of the pressures on this species in Uganda has been added.'));
     }
@@ -574,10 +693,11 @@
       stories.forEach((story, i) => {
         const art = el('article', 'entry-story'); art.dataset.reveal = '';
         art.append(el('span', 'entry-story-no', String(i + 1).padStart(2, '0')));
-        const body = el('div');
-        body.append(el('h3', null, story.title || ''));
+        const body = el('details', 'chapter-story');
+        body.open = i === 0;
+        body.append(el('summary', null, story.title || 'Story ' + (i + 1)));
         (story.text || '').split('\n\n').filter(Boolean).forEach(p => body.append(el('p', null, p)));
-        appendSource(body, story, 'src');
+        appendSource(body, story);
         art.append(body);
         storiesList.append(art);
         const fig = figures[story.figureIndex];
@@ -621,60 +741,72 @@
     });
 
     /* --------------------------------------------------------------- names */
-    const names = account?.names || [];
-    const pending = account?.pending || [];
-    setRich($('#names-head'), account?.heads?.names || 'WHAT IT IS CALLED.');
-    $('#names-lead').textContent = account?.namesLead
-      || (names.length
-        ? 'A name is published only with its language, its place and its source.'
-        : 'No local name has been added to this record yet.');
-    const languageCount = new Set(names.map(n => n.language).filter(Boolean)).size;
-    $('#names-meta').textContent = languageCount
-      ? languageCount + (languageCount === 1 ? ' language' : ' languages') + ' sourced'
-      : 'Awaiting a sourced name';
-    const nameList = $('#names-list');
-    nameList.replaceChildren();
-    const row = (display, language, source, cls) => {
-      const d = el('div', 'entry-name-row' + (cls ? ' ' + cls : ''));
-      const citation = el('span', 'src');
-      citation.append(source || '—');
-      d.append(el('span', 'name', display), el('span', 'lang', language), citation);
-      return d;
-    };
-    if (r.commonName && !names.some(n => (n.spelling || n.name || '').toLowerCase() === r.commonName.toLowerCase())) {
-      const citation = sourcesById.get(account?.commonNameSourceId) || r.nameReference;
-      nameList.append(row(r.commonName, 'English · catalogue', citation ? sourceLink(citation) : 'GBIF vernacular name'));
-    }
-    /* Local names follow the standard schema: language, spelling, community or
-       place, source, uncertainty, notes, permission. Nothing is inferred. */
-    names.forEach(n => {
-      const display = n.spelling || n.name || '';
-      const where = [n.language, n.communityOrPlace || n.region].filter(Boolean).join(' · ');
-      const bits = [];
-      if (n.source) bits.push(n.source);
-      if (n.uncertainty) bits.push('uncertainty: ' + n.uncertainty);
-      if (n.notes) bits.push(n.notes);
-      if (n.permission) bits.push('permission: ' + n.permission);
-      const source = sourcesById.get(n.sourceId);
-      const entry = row(display, where, source ? sourceLink(source, n.reference) : bits.join(' — '));
-      if (source && bits.length) entry.lastElementChild.append(' — ' + bits.join(' — '));
-      nameList.append(entry);
-    });
-    pending.forEach(lang => nameList.append(row('not yet sourced', lang, '—', 'pending')));
-    document.getElementById('names-note').textContent = account?.namesNote
-      || 'Names will appear here only with their language, place and source.';
+    setRich($('#names-head'),'NAMES ACROSS UGANDA.');
+    const languageCount=new Set(names.map(n=>n.language)).size;
+    $('#names-meta').textContent=languageCount ? languageCount+(languageCount===1?' language':' languages') : 'Local names';
+    $('#names-lead').textContent=names.length ? '' : 'No local name recorded here yet.';
+    const namesGrid=$('#names-list');
+    namesGrid.replaceChildren();
 
+    function addName(parent,n){
+      const details=el('details','name-proof');
+      const summary=el('summary');
+      summary.append(el('b',null,n.spelling));
+      const citation=el('p');
+      const source=sourcesById.get(n.sourceId);
+      if(source) citation.append(sourceLink(source,n.reference));
+      else if(n.sourceUrl && /^https?:/.test(n.sourceUrl)) citation.append(sourceLink({url:n.sourceUrl,label:n.source || 'Source'}));
+      else citation.textContent=n.source || 'Source in record';
+      details.append(summary,citation);
+      for(const text of [n.notes,n.uncertainty,n.permission]){
+        if(text)details.append(el('p',null,text));
+      }
+      parent.append(details);
+    }
+    const directory = new Map();
+    for (const [area, languages] of Object.entries(UgandaNames.guide)) {
+      for (const language of languages) directory.set(language, area);
+    }
+    for (const n of names) if (!directory.has(n.language)) directory.set(n.language, '');
+    const languages = el('div','name-regions');
+    // Show documented entries first, preserving the regional order within each set.
+    const ordered = [...directory].sort(([a],[b]) =>
+      Number(names.some(n => n.language === b)) - Number(names.some(n => n.language === a)));
+    for (const [language,area] of ordered) {
+      const block = el('div','name-region');
+      const entries = names.filter(n => n.language === language);
+      const title = el('h4',null,language);
+      if (area && area !== language) title.append(el('small','language-area',area));
+      block.append(title);
+      if (entries.length) entries.forEach(n => addName(block,n));
+      else block.append(el('span','name-gap','—'));
+      languages.append(block);
+    }
+    const known = el('div','name-regions documented');
+    for (const item of [...languages.children]) {
+      if (item.querySelector('.name-proof')) known.append(item);
+    }
+    if (known.children.length) namesGrid.append(known);
+    if (languages.children.length) {
+      languages.classList.add('pending');
+      namesGrid.append(el('h3','names-label',known.children.length ? 'Other languages' : 'By language'),languages);
+    }
+    $('#names-note').textContent = 'A dash marks a name still to be documented. Languages can span several regions.';
+    $('#names-meta').textContent = languageCount ? 'Names recorded in ' + languageCount + (languageCount === 1 ? ' language' : ' languages') : 'Local names';
+    
     /* ------------------------------------------------------------- sources */
     $('#sources-meta').textContent = sources.length + (sources.length === 1 ? ' source' : ' sources');
-    setRich($('#sources-head'), account?.heads?.sources || 'WHERE THIS COMES FROM.');
+    setRich($('#sources-head'), 'THE <em>EVIDENCE.</em>');
     const srcList = $('#sources-list');
     srcList.replaceChildren();
-    sources.forEach(s => {
+    sources.forEach((s, index) => {
       const li = el('li');
+      li.dataset.number = index + 1;
       li.append(sourceLink(s));
       if (s.note) li.append(el('span', 'note', s.note));
       srcList.append(li);
     });
+    srcList.closest('details').querySelector('summary').textContent = 'Sources (' + sources.length + ')';
     const rows = $('#sources-rows');
     rows.replaceChildren();
     rows.append(factRow('Classification', ['kingdom', 'phylum', 'class', 'order', 'family', 'genus'].map(k => t[k]).filter(Boolean).join(' · ')));
@@ -686,7 +818,7 @@
     const obsCount = (r.evidence || []).reduce((n, e) => n + (e.observationRows || 0), 0);
     const held = [r.review === 'GBIF strict name match' ? 'a name matched to GBIF' : 'a catalogue name'];
     if (obsCount) held.push(obsCount + ' historical observation' + (obsCount === 1 ? '' : 's'));
-    if (account?.names?.length) held.push(account.names.length + ' local name' + (account.names.length === 1 ? '' : 's'));
+    if (names.length) held.push(names.length + ' local name' + (names.length === 1 ? '' : 's'));
     if (habitat) held.push('habitat notes');
     if (account?.stories?.length) held.push(account.stories.length + ' stor' + (account.stories.length === 1 ? 'y' : 'ies'));
     if (ugCode) held.push('a Uganda assessment');
@@ -697,7 +829,7 @@
     const missing = [];
     if (!ugCode) missing.push('a Uganda assessment');
     if (!estimates.length && !survey) missing.push(kind === 'animal' ? 'a population estimate' : 'a survey summary');
-    if (!account?.names?.length) missing.push('local names');
+    if (!names.length) missing.push('local names');
     if (!habitat) missing.push('habitat notes');
     if (!account?.stories?.length) missing.push('stories');
     if (!plotted.length && !surveyMap?.src) missing.push('a mappable locality');
@@ -759,12 +891,14 @@
     fetch('data/webp.json?v=20261212-accounts-wetlands').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(m => { WEBP = m; }),
     fetch('data/accounts/index.json?v=20261212-accounts-wetlands').then(r => (r.ok ? r.json() : { accounts: [] })).catch(() => ({ accounts: [] }))
       .then(idx => (idx.accounts || []).includes(id)
-        ? fetch('data/accounts/' + id + '.json?v=20261212-accounts-wetlands').then(r => (r.ok ? r.json() : null)).catch(() => null)
+        ? fetch('data/accounts/' + id + '.json?v=languages3').then(r => (r.ok ? r.json() : null)).catch(() => null)
         : null)
   ]).then(([spec, , account]) => {
     const record = (spec.records || []).find(x => x.id === id);
     if (!record) return fail('There is no record with that identifier in the catalogue. It may have been renamed; search the catalogue for the species instead.');
     paint(record, account, spec.records);
+    arrangeChapters();
+    if (record.id === 'gbif-5219404' && account) illustrateLion(account);
     revealNew();
   }).catch(() => fail('The catalogue could not be loaded. Reload the page, or open the species catalogue to search again.'));
 })();

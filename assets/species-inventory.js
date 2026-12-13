@@ -12,33 +12,33 @@
   const queryText=()=>search.value.trim();
   const perPage=()=>queryText()?4:24;
   const motion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
-  // Record summaries: what the catalogue actually knows, and how it knows it.
-  const SOURCES={nbdb:'NBDB',griis:'GRIIS',mukono:'Mukono','ayago-2016':'Ayago 2016'};
-  const sourceName=id=>SOURCES[id]||String(id||'').replace(/[-_]+/g,' ').replace(/(^|\s)[a-z]/g,c=>c.toUpperCase());
-  const placeIn=r=>String(r.distribution||'').replace(/^Uganda:\s*/,'').split(/\.\s/)[0].split(',').map(s=>s.trim()).filter(s=>s&&!/^uganda$/i.test(s)).join(', ');
-  const pathOf=r=>{const t=r.taxonomy||{};return [t.order||t.class,t.family,t.genus].filter(Boolean).join(' · ');};
-  function provenance(r){
-    const ev=r.evidence||[], rows=ev.reduce((n,e)=>n+(e.observationRows||0),0), years=[];
-    ev.forEach(e=>(e.yearRange||[]).forEach(y=>years.push(y)));
-    const span=years.length?(Math.min(...years)===Math.max(...years)?String(Math.min(...years)):Math.min(...years)+'–'+Math.max(...years)):'';
-    const names=[...new Set(ev.map(e=>e.sourceLabel||sourceName(e.sourceId)))], bits=[];
-    if(rows)bits.push(rows+(rows===1?' observation':' observations'));
-    if(span)bits.push(span);
-    if(names.length)bits.push(names.join(' · '));
-    return bits.join(' · ');
-  }
   function entryCard(r){
-    const card=el('article','','inventory-card');
-    card.append(el('span',(r.taxonomy?.class==='Dipneusti'?'Lungfish':r.group)+' / '+r.rank,'eyebrow'),el('h3',r.commonName||r.scientificName));
-    if(r.commonName)card.append(el('p',r.scientificName,'inventory-name'));
-    if(r.description)card.append(el('p',r.description));
-    const path=pathOf(r);if(path)card.append(el('p',path,'inventory-path'));
-    const place=placeIn(r);if(place)card.append(el('p','Uganda: '+place,'inventory-place'));
-    const prov=provenance(r);if(prov)card.append(el('p',prov,'inventory-provenance'));
-    const link=el('a','Full record ↗','inventory-open');link.href='species-entry.html?id='+encodeURIComponent(r.id);
-    card.append(link);
+    const card=el('article','','inventory-card name-card');
+    const {title,common,local}=UgandaNames.heading(r,r.names,queryText());
+    const item=r.supplement;
+    if(item?.photo){
+      const photo=item.photo;
+      const figure=el('figure','','match-photo');
+      const img=el('img');
+      img.src=photo.src;img.alt=photo.alt;img.loading='lazy';
+      if(photo.position)img.style.objectPosition=photo.position;
+      img.addEventListener('error',()=>figure.remove(),{once:true});
+      figure.append(img,el('figcaption',[photo.credit,photo.license].filter(Boolean).join(' · ')));
+      card.append(figure);
+    }
+    const copy=el('div','','match-copy');
+    const label=[local?.languages.join(' / ') || r.group,item?.draft?'Draft':''].filter(Boolean).join(' · ');
+    copy.append(el('span',label,'eyebrow'),el('h3',title));
+    if(common)copy.append(el('p',common,'match-common'));
+    if(title!==r.scientificName)copy.append(el('p',r.scientificName,'inventory-name'));
+    const link=el('a','Full record ↗','inventory-open');
+    link.href='species-entry.html?id='+encodeURIComponent(r.id);
+    if(local && UgandaNames.key(local.spelling)===UgandaNames.key(queryText()))link.href+='&name='+encodeURIComponent(local.spelling);
+    copy.append(link);
+    card.append(copy);
     return card;
-  }  // The answer belongs under the search field: scroll only when it is not already in reach.
+  }
+  // The answer belongs under the search field: scroll only when it is not already in reach.
   function revealReply(){const top=form.getBoundingClientRect().top;if(top>=100&&innerHeight-top>360)return;form.scrollIntoView({block:'start',behavior:motion()});}
   function choose(node) {selected=node;limit=perPage();render();(queryText()?reply:results).scrollIntoView({block:'start',behavior:motion()});}
   function branch(node, autoOpen=false) {
@@ -73,7 +73,7 @@
     if(answer!==searching){searching=answer;limit=perPage();}
     const query=normalise(search.value), tokens=query.split(' ').filter(Boolean), ids=selected?new Set(selected.ids):null;
     const eligible=records.filter(r=>(group==='All'||r.group===group)&&(!ids||ids.has(r.id)));
-    const exact=query?eligible.filter(r=>[r.scientificName,r.commonName,...(r.aliases||[]),...(r.localNames||[]).map(n=>n.name)].some(name=>normalise(name)===query)):[];
+    const exact=query?eligible.filter(r=>[r.scientificName,r.commonName,...(r.aliases||[]),...r.names.map(n=>n.spelling)].some(name=>normalise(name)===query)):[];
     const matches=exact.length?exact:eligible.filter(r=>tokens.every(t=>r.searchText.includes(t)));
     const browsing=!query&&!selected, total=matches.length, host=searching?replyResults:results, pager=searching?replyMore:more;
     reply.hidden=!searching;
@@ -117,9 +117,16 @@
   addEventListener('load',alignInitialGroupAnchor);
   addEventListener('hashchange',()=>{anchorInterrupted=false;alignInitialGroupAnchor();});
   count.textContent='Loading species inventory…';
-  fetch('data/species.json?v=20261212-classification').then(response=>{if(!response.ok)throw Error('Inventory unavailable');return response.json();}).then(data=>{
+  Promise.all([fetch('data/species.json?v=20261212-classification').then(response=>{if(!response.ok)throw Error('Inventory unavailable');return response.json();}),
+    fetch('data/name-index.json?v=languages3').then(res=>res.ok?res.json():{}).catch(()=>({}))
+  ]).then(([data,index])=>{
     if(data.schemaVersion!==1||!Array.isArray(data.records))throw Error('Invalid inventory');
-    records=data.records.map(r=>({...r,searchText:normalise([r.scientificName,r.commonName,r.group,...Object.values(r.taxonomy||{}),...(r.aliases||[]),...(r.localNames||[]).flatMap(n=>[n.name,n.language,n.region])].join(' '))}));
+    records=data.records.map(r=>{
+      const supplement=index[r.id];
+      const names=UgandaNames.combine(r,supplement);
+      const searchText=normalise([r.scientificName,r.commonName,UgandaNames.heading(r,names).common,r.group,...Object.values(r.taxonomy||{}),...(r.aliases||[]),...names.flatMap(n=>[n.spelling,n.language,n.region])].join(' '));
+      return {...r,names,supplement,searchText};
+    });
     hierarchy=ClassificationTree.build(records);
     [...new Set(records.map(r=>r.group))].filter(g=>!filters.some(b=>b.dataset.filter===g)).forEach(g=>{const button=el('button',g,'filter');button.type='button';button.dataset.filter=g;document.querySelector('.filters').append(button);filters.push(button);bindFilter(button);});
     const requestedGroup=new URLSearchParams(location.search).get('group');

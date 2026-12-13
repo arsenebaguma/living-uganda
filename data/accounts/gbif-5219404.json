@@ -124,6 +124,30 @@
       "uncertainty": "",
       "notes": "The source gives it as a clan totem name.",
       "permission": ""
+    },
+    {
+      "language": "Runyoro",
+      "spelling": "Entare",
+      "source": "Edrisa Ssentongo, Watchdog Uganda, 10 March 2025. Runyoro usage in the phrase “entare ya Bugahya”.",
+      "sourceUrl": "https://www.watchdoguganda.com/news/20250310/178923/kikuube-rdc-urges-christians-to-endure-trials-contributes-to-church-construction.html"
+    },
+    {
+      "language": "Acholi",
+      "spelling": "Labwor",
+      "source": "Peace Corps Acholi Phrasebook, Animals",
+      "sourceUrl": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Acholi/Acholi%2520Phrasebook.pdf#page=13"
+    },
+    {
+      "language": "Runyankole",
+      "spelling": "Entare",
+      "source": "Runyankole language manual, animal vocabulary",
+      "sourceUrl": "https://western-uganda.net/resources/runyankole_manual.pdf#page=120"
+    },
+    {
+      "language": "Acholi",
+      "spelling": "Atunya",
+      "source": "Peace Corps Acholi Phrasebook, Animals",
+      "sourceUrl": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Acholi/Acholi%2520Phrasebook.pdf#page=13"
     }
   ],
   "namesLead": "In Buganda, the lion is mpologoma.",
