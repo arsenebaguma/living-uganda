@@ -60,6 +60,12 @@
 
   /* Reference illustrations belong in The group, with their subject named. */
   const GROUP_ART = {
+    Mammals: [{src:'assets/images/atlas-mammal-plate.jpg',alt:'Historical plate showing different mammals',label:'Mammals · comparative illustration',credit:'Adolphe Millot · public domain',kind:'historical',source:'catalogue-credits.html#mammal-plate'}],
+    Birds: [{src:'assets/images/atlas-bird-plate.jpg',alt:'Historical illustration of African starlings',label:'African starlings',credit:'Henrik Grønvold · public domain',kind:'historical',source:'catalogue-credits.html#bird-plate'}],
+    Fish: [{src:'assets/images/atlas-fish-drawing.jpg',alt:'Haplochromis argens specimen',label:'Haplochromis argens · fish specimen',credit:'de Zeeuw and colleagues · CC BY 3.0',source:'catalogue-credits.html#fish-drawing'}],
+    Insects: [{src:'assets/images/atlas-butterfly.jpg',alt:'Butterfly on an orange flower',label:'Butterfly · Uganda',credit:'Ssemmanda will · CC BY-SA 4.0',source:'catalogue-credits.html#butterfly'}],
+    Reptiles: [{src:'assets/images/collection-chameleon.jpg',alt:'A chameleon in vegetation',label:'Chameleon',credit:'Samson Ssemakadde · CC0',source:'collection-credits.html#chameleon'}],
+    Amphibians: [{src:'assets/images/collection-frog-reference.jpg',alt:'Tree frog from Lubumbashi',label:'Tree frog · DR Congo',credit:'Nick Hobgood · CC BY-SA 3.0',source:'collection-credits.html#frog-reference'}],
     plant: [
       { src: 'assets/images/atlas-orchid-plate.jpg', alt: 'Botanical plate of Eulophia speciosa', label: 'Eulophia speciosa · orchid', credit: 'Curtis’s Botanical Magazine · public domain', kind: 'historical', source: 'catalogue-credits.html#orchid-plate' },
       { src: 'assets/images/atlas-flower-plate.jpg', alt: 'Botanical plate of Cyrtanthus sanguineus', label: 'Cyrtanthus sanguineus · flowering plant', credit: 'Curtis’s Botanical Magazine · public domain', kind: 'historical', source: 'catalogue-credits.html#flower-plate' },
@@ -211,71 +217,106 @@
   }
   const factRow = (label, text) => { const d = el('div'); d.append(el('dt', null, label), el('dd', null, text)); return d; };
 
-  function illustrateLion(account) {
-    document.body.classList.add('lion-page');
-
-    const opening = el('img','lion-dissolve');
-    opening.alt = '';
-    applySources(opening, account.hero.src);
-    const frame = el('div','lion-frame');
+  function illustrateRecord(account) {
     const image = $('#record-image');
-    image.before(frame);
-    frame.append(image,opening);
-
-    const archive = el('figure','lion-print');
-    const print = el('img');
-    print.alt = 'A lion, lioness and cubs in a historical mezzotint';
-    print.loading = 'lazy';
-    applySources(print,'assets/images/lion/plate-lioness.jpg');
-    archive.append(print,el('figcaption',null,'Tower of London · Mezzotint by G. Duwe after G. Graham · Wellcome Collection · CC BY 4.0'));
-    $('#stories-head').after(archive);
-
+    if (account?.hero?.src && !image.hidden && image.hasAttribute('src')) {
+      const opening = el('img','visual-dissolve');
+      opening.alt = '';
+      opening.loading = 'lazy';
+      applySources(opening, account.hero.src);
+      const frame = el('div','visual-frame');
+      image.before(frame);
+      frame.append(image,opening);
+    }
+    const art = account?.storyPlate;
+    if (art?.src && !$('#stories').hidden) {
+      const archive = el('figure','visual-print');
+      const print = el('img');
+      print.alt = art.alt;
+      print.loading = 'lazy';
+      applySources(print,art.src);
+      archive.append(print,el('figcaption',null,art.caption));
+      $('#stories-head').after(archive);
+    }
     const rows = $('.qa-estimates');
-    const estimates = account.status.uganda.population.estimates;
-    const positions = {'Murchison Falls National Park':[261.7,233.3],
-      'Queen Elizabeth Conservation Area':[79.7,481.1],'Kidepo Valley National Park':[458.9,66.3]};
-    if (!rows || estimates.some(e => !positions[e.area])) return;
-    const board = el('div','lion-board');
-    const map = el('figure','lion-map');
-    const plot = el('div','lion-plot');
-    const marker = el('span','lion-marker');
-    const mapImage = el('img');
-    mapImage.src = account.map.src;
-    mapImage.alt = account.map.alt;
-    plot.append(mapImage,marker);
-    map.append(plot,el('figcaption',null,account.map.caption));
-    const controls = el('div','lion-controls');
-    controls.append(el('h3',null,'How many lions?'),el('p',null,'2022 estimates · Lions aged one year and older'));
-    const panel = el('div','lion-reading');
-    panel.setAttribute('aria-live','polite');
+    if (rows) surveyBoard(rows, account.status.uganda.population, account.map?.places || []);
+  }
+
+  function surveyBoard(rows, population, places) {
+    const estimates = population.estimates;
+    const original = [...rows.children];
+    const board = el('div','visual-board');
+    const controls = el('div','visual-controls');
+    const panel = el('div','visual-reading');
+    const heading = population.heading || 'Survey results';
+    controls.append(el('h3',null,heading));
+    if (population.legend) controls.append(el('p',null,population.legend));
     const buttons = [];
     const peak = Math.max(...estimates.map(e => e.value));
-    const original = [...rows.children];
+    const comparable = population.compare === true && peak > 0;
+    board.classList.toggle('distinct-methods',!comparable);
+    const points = estimates.map(e => mapPoints([e.area])[0]);
+    let active = 0;
+    let draw;
     function select(index) {
-      const estimate = estimates[index];
-      const [x,y] = positions[estimate.area];
-      marker.style.left = (100*x/620)+'%';
-      marker.style.top = (100*y/700)+'%';
-      buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i === index)));
+      active = index;
+      buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
       panel.replaceChildren(original[index].lastElementChild.cloneNode(true));
+      if (draw) draw();
     }
     estimates.forEach((estimate,i) => {
-      const button = el('button','lion-choice');
-      button.type = 'button';
-      button.append(el('span',null,estimate.area),el('b',null,String(estimate.value)));
-      button.style.setProperty('--share',(100*estimate.value/peak)+'%');
-      button.addEventListener('click',() => select(i));
-      controls.append(button);
-      buttons.push(button);
+      const multiple = estimates.length > 1;
+      const row = el(multiple ? 'button' : 'div','visual-choice');
+      const info = el('span',null,estimate.area);
+      const amount = el('b',null,estimate.value.toLocaleString('en-UG'));
+      if (estimate.unit) amount.append(el('small',null,estimate.unit));
+      info.append(el('small',null,[estimate.period,estimate.measure].filter(Boolean).join(' · ')));
+      row.append(info,amount);
+      if (comparable) row.style.setProperty('--share',(100*estimate.value/peak)+'%');
+      if (multiple) {
+        row.type = 'button';
+        row.addEventListener('click',() => select(i));
+        buttons.push(row);
+      }
+      controls.append(row);
     });
+    panel.setAttribute('aria-live','polite');
     controls.append(panel);
-    board.append(map,controls);
-    const question = rows.closest('.qa');
-    question.classList.add('lion-surveys');
+    board.append(controls);
+    rows.closest('.qa').classList.add('visual-surveys');
     rows.before(board);
-    rows.classList.add('lion-paper');
-    $('#map-inset').hidden = true;
+    rows.classList.add('visual-paper');
     select(0);
+    if (!points.every(Boolean)) return;
+    const map = el('figure','visual-map');
+    const plot = el('div','visual-plot');
+    const marker = el('span','visual-marker');
+    const mapImage = el('img');
+    const caption = el('figcaption');
+    plot.append(mapImage,marker);
+    map.append(plot,caption);
+    board.prepend(map);
+    board.classList.add('mapped');
+    outline().then(o => {
+      if (!o) {
+        map.remove();
+        board.classList.remove('mapped');
+        return;
+      }
+      const unique = [...new Map(points.map(p=>[p.label,p])).values()];
+      mapImage.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(mapSvg(o,unique));
+      const {proj,w,h} = o;
+      draw = () => {
+        const p = points[active];
+        marker.style.left = (100*(proj.pad+(p.lon*proj.k-proj.x0)*proj.scale)/w)+'%';
+        marker.style.top = (100*(proj.pad+(proj.y1-p.lat)*proj.scale)/h)+'%';
+        mapImage.alt = 'Uganda · '+p.label+' highlighted';
+        caption.textContent = p.label+' · approximate location';
+      };
+      draw();
+      const otherPlaces = mapPoints(places).some(p => !unique.some(u=>u.label===p.label));
+      if (!otherPlaces) $('#map-inset').hidden = true;
+    });
   }
 
   function arrangeChapters() {
@@ -475,6 +516,7 @@
     const populationQuestion = kind === 'animal' ? 'Population surveys' : 'What have surveys found in Uganda?';
     if (estimates.length || survey) {
       const wrap = el('div');
+      if (survey) wrap.classList.add('field-survey');
       if (survey) {
         wrap.append(el('h3', 'qa-area', survey.heading), el('p', 'qa-gloss', survey.text));
         appendSource(wrap, survey);
@@ -646,11 +688,11 @@
 
     /* ------------------------------------------------------------ 03 · group */
     const accountWall = figures.slice(2, 5);
-    const wall = accountWall.length ? accountWall : (GROUP_ART[kind] || []);
+    const wall = accountWall.length ? accountWall : (GROUP_ART[displayGroup] || GROUP_ART[kind] || []);
     const groupEmpty = $('#group-empty');
     const groupWall = $('#group-wall');
     setRich($('#group-head'), kind === 'plant' ? 'THE WIDER<br><em>PLANT WORLD.</em>'
-      : kind === 'fungus' ? 'THE WIDER<br><em>FUNGAL WORLD.</em>' : 'AROUND IT.');
+      : kind === 'fungus' ? 'THE WIDER<br><em>FUNGAL WORLD.</em>' : 'IN THE GROUP<br><em>' + displayGroup.toUpperCase() + '.</em>');
     if (wall.length) {
       $('#group-meta').textContent = 'Group references';
       groupWall.classList.add(wall.length === 1 ? 'group-single' : 'plate-wall');
@@ -690,6 +732,21 @@
       storiesEmpty.hidden = true;
       $('#stories-meta').textContent = stories.length + (stories.length === 1 ? ' story' : ' stories');
       storiesList.replaceChildren();
+      if (account?.history?.figures?.length) {
+        const history = el('div','record-history');
+        history.id = 'history';
+        history.append(el('h3',null,account.history.title));
+        const timeline = el('ol');
+        for (const [date,number,scope] of account.history.figures) {
+          const item = el('li');
+          item.append(el('span',null,date),el('strong',null,number),el('small',null,scope));
+          timeline.append(item);
+        }
+        history.append(timeline);
+        if (account.history.baseline) appendSource(history,account.history.baseline);
+        appendSource(history,account.history);
+        storiesList.append(history);
+      }
       stories.forEach((story, i) => {
         const art = el('article', 'entry-story'); art.dataset.reveal = '';
         art.append(el('span', 'entry-story-no', String(i + 1).padStart(2, '0')));
@@ -891,14 +948,17 @@
     fetch('data/webp.json?v=20261212-accounts-wetlands').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(m => { WEBP = m; }),
     fetch('data/accounts/index.json?v=20261212-accounts-wetlands').then(r => (r.ok ? r.json() : { accounts: [] })).catch(() => ({ accounts: [] }))
       .then(idx => (idx.accounts || []).includes(id)
-        ? fetch('data/accounts/' + id + '.json?v=languages3').then(r => (r.ok ? r.json() : null)).catch(() => null)
+        ? fetch('data/accounts/' + id + '.json?v=history6').then(r => (r.ok ? r.json() : null)).catch(() => null)
         : null)
   ]).then(([spec, , account]) => {
     const record = (spec.records || []).find(x => x.id === id);
     if (!record) return fail('There is no record with that identifier in the catalogue. It may have been renamed; search the catalogue for the species instead.');
     paint(record, account, spec.records);
     arrangeChapters();
-    if (record.id === 'gbif-5219404' && account) illustrateLion(account);
+    illustrateRecord(account);
     revealNew();
+    if (location.hash === "#history" && account?.history) {
+      document.querySelector(".record-history")?.scrollIntoView({block:"center", behavior:"instant"});
+    }
   }).catch(() => fail('The catalogue could not be loaded. Reload the page, or open the species catalogue to search again.'));
 })();

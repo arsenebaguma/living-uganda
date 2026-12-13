@@ -38,7 +38,7 @@
       },
       "population": {
         "state": "published",
-        "heading": "Dated surveys by park and protected area",
+        "heading": "Elephants across four parks",
         "estimates": [
           {
             "value": 3953,
@@ -46,7 +46,8 @@
             "period": "2018",
             "scope": "Aerial survey estimate for the national park and the Kyambura and Kigezi wildlife reserves.",
             "sourceId": "uwa-2021",
-            "reference": "p. 6, Fig. 3"
+            "reference": "p. 6, Fig. 3",
+            "measure": "Aerial estimate"
           },
           {
             "value": 2726,
@@ -54,7 +55,8 @@
             "period": "2019",
             "scope": "Aerial survey estimate for the national park and the Bugungu and Karuma wildlife reserves.",
             "sourceId": "uwa-2021",
-            "reference": "p. 9, Fig. 5"
+            "reference": "p. 9, Fig. 5",
+            "measure": "Aerial estimate"
           },
           {
             "value": 295,
@@ -62,7 +64,8 @@
             "period": "Late April 2019",
             "scope": "Elephants seen during an aerial total count. The same flight survey counted 351 in neighbouring Karenga Community Wildlife Area.",
             "sourceId": "kidepo-2019",
-            "reference": "Park count"
+            "reference": "Park count",
+            "measure": "Direct aerial count"
           },
           {
             "value": 566,
@@ -70,7 +73,8 @@
             "period": "Aug 2019–Feb 2020",
             "scope": "Estimate from dung counts along walking routes. The study gives a 95% confidence interval of 377–850. Kibale holds savanna, forest and hybrid elephants.",
             "sourceId": "aleper-2021",
-            "reference": "Results"
+            "reference": "Results",
+            "measure": "Dung survey · all elephants"
           }
         ],
         "method": "These surveys sampled different areas and years. Aerial estimates, direct aerial counts and estimates from dung each measure elephants differently.",
@@ -79,7 +83,8 @@
           "text": "UWA reported 703 elephants in Kibale in 2025. Both Kibale numbers describe the park’s elephant population as a whole. Neither gives a separate count for the savanna elephant.",
           "sourceId": "uwa-2026",
           "reference": "p. 61"
-        }
+        },
+        "legend": "Choose a survey. The methods, years and areas differ."
       },
       "trend": {
         "state": "published",
@@ -158,7 +163,7 @@
     },
     {
       "title": "What came back",
-      "text": "Uganda’s elephant action plan traces a fall from about 30,000 elephants in the 1960s to about 2,000 in the 1980s. By the time of the 2016 plan, surveys put the figure at 5,564 in wildlife protected areas. UWA credits stronger protection with much of that recovery.",
+      "text": "By the 1980s, Uganda had an estimated 2,000 elephants. By the time of the 2016 plan, surveys put the figure at 5,564 in wildlife protected areas. UWA credits stronger protection with much of that recovery.",
       "sourceId": "uwa-plan",
       "reference": "Executive summary"
     },
@@ -245,6 +250,38 @@
     {
       "label": "NBDB observations, 1991–2007, and the Ayago 2016 survey",
       "note": "Historical occurrence evidence retained in the catalogue. Older records use the elephant name as recorded at the time."
+    },
+    {
+      "id": "keigwin-2004",
+      "label": "Michael Keigwin (2004) · Threats to the recovery of elephants in Southern Queen Elizabeth Conservation Area",
+      "url": "https://elephantconservation.org/wp-content/uploads/2022/11/2004_Conservation-Research_Proceedings.pdf#page=156",
+      "note": "Historical context. Keigwin gives 60,000 for Uganda in the 1960s. The Uganda Wildlife Authority’s 2016 plan gives a lower estimate for that decade."
     }
-  ]
+  ],
+  "history": {
+    "sourceId": "uwa-plan",
+    "reference": "1980s and 2016 plan · Executive summary",
+    "title": "Loss and recovery",
+    "figures": [
+      [
+        "1960s",
+        "≈60,000",
+        "One estimate for Uganda"
+      ],
+      [
+        "1980s",
+        "≈2,000",
+        "Elephants in Uganda"
+      ],
+      [
+        "2016 plan",
+        "5,564",
+        "In wildlife protected areas"
+      ]
+    ],
+    "baseline": {
+      "sourceId": "keigwin-2004",
+      "reference": "1960s · Historical context. Estimates differ. Uganda’s 2016 action plan gives a lower figure."
+    }
+  }
 }

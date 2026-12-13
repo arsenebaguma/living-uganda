@@ -32,45 +32,45 @@ body.entry-page #status .qa{gap:10px}
 
 body.entry-page .hero-notes:has(.familiar-names) #hero-scientific{font:italic 19px Georgia;margin:0}
 body.entry-page .name-region h4{font-size:14px}
-.lion-frame{position:relative;overflow:hidden}
-.lion-frame .lion-dissolve{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
-.lion-print{margin:0 auto 32px;max-width:1040px}
-.lion-print img{display:block;width:100%;max-height:68vh;object-fit:contain;mix-blend-mode:multiply}
-.lion-print figcaption,.lion-map figcaption{font:12px/1.5 system-ui;margin:10px 0;text-align:center}
+.visual-frame{position:relative;overflow:hidden}
+.visual-frame .visual-dissolve{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.visual-print{margin:0 auto 32px;max-width:1040px}
+.visual-print img{display:block;width:100%;max-height:68vh;object-fit:contain;mix-blend-mode:multiply}
+.visual-print figcaption,.visual-map figcaption{font:12px/1.5 system-ui;margin:10px 0;text-align:center}
 @supports (animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
- .lion-frame .lion-dissolve{animation:lionFade linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
- .lion-print img,.lion-page #stories-list .entry-inline img{animation:lionReveal linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+ .visual-frame .visual-dissolve{animation:portraitFade linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+ .visual-print img,.visual-page #stories-list .entry-inline img{animation:plateReveal linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
  }
 }
-@keyframes lionFade{from{opacity:1;transform:scale(1.12)}to{opacity:0;transform:none}}
-@keyframes lionReveal{from{clip-path:inset(12% 9%);opacity:.35}to{clip-path:inset(0);opacity:1}}
-body.lion-page #status .lion-surveys{display:block}
-body.lion-page .lion-surveys>.qa-q,body.lion-page .lion-surveys .qa-unit,body.lion-page #map-inset[hidden]{display:none}
-.lion-board{display:grid;grid-template-columns:1fr 1.2fr;gap:4vw;align-items:center;background:#f1ece0;color:#15140f;padding:clamp(15px,3vw,48px);margin-bottom:24px}
-.lion-map{margin:0}
-.lion-plot{position:relative}
-.lion-plot img{display:block;width:100%;height:auto}
-.lion-marker{position:absolute;transform:translate(-50%,-50%);border:2px solid #15140f;background:#f5c400;border-radius:50%;width:16px;height:16px;box-shadow:0 0 0 7px #f5c40066}
-.lion-controls h3{font:500 clamp(28px,4vw,74px)/1 Chakra;letter-spacing:-.045em;margin:0}
-.lion-controls>p{font:15px/1.4 system-ui;margin:12px 0 18px}
-.lion-choice{position:relative;background:none;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:14px 0;border:0;border-bottom:1px solid #15140f40;gap:12px;font:500 clamp(16px,1.55vw,24px)/1.15 Chakra}
-.lion-choice b{font:500 clamp(30px,4vw,66px)/1 Chakra}
-.lion-choice:after{content:"";position:absolute;bottom:0;left:0;height:6px;width:var(--share);background:#847d68}
-.lion-choice[aria-pressed=true]:after{background:#f5c400}
-.lion-choice[aria-pressed=true] span:before{content:"↘ ";font-weight:bold}
-.lion-choice:focus-visible{outline:2px solid currentColor}
-.lion-reading{margin-top:20px;min-height:145px}
-body.lion-page .lion-reading :is(h3,p,a){color:#15140f;opacity:1;font:15px/1.4 system-ui;margin:4px 0}
-body.lion-page .lion-reading h3{font-weight:bold}
-body.lion-page .lion-reading a{text-decoration:underline}
-@media screen{body.lion-page .lion-paper{display:none}}
-@media print{.lion-board{display:none}}
+@keyframes portraitFade{from{opacity:1;transform:scale(1.12)}to{opacity:0;transform:none}}
+@keyframes plateReveal{from{clip-path:inset(12% 9%);opacity:.35}to{clip-path:inset(0);opacity:1}}
+body.entry-page #status .visual-surveys{display:block}
+body.entry-page .visual-surveys>.qa-q,body.entry-page .visual-surveys .qa-unit,body.entry-page #map-inset[hidden]{display:none}
+.visual-board{display:grid;grid-template-columns:1fr 1.2fr;gap:4vw;align-items:center;background:#f1ece0;color:#15140f;padding:clamp(15px,3vw,48px);margin-bottom:24px}
+.visual-map{margin:0}
+.visual-plot{position:relative}
+.visual-plot img{display:block;width:100%;height:auto}
+.visual-marker{position:absolute;transform:translate(-50%,-50%);border:2px solid #15140f;background:#f5c400;border-radius:50%;width:16px;height:16px;box-shadow:0 0 0 7px #f5c40066}
+.visual-controls h3{font:500 clamp(28px,4vw,74px)/1 Chakra;letter-spacing:-.045em;margin:0}
+.visual-controls>p{font:15px/1.4 system-ui;margin:12px 0 18px}
+.visual-choice{position:relative;background:none;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:14px 0;border:0;border-bottom:1px solid #15140f40;gap:12px;font:500 clamp(16px,1.55vw,24px)/1.15 Chakra}
+.visual-choice b{font:500 clamp(30px,4vw,66px)/1 Chakra}
+.visual-choice:after{content:"";position:absolute;bottom:0;left:0;height:6px;width:var(--share);background:#847d68}
+.visual-choice[aria-pressed=true]:after{background:#f5c400}
+.visual-choice[aria-pressed=true] span:before{content:"↘ ";font-weight:bold}
+.visual-choice:focus-visible{outline:2px solid currentColor}
+.visual-reading{margin-top:20px;min-height:145px}
+body.entry-page .visual-reading :is(h3,p,a){color:#15140f;opacity:1;font:15px/1.4 system-ui;margin:4px 0}
+body.entry-page .visual-reading h3{font-weight:bold}
+body.entry-page .visual-reading a{text-decoration:underline}
+@media screen{body.entry-page .visual-paper{display:none}}
+@media print{.visual-board{display:none}}
 @media(max-width:760px){
-.lion-board{grid-template-columns:1fr;gap:10px;margin-inline:calc(-1 * var(--pad))}
-.lion-map{width:min(100%,230px);margin:auto}
-.lion-choice{padding:11px 0}
-.lion-reading{min-height:135px}
+.visual-board{grid-template-columns:1fr;gap:10px;margin-inline:calc(-1 * var(--pad))}
+.visual-map{width:min(100%,230px);margin:auto}
+.visual-choice{padding:11px 0}
+.visual-reading{min-height:135px}
 }
 
 body.entry-page .name-region h4{font:600 18px/1.3 Chakra,system-ui;text-transform:none;letter-spacing:0}
@@ -109,3 +109,45 @@ body.entry-page .name-proof[open] p{line-height:1.5}
 @media(max-width:480px){body.entry-page .pending h4{font-size:15px}body.entry-page .pending{column-gap:16px}}
 @media print{.photo-info summary,.inline-reference summary{display:none!important}}
 body.entry-page #names .pending,body.entry-page #names .pending .name-region{color:#302807;opacity:1}body.entry-page .sec[id]{scroll-margin-top:72px}
+
+.visual-board:not(.mapped){grid-template-columns:minmax(0,1fr)}
+.visual-controls,.visual-map,.visual-reading{min-width:0}
+.visual-controls .visual-choice small{display:block;font:13px/1.4 system-ui;margin-top:4px}
+.visual-choice b{text-align:right}
+.visual-choice span{min-width:0;overflow-wrap:anywhere}
+.visual-controls div.visual-choice{cursor:default}
+.distinct-methods .visual-choice:after{display:none}
+.distinct-methods .visual-choice[aria-pressed=true]{box-shadow:inset 4px 0 #f5c400;padding-left:13px}
+body.entry-page .visual-controls .visual-choice[aria-pressed=true] span:before{content:none}
+.visual-choice[aria-pressed=true] b{background:#f5c400;padding:3px 6px}
+.visual-reading{min-height:0}
+.visual-controls .visual-choice:focus-visible{outline:2px solid #15140f}
+.visual-controls .visual-choice b small{white-space:nowrap}
+body.entry-page .visual-reading .inline-reference{color:#15140f}
+body.entry-page .visual-reading .qa-meta{font-family:PlexMono,monospace}
+.visual-map figcaption{color:#15140f}
+.visual-plot img{aspect-ratio:auto}
+body.entry-page .field-survey{border-left:3px solid #f5c400;padding-left:clamp(14px,2vw,32px)}
+body.entry-page .field-survey>.qa-area{font:400 clamp(24px,3vw,42px)/1.1 Chakra;margin-bottom:15px}
+body.entry-page #group-wall.group-single .wall-item{width:min(100%,850px);margin-inline:auto}
+body.entry-page .group-single .wall-item img{max-height:65svh;object-fit:contain}
+.record-history{margin-bottom:40px}
+.record-history h3{font:400 clamp(26px,3vw,52px)/1.1 Chakra}
+.record-history ol{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;margin:28px 0 12px;padding:0}
+.record-history li{border-top:2px solid currentColor;position:relative;display:grid;gap:6px;padding:22px 10px 12px 0}
+.record-history li:before{content:'';position:absolute;left:0;top:-8px;width:14px;height:14px;background:#f5c400;border:1px solid #15140f;border-radius:50%}
+.record-history span{font:14px PlexMono}
+.record-history strong{font:400 clamp(32px,5vw,82px)/1 Chakra}
+.record-history small{font:16px/1.4 system-ui}
+@media(max-width:680px){
+.record-history ol{display:block}
+.record-history li{border:0;border-left:2px solid;padding:0 0 28px 24px}
+.record-history li:before{left:-9px;top:0}
+.visual-controls .visual-choice{gap:6px}
+.visual-controls .visual-choice b{font-size:28px}
+}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+body.entry-page .group-single .wall-item img,body.entry-page #hero-photo{animation:portraitApproach linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+@keyframes portraitApproach{from{scale:1}to{scale:1.05}}
+}}

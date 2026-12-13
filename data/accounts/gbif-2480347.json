@@ -66,7 +66,9 @@
           }
         ],
         "method": "A boat survey visited each wetland once a month. The same bird could be seen on several visits. These figures count encounters and cannot be added to the national estimate.",
-        "summaryLabel": "wetland sighting counts"
+        "summaryLabel": "wetland sighting counts",
+        "compare": true,
+        "legend": "Repeat sightings may include the same bird."
       },
       "trend": {
         "state": "published",

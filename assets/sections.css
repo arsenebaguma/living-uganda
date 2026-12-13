@@ -1,0 +1,87 @@
+body.field-pages{--gold:#f5c400;--paper:#f1ece0;--ink:#15140f;background:var(--ink);color:var(--paper)}
+.field-pages main{overflow:clip;max-width:none}
+.field-pages main :is(h1,h2,h3,p){margin:0}
+.field-pages main :is(h1,h2){font-family:Chakra,system-ui;line-height:.99;letter-spacing:-.045em!important}
+.field-pages main h2{font-size:clamp(40px,6.5vw,114px);margin-bottom:30px}
+.field-pages main em{color:var(--gold)}
+.field-pages main p{font:clamp(17px,1.4vw,23px)/1.48 system-ui;max-width:46ch;margin-bottom:1em}
+.field-pages .field-tag,.field-pages .byline,.field-pages main figcaption{font:12px/1.5 PlexMono,monospace;letter-spacing:.04em}
+.field-tag{display:block;text-transform:uppercase;margin-bottom:26px}
+.field-pages .scene{min-height:calc(100svh - 80px);isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:10vh 6vw 26px;background:#15140f}
+.field-pages .scene>img,.scene:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}
+.scene:after{content:"";z-index:-1;background:linear-gradient(90deg,#080a07ed,transparent 85%),linear-gradient(0deg,#090904ce,transparent 70%)}
+.field-pages .scene h1{font-size:clamp(56px,10vw,175px);margin-bottom:24px}
+.field-pages .scene p{max-width:35ch}
+.scene .field-tag:before{content:"";display:inline-block;width:44px;height:9px;background:linear-gradient(90deg,#090909 33%,#f5c400 33% 67%,#dc382b 67%);margin-right:12px}
+.field-pages .byline{margin-top:7vh;text-align:right;color:#fff}
+.field-pages .journey{display:inline-flex;gap:24px;align-items:center;justify-content:space-between;border-bottom:1px solid;padding:10px 0;text-decoration:none;color:inherit;font:18px/1.3 Chakra}
+.journey span{font-size:25px;transition:transform .3s}
+.journey:hover span{transform:translateX(5px)}
+.field-pages :is(.habitats,.land-title,.method,.library,.pause-chapter,.closing-question){padding:clamp(60px,8vw,150px) 6vw}
+.field-pages :is(.habitats,.method){background:var(--paper);color:var(--ink)}
+.field-pages :is(.habitats,.method) em{color:#795213}
+.habitat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 18px}
+.habitat-grid figure>a{display:block;position:relative;overflow:hidden;background:#16170e}
+.field-pages .habitat-grid img{height:clamp(210px,25vw,485px);transition:transform .65s}
+.habitat-grid figure>a:hover img{transform:scale(1.055)}
+.habitat-grid span{position:absolute;inset:auto 0 0;color:white;padding:25% 6% 6%;font:clamp(22px,2.6vw,44px)/1.1 Chakra;background:linear-gradient(transparent,#080903e6)}
+.field-pages :is(.method,.habitats) figcaption{color:#443d2f}
+.field-pages .land-title{border-bottom:1px solid #f1ece044;background:linear-gradient(90deg,#13130deb,#13130d55),url(images/collection-savanna-light.jpg) center/cover}
+.field-pages .land-section h2{margin-top:24px}
+.field-pages .land-section p{font-size:18px}
+.field-pages .land-section{padding-block:7vw}
+.field-pages .land-chapters{padding:24px 6vw}
+.field-pages .pause-chapter,.field-pages .closing-question{background:var(--gold);color:var(--ink);display:grid;grid-template-columns:1fr 2fr;align-items:baseline}
+.field-pages .closing-question{grid-template-columns:2fr 1fr}
+.field-pages .closing-question em{color:inherit}
+.field-pages .method{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.field-pages .method img{height:65vh;object-fit:contain;mix-blend-mode:multiply}
+.field-pages #reading{background:#15140f;color:var(--paper);scroll-margin-top:70px}
+.library .research-search{display:grid;gap:12px;max-width:750px;margin:34px 0 20px}
+.library #research-query{width:100%;background:none;border:0;border-bottom:1px solid #f5c400;padding:14px 0;color:white;font:clamp(20px,2.6vw,40px) Chakra}
+.library .research-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:25px}
+.library .research-filters button{font:16px Chakra;border:1px solid #f1ece066;padding:11px 15px;background:none;color:inherit;cursor:pointer}
+.library button[aria-pressed=true]{background:var(--gold);color:#15140f}
+.field-pages .library .reading-list{display:block}
+.field-pages .reading-list article:not([hidden]){display:grid;grid-template-columns:1fr 2fr;gap:14px 6vw;padding:36px 0;border:0;border-top:1px solid #f1ece04a;background:none;color:inherit}
+.library .reading-list article[hidden]{display:none!important}
+.field-pages .reading-list article :is(h3,p,a){grid-column:2;margin:0;color:inherit}
+.field-pages .reading-list article h3{font:clamp(26px,2.75vw,50px)/1.1 Chakra}
+.field-pages .reading-list article p{font-size:16px;color:#d5cfc1}
+.field-pages .reading-list .eyebrow,.field-pages .reading-list article a{color:var(--gold)}
+.field-pages main a:focus-visible,.field-pages main button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(min-width:951px){.field-pages header nav{grid-template-rows:1fr;grid-auto-columns:auto}.field-pages header nav a{padding:0 9px}}
+@media(max-width:840px){
+.field-pages .scene{min-height:80svh;padding-top:100px}
+.field-pages .scene h1{font-size:12vw}
+.scene:after{background:linear-gradient(0deg,#080905fa 0%,#090a05a8 57%,transparent)}
+.field-pages .byline{text-align:left;font-size:10px}
+.field-pages .method,.field-pages .pause-chapter,.field-pages .closing-question{display:block}
+.field-pages .method img{height:36vh}
+.method figure{margin-bottom:36px}
+.habitat-grid{grid-template-columns:1fr 1fr;gap:20px 10px}
+.field-pages .habitat-grid img{height:48vw}
+.field-pages .habitat-grid figcaption{font-size:10px}
+.field-pages .reading-list article:not([hidden]){display:flex;flex-direction:column;align-items:start}
+.field-pages .land-section{padding-block:60px}
+.field-pages .land-chapters{gap:12px;display:grid;grid-template-columns:1fr 1fr}
+.field-pages .land-section h2{font-size:10vw}
+}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.field-pages .scene>img{animation:drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+.field-pages .scene{overflow:clip}
+@keyframes drift{to{transform:translateY(12%) scale(1.15)}}
+.field-pages :is(.habitat-grid figure,.method figure,.land-section figure){animation:uncover linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+@keyframes uncover{from{clip-path:inset(8% 5%);opacity:.6}to{clip-path:inset(0);opacity:1}}
+}}
+@media(prefers-reduced-motion:reduce){.field-pages *{transition:none!important}}
+@media(max-width:950px){
+body.field-pages header:has(.indexbutton:not([hidden])){grid-template-columns:1fr auto;min-height:72px;padding:14px 6%}
+body.field-pages header:has(.indexbutton:not([hidden])) nav{display:none}
+body.field-pages .scene{min-height:calc(100svh - 74px)}
+body.field-pages header .indexbutton{min-height:44px;min-width:82px}
+body.field-pages #site-index nav a{display:block;min-height:44px}
+}
+.field-pages .land-title{background:linear-gradient(100deg,#17160ff5,#15140f80),url(images/collection-savanna-light.jpg) center/cover}
+.field-pages .land-title .byline{margin-top:32px}

@@ -347,3 +347,32 @@ body .quick:hover{color:var(--sun)}
  .landscape[aria-hidden=false] img{animation:savanna 12s ease-out both}
  @keyframes savanna{from{transform:scale(1.045)}to{transform:none}}
 }
+
+/* Elephant history */
+#elephants{position:relative;isolation:isolate;background:var(--night);color:var(--paper);padding:clamp(52px,6vw,105px) max(6vw, var(--pad));scroll-margin-top:64px}
+#elephants img,#elephants:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#elephants:before{content:"";z-index:-1;background:linear-gradient(90deg,#0b0c09fa,#0b0c09d9 46%,transparent 75%)}
+#elephants small{font:600 clamp(10px,1vw,14px)/1.5 monospace;text-transform:uppercase;letter-spacing:.09em}
+#elephants>div{width:min(45vw,690px)}
+#elephants h2{font:700 clamp(36px,4.6vw,80px)/1 var(--display-font);letter-spacing:-.055em;margin:.35em 0 .55em;color:inherit;text-wrap:balance}
+#elephants ol{list-style:none;padding:0;margin:0 0 1.5rem}
+#elephants li{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 16px;margin:0 0 20px}
+#elephants li span{font:600 clamp(13px,1.2vw,18px) monospace;text-transform:uppercase}
+#elephants li strong{grid-column:2;grid-row:1/3;justify-self:end;font:700 clamp(32px,3.3vw,56px)/1 var(--display-font);color:var(--gold);letter-spacing:-.045em;align-self:center}
+#elephants li em{font:normal clamp(13px,1.1vw,17px)/1.25 system-ui}
+#elephants .herd-track{grid-column:1/-1;background:#f1ece035;margin-top:6px;height:clamp(14px,1.4vw,22px)}
+#elephants .herd-track div{width:calc(100% * var(--count) / 60000);height:100%;background:var(--gold)}
+#elephants li:last-child .herd-track div{background:var(--paper)}
+#elephants li:last-child strong{color:var(--paper)}
+#elephants a{color:inherit;text-decoration:underline;text-underline-offset:.3em}
+#elephants .herd-link{display:inline-block;color:var(--gold);font-weight:700;padding:10px 0}
+#elephants summary{cursor:pointer;padding:16px 0;font-size:14px}
+#elephants details p{font-size:15px;max-width:46ch}
+@media(max-width:760px){
+ #elephants{padding:68vw 6vw 32px}
+ #elephants img,#elephants:before{height:86vw}
+ #elephants:before{background:linear-gradient(transparent 42%,#0b0c09ed 80%,var(--night))}
+ #elephants>div{width:100%}
+ #elephants h2{font-size:9.5vw}
+ #elephants li{column-gap:6px}
+}

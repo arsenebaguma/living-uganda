@@ -32,6 +32,7 @@ BASE = "https://arsenebaguma.github.io/living-uganda/"
 
 # Pages published on purpose without an index instruction (drafts, redirects, error page).
 EXPECTED_NOINDEX = {
+    "conservation.html",
     "404.html",
     "catalogue.html",
     "connections.html",

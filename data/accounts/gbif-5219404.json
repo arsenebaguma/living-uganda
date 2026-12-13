@@ -55,7 +55,10 @@
           "text": "By 2025, UWA reported 93 individually identified lions in the conservation area, including cubs. This tally uses a different method and age coverage, so the two figures cannot establish population growth.",
           "sourceId": "uwa-2026",
           "reference": "p. 66"
-        }
+        },
+        "heading": "How many lions?",
+        "legend": "2022 estimates · Lions aged one year and older",
+        "compare": true
       },
       "trend": {
         "state": "published",
@@ -218,5 +221,10 @@
       "label": "NBDB observations, 1994–1995; Ayago 2016 survey",
       "note": "the catalogue's own occurrence records"
     }
-  ]
+  ],
+  "storyPlate": {
+    "src": "assets/images/lion/plate-lioness.jpg",
+    "alt": "A lion, lioness and cubs in a historical mezzotint",
+    "caption": "Tower of London · Mezzotint by G. Duwe after G. Graham · Wellcome Collection · CC BY 4.0"
+  }
 }

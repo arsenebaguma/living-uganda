@@ -48,7 +48,9 @@
             "sourceId": "mayanja-density",
             "reference": "Table 8, T‑1"
           }
-        ]
+        ],
+        "compare": true,
+        "legend": "Estimated sitatunga per square kilometre. Select a period for the uncertainty range."
       },
       "trend": {
         "state": "published",
@@ -96,7 +98,11 @@
     }
   ],
   "map": {
-    "places": ["Mayanja River wetlands", "Rushebeya–Kanyabaha", "Katonga Wildlife Reserve"],
+    "places": [
+      "Mayanja River wetlands",
+      "Rushebeya–Kanyabaha",
+      "Katonga Wildlife Reserve"
+    ],
     "caption": "Three documented wetlands · approximate locations",
     "note": "Research and reserve records establish these locations. The two 2010 catalogue observations carry the locality code A103B, which is not plotted."
   },

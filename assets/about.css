@@ -1,0 +1,61 @@
+.origin main{background:#15140f}
+.origin main section{scroll-margin-top:72px}
+.origin .scene h1{font-size:clamp(56px,7.6vw,146px)}
+.origin .scene img{object-position:60% 46%}
+.origin .scene:after{background:linear-gradient(90deg,#080905e0,transparent 78%),linear-gradient(0deg,#08090599,transparent 55%)}
+.origin .origin-band,.origin .etch,.origin .known{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:clamp(72px,9vw,160px) 6vw}
+.origin .origin-band{background:var(--paper);color:var(--ink)}
+.origin .origin-band h2,.origin .known h2{font-size:clamp(46px,5.7vw,106px)}
+.origin main a{color:inherit;text-underline-offset:4px}
+.origin small,.origin main summary,.origin figcaption{font:12px/1.5 PlexMono,monospace}
+.origin #purpose nav a,.origin .name-trail a,.origin summary{display:block;position:relative;text-decoration:none;border-top:1px solid #15140f66;padding:18px 34px 18px 0;font:400 clamp(21px,2.1vw,40px)/1.2 Chakra;cursor:pointer}
+.origin #purpose small,.origin .name-trail small{display:block;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.origin #purpose nav span,.origin summary:after{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.origin #purpose nav a:hover,.origin summary:hover{color:#794413}
+.origin .etch{background:var(--paper);color:var(--ink);border-top:1px solid #15140f55}
+.origin .etch em{color:#86551f}
+.origin .etch img{max-height:65svh;object-fit:contain;mix-blend-mode:multiply}
+.origin .etch figcaption{color:#514933}
+.origin .returning{position:relative;isolation:isolate;min-height:86svh;display:flex;flex-direction:column;justify-content:flex-end;padding:8vw 6vw 28px;overflow:clip}
+.origin .returning img,.origin .returning:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.origin .returning:after{content:"";z-index:-1;background:linear-gradient(0deg,#0d0e09ed,transparent 80%)}
+.origin .returning p{font:clamp(26px,3.15vw,60px)/1.13 Chakra;max-width:31ch}
+.origin .known{background:#15140f}
+.origin .known img{height:clamp(440px,52vw,810px);object-position:55% center}
+.origin .name-trail a{border-color:#f1ece055;padding:17px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.origin .name-trail a:hover{color:var(--gold)}
+.origin .name-trail small{text-align:right;margin:0;color:var(--gold)}
+.origin .known p{font-size:16px;margin:24px 0 0}
+.origin .trust{align-items:start}
+.origin summary{font-size:clamp(19px,1.8vw,32px);list-style:none}
+.origin summary::-webkit-details-marker{display:none}
+.origin summary:after{content:'+'}
+.origin details[open] summary:after{content:'−'}
+.origin details p{font-size:17px;line-height:1.55}
+.origin .founder{background:var(--gold);padding:9vw 9vw;color:var(--ink)}
+.origin .founder .voice{font:300 clamp(36px,5.8vw,112px)/1.05 Chakra;letter-spacing:-.035em;max-width:22ch;margin-bottom:38px}
+.origin .founder p:last-child{margin:0 0 0 auto}
+.origin .invite{background:#15140f;color:var(--paper)}
+.origin .invite .journey{display:flex}
+.origin .invite small{display:block;margin-top:22px;color:#d3cdbd}
+@media(max-width:820px){
+.origin .origin-band,.origin .etch,.origin .known{grid-template-columns:1fr;gap:32px;padding-block:60px}
+.origin .scene h1{font-size:11.6vw}
+.origin .scene:after{background:linear-gradient(0deg,#080905f5,#0809059c 48%,transparent 85%)}
+.origin .scene img{object-position:54% center}
+.origin .known img{height:52svh}
+.origin .known figure{margin-inline:-6vw}
+.origin .known figcaption{padding-inline:6vw}
+.origin .founder{padding:64px 6vw}
+.origin .origin-band h2,.origin .known h2{font-size:11vw;margin-bottom:20px}
+.origin .name-trail small{font-size:10px}
+.origin .etch figure{order:2}
+}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.origin .returning img{animation:near linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+@keyframes near{from{transform:scale(1.15) translateY(-5%)}to{transform:scale(1.04)}}
+.origin .known figure,.origin .etch figure{animation:uncover linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+}}
+@media(prefers-reduced-motion:reduce){.origin .scene img{animation:none}}
+@media(max-width:820px){.origin .scene img{object-position:14% center}}
